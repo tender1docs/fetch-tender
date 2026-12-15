@@ -1,0 +1,19 @@
+# Production overlay for the shared myHE edge.
+# The edge Caddy proxies  tend.myhe.in -> tendermonitor-api:4000  (see myHE deploy/Caddyfile),
+# so on the box the dashboard container must be named `tendermonitor-api` and join the external
+# `myhe-edge` network alongside Caddy. The worker stays on the default network only.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.server.yml up -d
+#
+# NOT a docker-compose.override.yml: that auto-merges on every `docker compose` call (including a
+# plain local run) and would force the edge network + fixed container name onto local dev too.
+services:
+  api:
+    container_name: tendermonitor-api
+    networks:
+      - default
+      - myhe-edge
+
+networks:
+  myhe-edge:
+    external: true
