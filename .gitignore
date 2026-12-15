@@ -1,0 +1,29 @@
+node_modules/
+dist/
+build/
+output/
+storage/
+backups/
+logs/
+.env
+.env.*
+!.env.example
+*.pem
+*key*.json
+*vertex*.json
+*credentials*.json
+*service-account*.json
+coverage/
+.vercel/
+
+# Captcha work. Raw downloads have no labels, so the labelled folder is the one worth keeping.
+dataset/
+__pycache__/
+# The same weights as the .onnx file, in a form only the training script uses.
+best_captcha_ddddocr.pt
+best_captcha_cnn.pth
+
+# Downloaded test artifacts from the live check.
+experiments/goa-live/out/
+.vercel
+.env*

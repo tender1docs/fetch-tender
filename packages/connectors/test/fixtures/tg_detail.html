@@ -1,0 +1,2273 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Welcome to eProcurement - Tender Management System - Govt
+	of ....</title>
+<script type="text/javascript"
+	src="/views/Scripts/jquery-3.2.1.js?ver=2017"></script>
+
+<link
+	href="/views/themes/latestTheme/homepage/css/bootstrap.min.css"
+	rel="stylesheet">
+<script type="text/javascript"
+	src="/views/themes/latestTheme/homepage/js/bootstrap.min.js"></script>
+
+<link
+	href="/views/themes/currenttheme/responsiveCSS.css"
+	rel="stylesheet" type="text/css" />
+
+<link
+	href="/views/themes/currenttheme/style_new.css"
+	rel="stylesheet" type="text/css" />
+
+
+<script type="text/javascript"
+	src="/views/Scripts/NumberinWords.js?ver=2016"></script>
+<script type="text/javascript">
+	window.onload = function() {
+		focusPopup();
+	}
+
+	function fnwindowclose() {
+
+		window.opener.closeWindow();
+
+	}
+
+	function fnBack(prePge) {
+
+		//var prePage =document.viewTenderBean.hdnPreviousPage.value;
+		//document.viewTenderBean.action = "login.html";
+		//alert(prePge)
+
+		temp(tempName, 'viewTenderBean');
+		document.viewTenderBean.action = prePge;
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+	}
+
+	function fnViewCorrigendums() {
+		temp(tempName, 'viewTenderBean');
+		document.viewTenderBean.action = " CorrigendumDetails.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+
+	}
+	function fnviewBoqItemDetails(proId, indentId, prePage) {
+		document.viewTenderBean.hdnProcurementID.value = proId;
+		document.viewTenderBean.hdnIndentID.value = indentId;
+		document.viewTenderBean.hdnPreviousPage.value = prePage;
+		temp(tempName, 'viewTenderBean');
+		document.viewTenderBean.action = "BoqItems.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+	}
+	function fnlocationDetails(proId, indentId, prePage) {
+		document.viewTenderBean.hdnProcurementID.value = proId;
+		document.viewTenderBean.hdnIndentID.value = indentId;
+		document.viewTenderBean.hdnPreviousPage.value = prePage;
+		temp(tempName, 'viewTenderBean');
+		document.viewTenderBean.action = "LocationDetails.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+
+	}
+	function fnviewTenderDocuments(proId, indentId, prePage) {
+		document.viewTenderBean.hdnProcurementID.value = proId;
+		document.viewTenderBean.hdnIndentID.value = indentId;
+		document.viewTenderBean.hdnPreviousPage.value = prePage;
+		temp(tempName, 'viewTenderBean');
+		document.viewTenderBean.action = "ViewTenderDocuments.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+	}
+
+	function fnviewItemDetails(proId, indentId, prePage) {
+		document.viewTenderBean.hdnProcurementID.value = proId;
+		document.viewTenderBean.hdnIndentID.value = indentId;
+		document.viewTenderBean.hdnPreviousPage.value = prePage;
+		temp(tempName, 'viewTenderBean');
+		document.viewTenderBean.action = "ViewItemDetailspage.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+	}
+	var popupWindow = null;
+	function viewstageforms(pid, actionurl, stageID, formID, nTenderFormID,
+			hdnFormName) {
+		if (!window.focus)
+			return false;
+		document.viewTenderBean.popUPRequestParameter.value = "popUPRequestParameter";
+		document.viewTenderBean.action = actionurl;
+		document.viewTenderBean.hdnFormID.value = formID;
+		document.viewTenderBean.nTenderFormID.value = nTenderFormID;
+		document.viewTenderBean.hdnProcurementID.value = pid;
+		document.viewTenderBean.hdnStageID.value = stageID;
+		document.viewTenderBean.hdnFormName.value = hdnFormName;
+		popupWindow = window
+				.open(
+						'',
+						'mysecondwindow',
+						'width=1300,height=600,toolbar=no, location=no,directories=no,statusbar=no,menubar=no,scrollbars=yes,copyhistory=no, resizable=no');
+		document.viewTenderBean.target = 'mysecondwindow';
+		document.viewTenderBean.submit();
+		document.viewTenderBean.target = '';
+		popupWindow.focus();
+		window.onmousedown = focusPopup();
+		window.onkeyup = focusPopup();
+		window.onmousemove = focusPopup();
+		if (actionurl != "viewepctemplates.html") {
+			// 		freezeParentPage();
+		}
+		return false;
+	}
+
+	function focusPopup() {
+
+		if (popupWindow != null && !popupWindow.closed) {
+
+			popupWindow.focus();
+			return false;
+		} else {
+			popupWindow = null;
+
+		}
+	}
+
+	function viewSchedulesStageforms(nScheduleID, sScheduleName) {
+		document.viewTenderBean.hdnScheduleID.value = nScheduleID;
+		document.viewTenderBean.hdnScheduleName.value = sScheduleName;
+		document.viewTenderBean.hdnPreviousPge.value = 'TenderDetailsHome.html';
+		temp(tempName, 'viewTenderBean');
+		document.viewTenderBean.action = "viewSchedulesStageforms.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+	}
+
+	function freezeParentPage() {
+		var divRef = document.getElementById('SecondModalBackgroundDiv');
+
+		if (divRef != null) {
+			divRef.style.display = 'block';
+
+			if (document.body.clientHeight > document.body.scrollHeight) {
+				divRef.style.height = document.body.clientHeight + 'px';
+			} else {
+				divRef.style.height = document.body.scrollHeight + 'px';
+			}
+
+			divRef.style.width = '100%';
+		}
+	}
+
+	function closeWindow() {
+		if ((popupWindow != null) && (popupWindow.closed == false)) {
+			popupWindow.close();
+
+			var divRef = document.getElementById('SecondModalBackgroundDiv');
+			divRef.style.display = 'none';
+		}
+
+		popupWindow = null;
+	}
+
+	window.onunload = function() {
+		closeWindow();
+	}
+	window.onfocus = function() {
+		if ((popupWindow != null) && (popupWindow.closed == false)) {
+			popupWindow.focus();
+		}
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready(function() {
+		if ($("#lblEcvValue").val() == 0) {
+			//alert($("#lblEcvValue").val());			
+			$("#amuntWords").hide();
+		}
+
+		toWords($("#lblEcvValue").val(), 'txtAmountinWords', 'INR', 'Paisa');
+		$("#btnShowSimple").click(function(e) {
+			ShowDialog(false);
+			e.preventDefault();
+		});
+
+		$("#btnShowModal").click(function(e) {
+			ShowDialog(true);
+			e.preventDefault();
+		});
+
+		$("#btnClose").click(function(e) {
+			HideDialog();
+			e.preventDefault();
+		});
+
+	});
+
+	function ShowDialog(modal) {
+
+		$("#overlay").show();
+		$("#dialog").fadeIn(300);
+		$("#dialog").css(
+				{
+					top : '50%',
+					left : '50%',
+					margin : '-' + ($('#dialog').height() / 2) + 'px 0 0 -'
+							+ ($('#dialog').width() / 2) + 'px'
+				});
+
+		if (modal) {
+			$("#overlay").unbind("click");
+		} else {
+			$("#overlay").click(function(e) {
+				HideDialog();
+			});
+		}
+	}
+
+	function HideDialog() {
+		$("#overlay").hide();
+		$("#dialog").fadeOut(300);
+	}
+
+	/* function verifyDtls() {
+
+		var publicKey = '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';
+		var signedClmns = 'd4baaf35040241ad7ccd0f02b8d94afac1a48dd04c84c42fd71baea73bfd74f7';
+		var signedDls = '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';
+		var certDtls = 'Signed Date      :Mon Nov 16 2026 17:24:20<br>Serial Number    :18cae6a<br>Subject Name     :T SRINIVASA RAO<br>Issuer Name      :e-Mudhra Sub CA for Class 3 Organisation 2022<br>Validity From    :12-Apr-2027 04:50 PM<br>Validity upto    :12-Apr-2027 04:50 PM<br>';
+	//alert(signedDls);
+		var sign = signerApplet.VerifySignature(signedClmns, signedDls,
+				publicKey);
+		
+		var cert = certDtls.split("<br>");
+		var i;
+		var len = parseInt(cert.length);
+		var validDtls = "";
+
+
+		for (i = 0; i < len; i++) {
+			validDtls += cert[i] + "\n" + "\n";
+		}
+		//alert(validDtls);
+		var sign = signerApplet.VerifySignature(signedClmns, signedDls,
+				publicKey);
+		//alert(sign);
+		if (sign == true) {
+			alert(validDtls);
+		} else {
+	// 			alert("Data Tampered");
+
+		}
+	}
+
+	function verifyDateDtls() {
+		var publicKey = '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';
+		var signedDateClmns = 'bf426e48afccfe046af08689812cf59b85166cef0f53d639c91f9af8f7b1b0c2';
+		var signedDates = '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';
+		var certDtls = 'Signed Date      :Mon Nov 16 2026 17:24:20<br>Serial Number    :18cae6a<br>Subject Name     :T SRINIVASA RAO<br>Issuer Name      :e-Mudhra Sub CA for Class 3 Organisation 2022<br>Validity From    :12-Apr-2027 04:50 PM<br>Validity upto    :12-Apr-2027 04:50 PM<br>';
+		var sign = signerApplet.VerifySignature(signedDateClmns, signedDates, publicKey);
+		var cert = certDtls.split("<br>");
+		var i;
+		var len = parseInt(cert.length);
+		var validDtls = "";
+
+		for (i = 0; i < len; i++) {
+			validDtls += cert[i] + "\n" + "\n";
+		}
+		
+		if (sign == true) {
+			alert(validDtls);
+		} else {
+	// 			alert("Data Tampered");
+		}
+	} */
+
+	function verifyDtls() {
+
+		var publicKey = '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';
+		var signedClmns = 'd4baaf35040241ad7ccd0f02b8d94afac1a48dd04c84c42fd71baea73bfd74f7';
+		var signedDls = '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';
+		var certDtls = 'Signed Date      :Mon Nov 16 2026 17:24:20<br>Serial Number    :18cae6a<br>Subject Name     :T SRINIVASA RAO<br>Issuer Name      :e-Mudhra Sub CA for Class 3 Organisation 2022<br>Validity From    :12-Apr-2027 04:50 PM<br>Validity upto    :12-Apr-2027 04:50 PM<br>';
+		//alert(signedClmns+"    "+signedDls);
+
+		//alert(signedDls);
+		var queryString = $("form").serialize();
+		$.ajax({
+			type : "POST",
+			url : "VerifySignature.html?CSRFToken="
+					+ $("input[name=CSRFToken]").val() + "&signdata="
+					+ signedClmns + "&signature=" + signedDls,
+			data : queryString,
+			cache : true,
+			success : function(response) {
+				alert(response);
+			},
+			error : function(e) {
+				alert('Error: ' + e);
+			},
+			failure : function(e) {
+				alert('Error: ' + e);
+			}
+		});
+	}
+
+	function verifyDateDtls() {
+		var publicKey = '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';
+		var signedDateClmns = 'bf426e48afccfe046af08689812cf59b85166cef0f53d639c91f9af8f7b1b0c2';
+		var signedDates = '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';
+		var certDtls = 'Signed Date      :Mon Nov 16 2026 17:24:20<br>Serial Number    :18cae6a<br>Subject Name     :T SRINIVASA RAO<br>Issuer Name      :e-Mudhra Sub CA for Class 3 Organisation 2022<br>Validity From    :12-Apr-2027 04:50 PM<br>Validity upto    :12-Apr-2027 04:50 PM<br>';
+		var queryString = $("form").serialize();
+		$.ajax({
+			type : "POST",
+			url : "VerifySignature.html?CSRFToken="
+					+ $("input[name=CSRFToken]").val() + "&signdata="
+					+ signedDateClmns + "&signature=" + signedDates,
+			data : queryString,
+			cache : true,
+			success : function(response) {
+				alert(response);
+			},
+			error : function(e) {
+				alert('Error: ' + e);
+			},
+			failure : function(e) {
+				alert('Error: ' + e);
+			}
+		});
+	}
+</script>
+<script>
+	//Added by Sireesha.T on 12 Jun 2017 for Dynamic File Path and File Name for Training 
+	//Manual Kits in Supplier View Tender Form.
+	function downloadKit(file) {
+		temp(tempName, 'viewTenderBean');
+		document.viewTenderBean.action = "downloadTenderTrainingKitManual.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+	}
+
+	function loadCorrigendumDetails(nProcurementID) {
+		document.viewTenderBean.hdnProcurementID.value = nProcurementID;
+		document.viewTenderBean.hdnNotifactionFlag.value = "1";
+		document.viewTenderBean.action = "CorrigendumDetails.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+	}
+</script>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('[data-toggle="tooltip"]').tooltip();
+	});
+
+	function fnPrint() {
+		document.viewTenderBean.action = "viewtenderpdfprint.html";
+		document.viewTenderBean.method = "POST";
+		document.viewTenderBean.submit();
+	}
+</script>
+
+</head>
+<body onclick="javascript:focusPopup()"
+	onfocus="javascript:focusPopup()">
+	
+	
+		
+		
+		
+			
+	    
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>:: Telangana eProcurement Portal ::</title>
+    <link href="/views/themes/currenttheme/style_new.css"
+	rel="stylesheet" type="text/css" />
+    <script src="/views/PagerFiles/jquery-latest.min.js?ver=2016"></script>
+	<link rel="stylesheet" href="/views/PagerFiles/theme.blue.css">
+	<script src="/views/PagerFiles/jquery.tablesorter.js?ver=2016"></script>
+	<link rel="stylesheet" href="/views/PagerFiles/jquery.tablesorter.pager.css">
+	<script src="/views/PagerFiles/jquery.tablesorter.pager.js?ver=2016"></script>
+	
+<script id="js">$(function(){
+	var pagerOptions = {		
+		container: $(".pager"),
+		size: 10
+
+	};
+	$("#pagetable")		
+		.tablesorter({
+			theme: 'blue',
+			widthFixed: true,
+			widgets: ['zebra']
+		})
+		.tablesorterPager(pagerOptions);
+
+});</script>
+		<script type="text/javascript">
+
+	$(document).ready(function() {		
+		$(".GridBG tbody tr:even").addClass("GridEvenRow");
+		$(".GridBG tbody tr:odd").addClass("GridOddRow");
+		$(".DescBG td:even").addClass("GridEvenRow");
+		$(".DescBG td:odd").addClass("GridOddRow");
+		$(".TenderHeadeBG tr:even").addClass("GridEvenRow");
+		$(".TenderHeadeBG tr:odd").addClass("GridOddRow");			
+	}); 
+</script>
+</head>
+<body>
+
+   <iframe name='gToday:datetime:agenda.js:gfPop:plugins_12.js'
+			id='gToday:datetime:agenda.js:gfPop:plugins_12.js'
+			src='/views/Calender/ipopengDTP.htm' scrolling='no'
+			frameborder='0' class="CalFrame"> </iframe>
+
+		<iframe name='gToday:datetime:agenda.js:gfPop1:plugins.js'
+			id='gToday:datetime:agenda.js:gfPop1:plugins.js'
+			src='/views/Calender/ipopengDTP.htm' scrolling='no'
+			frameborder='0' class="CalFrame"> </iframe>
+
+
+		<iframe name='gToday:datetime:agenda.js:gfPop2:pluginsDateTime.js'
+			id='gToday:datetime:agenda.js:gfPop2:pluginsDateTime.js'
+			src='/views/Calender/ipopengDTP.htm' scrolling='no'
+			frameborder='0' class="CalFrame"> </iframe>
+			
+<header class="tsHeader">
+
+			<img src="/views/themes/latestTheme/homepage/images/header1.jpg" title="Welcome to Telangana State eProcurement Portal" alt="Welcome to Telangana State eProcurement Portal" width="100%" id="tsHeaderImg">
+
+		</header>
+
+
+</body>
+</html>
+		
+	
+
+	<div id="isOLD" align="center"
+		style="border: 1px solid red; margin: auto; padding: 8px; width: 96%;">
+		<div align="center" class="StatusRed">This tender is published with OLD PKI component.Request the bidder to ensure their "Encryption Certificate" is mapped with old PKI</div>
+	</div>
+
+
+	<div class="container-fluid">
+
+		<div style="padding-top: 10px;">
+
+			<div align="left" class="PageTitle">
+				View Tender Details
+
+				<div class="pull-right">
+					
+
+					
+						<input type="button" class="btn btn-primary" value="Print"
+							onclick="fnPrint()" />  &nbsp; &nbsp;
+							<input type="button" align="middle" value="Close"
+							class="btn btn-primary" onclick="window.close()">
+					
+
+					
+				</div>
+
+			</div>
+
+		</div>
+
+
+		<div style="clear: both;"></div>
+
+		<div class="row">
+
+			<div
+				style="padding-left: 10px; padding-right: 10px; width: 54.1%; float: left">
+				
+
+
+	
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+
+
+<script>
+	function get_transfer_key_flag() {
+		var queryString = new FormData(document.getElementById("tenderForm"));
+		$.ajax({
+			type : "POST",
+			url : "getTransferKeyFlag.html",
+			data : queryString,
+			dataType : 'text',
+			cache : true,
+			processData : false,
+			contentType : false,
+			success : function(response) {
+				if (response == "1") {
+					window.location.href = "SessionTimeOut.jsp?error=5";
+				}
+			},
+			error : function(e) {
+				alert('Error: ' + e);
+			},
+			failure : function(e) {
+				alert('Error: ' + e);
+			}
+		});
+	}
+	function get_transfer_key_flag_onload() {
+		setInterval(get_transfer_key_flag, 10000);
+	}
+</script>
+</head>
+<body>
+	<form id="tenderForm" name="tenderForm" action="/ViewTender.html" method="post">
+
+		<div class="panel panel-primary">
+			<div class="panel-heading">
+				<div class="panel-title">
+					<span id="lblTenderDocFeeDetails3">Current Tender Details</span>
+				</div>
+				<span class="pull-right clickable"><i
+					class="glyphicon glyphicon-chevron-up"></i></span>
+			</div>
+
+
+			<div class="panel-body">
+
+				<div class="table-responsive">
+					<table class="table table-bordered">
+						<tr>
+										<td width="20%" align="right" class="tdlight"><span
+											class="TextHead"> Tender ID </span></td>
+										<td width="30%" align="left" class="tdwhite"><span
+											class="TextNormal">748905</span>
+										</td>
+										<td width="20%" align="right" class="tdlight"><span
+											class="TextHead"> Enquiry/IFB/Tender Notice Number </span></td>
+										<td width="30%" align="left" class="tdwhite"><span
+											class="TextNormal">E0426O0174R</span>
+										</td>
+									</tr>
+									<tr>
+										<td align="right" class="tdlight"><span class="TextHead">Name of Work </span></td>
+										<td align="left" class="tdwhite"><span class="TextNormal">Procurement of High Speed Diesel (HSD) on Rate Contract basis for a period of two years.</span>
+										</td>
+										<td align="right" class="tdlight"><span class="TextHead">Tender Category</span></td>
+										<td width="20%" align="left" class="tdwhite"><span
+											class="TextNormal">Products</span>
+										</td>
+									</tr>
+									<tr>
+										<td align="right" class="tdlight"><span class="TextHead">Tender Type</span></td>
+										<td align="left" class="tdwhite"><span class="TextNormal">OPEN</span>
+										</td>
+										<td align="right" class="tdlight"><span class="TextHead">
+												Estimated Contract Value</span></td>
+										
+											
+												 
+												
+												
+													
+													
+														<td align="left" class="tdwhite"><span
+															class="TextNormal">118170000000.00</span>
+														</td>
+													
+												
+											
+											
+										
+									</tr>
+									<tr>
+										<td align="right" class="tdlight"><span class="TextHead">Bid Submission Closing Date</span></td>
+										<td align="left" class="tdwhite"><span class="TextNormal">07/12/2026 05:00 PM</span>
+										</td>
+										<td align="right" class="tdlight"><span class="TextHead">Tender Evaluation Type</span></td>
+										<td align="left" class="tdwhite"><span class="TextNormal">Item Wise</span>
+										</td>
+									</tr>
+					</table>
+				</div>
+			</div>
+
+		</div>
+
+		<input type="hidden" name="hdnProcurementID"
+			value="681894">
+		<input type="hidden" name="hdnIndentID"
+			value="681904">
+		<input type="hidden" name="hdnTenderId"
+			value="748905">
+		<input type="hidden" name="hdnType"
+			value="101">
+		<input type="hidden" name="hdnTenderCategory"
+			value="102">
+		<input type="hidden" name="hdnBidSubmissionClosingDate"
+			value="07/12/2026 05:00 PM">
+	<input type="hidden" name="CSRFToken" value="25c87111-ba51-4569-b3df-599f287f4f0c" />
+<input type="hidden" name="hdnEncryptNames" value="hdnEncryptNames" />
+<input type="hidden" name="hdnEncryptValues" value="hdnEncryptValues" />
+</form>
+</body>
+<script type="text/javascript">get_transfer_key_flag_onload()</script>
+</html>
+
+			</div>
+
+			<div style="padding-left: 0px; width: 45%; float: left;">
+				<!-- Short Links Starts Here -->
+				<div class="panel panel-primary">
+					<div class="panel-heading">
+						<div class="panel-title">
+							<span>Other Links</span>
+						</div>
+						<span class="pull-right clickable"><i
+							class="glyphicon glyphicon-chevron-up"></i></span>
+					</div>
+
+					<div class="panel-body">
+
+						<div class="table-responsive">
+
+
+
+							<div style="display: inline-block; height: 86px;">
+								
+									
+									
+									
+
+
+
+									
+
+										<img
+											src="/views/themes/currenttheme/thumb-tender-documents.png"
+											border="0" data-toggle="tooltip"
+											title="View Tender Documents"
+											onclick="fnviewTenderDocuments('681894','681904','TenderDetailsHome.html')">
+
+
+										
+
+										<img
+											src="/views/themes/currenttheme/thumb-item-details.png"
+											border="0" data-toggle="tooltip" title="View Item Details"
+											onclick="fnviewItemDetails('681894','681904','TenderDetailsHome.html')">
+
+									
+
+									
+
+									
+
+									
+								
+								
+
+							</div>
+
+							<div
+								style="display: inline-block; height: 86px; position: absolute;">
+								
+							</div>
+
+							
+
+							
+
+						</div>
+					</div>
+				</div>
+				<!-- Short Links Ends Here -->
+			</div>
+		</div>
+		<div style="clear: both;"></div>
+
+
+
+		<form id="viewTenderBean" name="viewTenderBean" action="/ViewTender.html" method="post">
+
+			<div>
+				<div style="border-color: #337ab7">
+					<div class=""
+						style="color: #fff; background-color: #1F3280; padding: 8px 14px; border-top-left-radius: 3px; border-top-right-radius: 3px;">
+						<div class="panel-title"
+							style="font-size: 14px !important; font-weight: 600;">
+							<span id="lblTenderDocFeeDetails3">Enquiry Particulars</span>
+
+						</div>
+					</div>
+				</div>
+
+				<div
+					style="padding: 7px 7px 7px 7px; border: 1px solid #337ab7; overflow: auto; min-height: 100px;">
+
+					<!--  -->
+
+					<table class="table table-bordered">
+						<tbody>
+							
+								
+
+							
+								
+									
+									
+
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblDepartmentName" class="Text">Department Name</span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblDepartmentNameValue" style="font-weight: bold;">THE SINGARENI COLLIERIES COMPANY LIMITED</span></td>
+
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblCirclediv" class="Text">Circle/Division</span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblCircleDivison" style="font-weight: bold;">THE SINGARENI COLLIERIES COMPANY LIMITED-Corp-MP</span></td>
+										</tr>
+										
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblTenderId" class="Text">Tender ID</span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblTenderIdValue" style="font-weight: bold;">748905</span></td>
+
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblTenderNo" class="Text">Enquiry/IFB/Tender Notice Number </span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblTenderNoValue">E0426O0174R</span></td>
+										</tr>
+
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblNameOfProject" class="Text">Name of Project</span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblNameOfProjectValue">Procurement of High Speed Diesel (HSD) on Rate Contract basis for a period of two years.</span></td>
+
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblNameWorkMaterial" class="Text">Name of Work </span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblNameWorkMaterialValue">Procurement of High Speed Diesel (HSD) on Rate Contract basis for a period of two years.</span></td>
+										</tr>
+
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblNameWorkMaterial" class="Text">Estimated Contract Value(INR)</span></td>
+											<td align="left" class="tdwhite" colspan="100%"><div
+													style="float: left;">
+													
+									                
+									                     
+									                     
+													
+													
+																118170000000.00
+															
+													&nbsp;
+													
+													 
+													 
+													 
+												</div> <input type="hidden" name="lblEcvValue"
+												value="118170000000.00"
+												id="lblEcvValue"> &nbsp;&nbsp;&nbsp;
+												
+										
+										    <div id="amuntWords" style="float: left">
+										        (<span id="txtAmountinWords" style="color: black"></span>)
+										    </div>
+										
+										</td>
+										</tr>
+
+										<tr id="VTMSBodyContent_trPackage" class="tdlight">
+											<td width="20%" align="left"><span
+												id="lblNameofthePackage" class="Text">Package number</span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblPackageNumber">N/A</span></td>
+
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblDeliveryPeriod" class="Text">Period of Completion/ Delivery Period (in months)</span></td>
+											<td width="30%" align="left" class="tdwhite">
+													<span id="lblDeliveryPeriodValue">N/A</span>
+												 </td>
+										</tr>
+
+										<tr>
+											
+												<td width="20%" align="left" class="tdlight"><span
+													id="lbltypeofwork" class="Text" class="tdwhite">Type of Product</span></td>
+											
+											
+											<td align="left" class="tdwhite"><span
+												id="lbltypeofworkvalue">Others</span></td>
+
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblBiddingType" class="Text">Bidding Type</span></td>
+											<td align="left" class="tdwhite"><span
+												id="lblBiddingTypeValue">OPEN</span></td>
+										</tr>
+
+										
+										
+											<tr>
+												<td width="20%" align="left" class="tdlight"><span
+													id="lblBidCalls" class="Text">Bid Call (Numbers)</span></td>
+												<td align="left" class="tdwhite" colspan="100%">  
+														<span id="lblBidCallsValue">1</span>
+													</td>
+											</tr>
+										
+										<!--Added by mahesh.04/03/2015  -->
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="VTMSBodyContent_lblTenderCategory" class="Text">Tender Category</span></td>
+											<td align="left" class="tdwhite"><span
+												id="VTMSBodyContent_lblTenderCategoryValue">PRODUCTS</span></td>
+
+											<td width="20%" align="left" class="tdlight"><span
+												id="VTMSBodyContent_lblCurrencyType" class="Text">Currency Type</span></td>
+											<td align="left" class="tdwhite"><span
+												id="VTMSBodyContent_lblCurrencyTypeValue">(INR)  </span></td>
+										</tr>
+
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="VTMSBodyContent_lblCurrencySettings" class="Text">Default Currency</span></td>
+											<td align="left" class="tdwhite">Indian Rupee - INR</td>
+
+											<td width="20%" align="left" class="tdlight"><span
+												id="VTMSBodyContent_lblEvaluationType" class="Text">Evaluation Type</span></td>
+											<td align="left" class="tdwhite"><span
+												id="VTMSBodyContent_lblEvaluationType1">Item Wise</span></td>
+										</tr>
+
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="VTMSBodyContent_lblEvaluationCritieria" class="Text">Evaluation Criteria</span></td>
+											<td align="left" class="tdwhite" colspan="100%"><span
+												id="VTMSBodyContent_lblEvaluationCritieria1">Based on Price
+											</span></td>
+
+											
+										</tr>
+
+										<input type="hidden" id="hdnFileName" name="hdnFileName"
+											value="">
+										<input type="hidden" id="hdnFilePath" name="hdnFilePath"
+											value="">
+										
+										
+										
+
+										
+										<!--  
+							
+							
+
+							
+								
+
+							
+								
+
+							
+								
+
+							
+								
+
+							
+								
+
+							
+								
+
+							
+								
+
+							
+								
+
+							
+
+						</tbody>
+					</table>
+
+					<!--  -->
+
+				</div>
+
+			</div>
+
+			<div style="clear: both;"></div>
+			<!-- end  EnquiryParticulars-->
+
+
+
+
+			<!-- Hidden World Bank Works Details-->
+			<div id="WorldBankDetailsHidden" style='display: block;'>
+
+				<!--         <table cellpadding="0"  width="98%">
+			            <tr>
+			                <td width="1%" nowrap="nowrap" valign="top">
+			                    <img src="views/themes/currenttheme/images/LeftCurve.gif" />
+			                </td>
+			                <td width="3%" valign="middle" nowrap="nowrap" class="GridHeader">
+			                    <span id="VTMSBodyContent_lblSanctionHeader">World Bank Works Details</span>
+			                </td>
+			                <td width="1%" nowrap="nowrap" valign="top">
+			                    <img src="views/themes/currenttheme/images/RightCurve.gif" />
+			                </td>
+			                <td width="60%" align="right" valign="top" class="Text">
+			                </td>
+			                <td width="35%" align="right" valign="top" class="Text">
+			                    &nbsp;
+			                </td>
+			            </tr>
+			        </table> -->
+
+				<table cellpadding="3" cellspacing="1" width="98%" align="center">
+					
+					
+				</table>
+
+			</div>
+			<script language="JavaScript">
+				var i = "0";
+
+				if (i > 0) {
+					document.getElementById("WorldBankDetailsHidden").style.display = "block";
+
+				}
+
+				else {
+
+					document.getElementById("WorldBankDetailsHidden").style.display = "none";
+				}
+			</script>
+
+			<!-- end World Bank Works Details -->
+			<!-- Start TenderDocFeeDetails -->
+
+			<br />
+			
+			<div style="clear: both;"></div>
+			
+			
+
+				<div class="panel panel-primary">
+					<div class="panel-heading">
+						<div class="panel-title">
+							<span>Transaction Fee Details</span>
+						</div>
+						<span class="pull-right clickable"><i
+							class="glyphicon glyphicon-chevron-up"></i></span>
+					</div>
+
+
+					<div class="panel-body">
+						<div class="table-responsive">
+							<table class="table table-bordered">
+								<tr>
+									<td width="30%" align="left" class="tdlight"><span
+										id="VTMSBodyContent_lblSourceOfFunding" class="Text">Transaction Fee Payable to 'TSTS '
+											payable at Hyderabad. <!-- (As per G.O.Ms No
+												4,Dtd 17.02.2015 IT&C Dept) -->
+									</span></td>
+									<td align="left" width="70%" class="tdwhite"><span
+										id="mTransactionFee">The participating bidders have to pay a transaction fee of <b>
+												0.05 </b> % on the Total Cost + GST
+											as applicable.
+									</span></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+				</div>
+			
+			<!--end TenderDocument fee details  -->
+
+			<!-- Start PreBidMeeting Hidden -->
+			
+				
+			
+				
+					
+						<div id="preBidHideArea" style='display: none;'>
+
+							<div class="panel panel-primary">
+
+								<div class="panel-heading">
+									<div class="panel-title">
+										<span id="VTMSBodyContent_lblSanctionHeader">Pre Bid Meeting</span>
+									</div>
+									<span class="pull-right clickable"><i
+										class="glyphicon glyphicon-chevron-up"></i></span>
+								</div>
+
+								<div class="panel-body">
+									<div class="table-responsive">
+										<table class="table table-bordered">
+											<tr>
+												<td width="20%" align="left" class="tdlight"><span
+													class="TextHead"> Pre Bid Meeting</span></td>
+												<td align="left" class="tdwhite"><span
+													id="VTMSBodyContent_lblMeetingStatus">Offline
+												</span></td>
+											</tr>
+
+											<div id="PreBidDate">
+												<div id="VTMSBodyContent_tblOffline">
+													<tr>
+														<td width="20%" align="left" class="tdlight"><span
+															class="TextHead">Pre Bid Meeting Date & Time</span></td>
+														<td align="left" class="tdwhite"><span
+															id="VTMSBodyContent_lblBidOpeningDateOff"></span></td>
+													</tr>
+												</div>
+											</div>
+
+
+											
+										</table>
+									</div>
+								</div>
+
+							</div>
+						</div>
+
+
+						<script language="JavaScript">
+							//var j='[com.vupadhi.bean.ConsolidationTenderDecrypterBean@b8dcfcf, com.vupadhi.bean.ConsolidationTenderDecrypterBean@3ab7bcca]';
+
+							var i = '0';
+
+							if (i == 0) {
+								document.getElementById("preBidHideArea").style.display = "block";
+								document.getElementById("PreBidClosingdate").style.display = "none";
+								document.getElementById("PreBidDate").style.display = "none";
+							} else if (i == 1) {
+								document.getElementById("preBidHideArea").style.display = "block";
+								document.getElementById("PreBidClosingdate").style.display = "block";
+
+							} else {
+								document.getElementById("preBidHideArea").style.display = "block";
+								document.getElementById("PreBidClosingdate").style.display = "none";
+								document.getElementById("PreBidDate").style.display = "block";
+							}
+						</script>
+					
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+			<!-- End PreBidMeeting -->
+
+			<!--Start Tender Dates -->
+			<div class="panel panel-primary">
+
+				<div class="panel-heading">
+					<div class="panel-title">
+						<span id="VTMSBodyContent_lblTenderDates">Tender Dates</span>
+					</div>
+					<span class="pull-right clickable"><i
+						class="glyphicon glyphicon-chevron-up"></i></span>
+				</div>
+
+				<div class="panel-body">
+					<div class="table-responsive">
+						
+							
+						
+							
+								
+								
+
+									<table class="table table-bordered">
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblBidDocDownStartingDate" class="Text">Bid Submission Start Date & Time</span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblBidDocDownStartingDateValue">23/11/2026 05:00 PM</span></td>
+
+											
+
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblBidSubmissionClosingDate" class="Text">Bid Submission Closing Date & Time</span></td>
+											<td width="30%" align="left" class="tdwhite"><span
+												id="lblBidSubmissionClosingDateValue">07/12/2026 05:00 PM</span></td>
+										</tr>
+										<tr>
+											<td width="20%" align="left" class="tdlight"><span
+												id="lblBidValidityPeriod" class="Text">Bid Validity Period (in Days)</span></td>
+											<td colspan="100%" align="left" class="tdwhite"><span
+												id="lblBidValidityPeriodValue">180</span></td>
+										</tr>
+										
+
+									</table>
+									<br />
+
+								
+							
+						
+							
+						
+							
+						
+							
+						
+							
+						
+							
+						
+							
+						
+							
+						
+							
+						
+					</div>
+				</div>
+
+			</div>
+
+
+
+			<!--ender tender dates  -->
+			<!-- Start PreBidMeeting Hidden -->
+			
+				
+			
+				
+					
+						<div id="preBidHideArea" style='display: none;'>
+
+							<table>
+								<tbody>
+									<tr>
+										<td width="1%" nowrap="nowrap" valign="top"><img
+											src="views/themes/currenttheme/images/LeftCurve.gif"
+											width="14" height="24"></td>
+										<td width="3%" valign="middle" nowrap="nowrap"
+											class="GridHeader"><span
+											id="VTMSBodyContent_lblSanctionHeader">Pre Bid Meeting</span></td>
+										<td width="1%" nowrap="nowrap" valign="top"><img
+											src="views/themes/currenttheme/images/RightCurve.gif"
+											width="25" height="24"></td>
+										<td width="95%" valign="bottom" class="tdSpacer">&nbsp;</td>
+									</tr>
+								</tbody>
+							</table>
+
+
+
+							<table cellpadding="3" cellspacing="1" width="100%" border="0">
+
+								<tr>
+									<td width="20%" align="left" class="tdlight"><span
+										class="TextHead"> Pre Bid Meeting</span></td>
+									<td align="left" class="tdwhite"><span
+										id="VTMSBodyContent_lblMeetingStatus">Offline
+									</span></td>
+								</tr>
+							</table>
+
+
+
+							<table cellpadding="3" cellspacing="1" width="100%" border="0"
+								id="VTMSBodyContent_tblOffline">
+								<tr>
+									<td width="20%" align="left" class="tdlight"><span
+										class="TextHead">Pre Bid Meeting Opening Date & Time</span></td>
+									<td align="left" class="tdwhite"><span
+										id="VTMSBodyContent_lblBidOpeningDateOff"></span></td>
+								</tr>
+							</table>
+
+
+
+							<div id="PreBidClosingdate" style='display: none;'>
+
+
+								<table cellpadding="3" cellspacing="1" width="100%" border="0"
+									id="VTMSBodyContent_tblOffline">
+									<tr>
+										<td width="20%" align="left" class="tdlight"><span
+											class="TextHead">Pre Bid Meeting Closing Date & Time</span></td>
+										<td align="left" class="tdwhite"><span
+											id="VTMSBodyContent_lblBidOpeningDateOff"></span></td>
+									</tr>
+								</table>
+								<br />
+
+
+							</div>
+						</div>
+
+						<script language="JavaScript">
+							//var j='[com.vupadhi.bean.ConsolidationTenderDecrypterBean@b8dcfcf, com.vupadhi.bean.ConsolidationTenderDecrypterBean@3ab7bcca]';
+
+							var i = '0';
+
+							if (i == 0) {
+								document.getElementById("preBidHideArea").style.display = "none";
+							} else if (i == 1) {
+								document.getElementById("preBidHideArea").style.display = "block";
+								document.getElementById("PreBidClosingdate").style.display = "block";
+
+							} else {
+								document.getElementById("preBidHideArea").style.display = "block";
+								document.getElementById("PreBidClosingdate").style.display = "none";
+							}
+						</script>
+					
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+
+			<!-- End PreBidMeeting -->
+			<!-- Start Tender Parameters -->
+
+			
+			
+
+				<div class="panel panel-primary">
+					<div class="panel-heading">
+						<div class="panel-title">
+							<span id="VTMSBodyContent_lblOtherDetails">Tender Parameters</span>
+						</div>
+						<span class="pull-right clickable"><i
+							class="glyphicon glyphicon-chevron-up"></i></span>
+					</div>
+
+
+					<div class="panel-body">
+
+						<div class="table-responsive">
+							<table class="table table-bordered">
+								<tr>
+									<td width="20%" align="left" class="tdlight"><span id=""
+										class="Text">Category</span></td>
+									<td width="30%" align="left" class="tdwhite"><span id="">Rate contract</span>
+									</td>
+
+									<td width="20%" align="left" class="tdlight"><span id=""
+										class="Text">Nature Of Item</span></td>
+									<td width="30%" align="left" class="tdwhite"><span id="">Revenue</span>
+									</td>
+								</tr>
+								<tr>
+									<td width="20%" align="left" class="tdlight"><span id=""
+										class="Text">No Of Sources</span></td>
+									<td width="30%" align="left" class="tdwhite"><span id="">3</span>
+									</td>
+
+									<td width="20%" align="left" class="tdlight"><span id=""
+										class="Text">Form Of Contract</span></td>
+									<td width="30%" align="left" class="tdwhite"><span id="">Item wise</span>
+									</td>
+								</tr>
+								
+								<!-- 							<tr> -->
+								<!-- 								<td width="30%" align="left" class="tdlight"><span -->
+								<!-- 									id="lblcorautoext" class="Text">Corrigendum Auto Extension</span></td> -->
+								<!-- 								<td align="left" class="tdwhite"><span -->
+								<!-- 									id="lblcorautoext"> -->
+								
+								
+								<!-- 									</span> -->
+								<!-- 								</td> -->
+								<!-- 							</tr> -->
+								
+								<!-- 								<tr> -->
+								<!-- 								<td width="30%" align="left" class="tdlight"><span -->
+								<!-- 									id="lblnoofcorr" class="Text">No.of Auto Extensions in Corrigendum</span></td> -->
+								<!-- 								<td align="left" class="tdwhite"><span -->
+								
+
+								<!-- 									</span> -->
+								<!-- 								</td> -->
+
+								
+								<!-- 							</tr> -->
+								
+
+								
+									<tr>
+										<td width="20%" align="left" class="tdlight"><span
+											id="lblExtendableSpares" class="Text">Extendable
+												Spares</span></td>
+										<td colspan="100%" align="left" class="tdwhite"><span
+											id="valExtendableSpares">Not Applicable</span>
+										</td>
+									</tr>
+								
+								
+
+								
+									<tr>
+										<td width="20%" align="left" class="tdlight"><span id=""
+											class="Text">eAuction</span></td>
+										<td colspan="100%" align="left" class="tdwhite"> 
+												<span id="">Not Applicable</span>
+											</td>
+									</tr>
+								
+								
+
+							</table>
+						</div>
+					</div>
+					<br />
+
+				</div>
+
+			
+			<!-- End Tender Parameters -->
+
+			<!-- Start Tender Inviting Authority Particulars -->
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<div class="panel-title">
+						<span id="VTMSBodyContent_lblOtherDetails">Tender Inviting Authority Particulars</span>
+					</div>
+					<span class="pull-right clickable"><i
+						class="glyphicon glyphicon-chevron-up"></i></span>
+				</div>
+
+				<div class="panel-body">
+					<div class="table-responsive">
+						<table class="table table-bordered">
+							
+							<tr>
+								<td width="20%" align="left" class="tdlight"><span
+									id="VTMSBodyContent_lblOfficerInvitingBids" class="Text">Officer Inviting Bids</span></td>
+								<td width="30%" align="left" class="tdwhite"><span
+									id="VTMSBodyContent_lblOfficerInvitingBidsValue">GM MP</span></td>
+
+								<td width="20%" align="left" class="tdlight"><span
+									id="VTMSBodyContent_lblBidOpeningAuthority" class="Text">Bid Opening Authority</span></td>
+								<td width="30%" align="left" class="tdwhite"><span
+									id="VTMSBodyContent_lblBidOpeningAuthorityValue">DGM TENDER</span></td>
+							</tr>
+							<tr>
+								<td width="20%" align="left" class="tdlight"><span
+									id="VTMSBodyContent_lblAddress" class="Text">Address</span></td>
+								<td width="30%" align="left" class="tdwhite"><span
+									id="VTMSBodyContent_lblAddressValue">O/o General Manager MP,  Corporate Office,  The SCCLtd, Kothagudem 507101, Bhadradri Kothagudem Dt, Telangana State.</span></td>
+
+								<td width="20%" align="left" class="tdlight"><span
+									id="VTMSBodyContent_lblContactDetails" class="Text">Contact Details</span></td>
+								<td width="30%" align="left" class="tdwhite"><span
+									id="VTMSBodyContent_lblContactDetailsValue">08744235559</span></td>
+							</tr>
+
+							<tr>
+								<td width="20%" align="left" class="tdlight"><span
+									id="VTMSBodyContent_lblsEMail" class="Text">Email</span></td>
+								<td colspan="100%" align="left" class="tdwhite"><span
+									id="VTMSBodyContent_lblsEMailValue">gm_pd@scclmines.com</span></td>
+							</tr>
+						</table>
+
+					</div>
+				</div>
+			</div>
+
+			<br />
+
+			
+
+			<!-- EMD Details  -->
+			<div class="panel panel-primary">
+
+				<div class="panel-heading">
+					<div class="panel-title">
+						<span id="lblTenderDocFeeDetails">Bid Security Details</span>
+					</div>
+					<span class="pull-right clickable"><i
+						class="glyphicon glyphicon-chevron-up"></i></span>
+				</div>
+
+				<div class="panel-body">
+
+					
+						<div id="EMDDetailsHidden">
+
+							<div class="table-responsive">
+								
+							</div>
+						</div>
+					
+
+					
+						<script language="JavaScript">
+							var i = $
+							{
+								consolidationViewWorksBean
+										.get("scheduledEMDList").length
+							};
+
+							if (i > 0) {
+								document
+										.getElementById("scheduledEMDListHidden").style.display = "block";
+
+							}
+
+							else {
+
+								document
+										.getElementById("scheduledEMDListHidden").style.display = "none";
+							}
+						</script>
+
+					
+
+					
+
+						
+							
+
+								<table class="table table-bordered">
+									<thead>
+										<tr>
+											<th class="tdOuter" align="left">Bid Security/EMD/Proposal Security Amount(in INR)</th>
+											<th class="tdOuter" align="left">Bid Security/EMD/Proposal Security in Favor of</th>
+											<th class="tdOuter" align="left">Mode of Payment</th>
+											<th class="tdOuter" align="left">EMD Applicable</th>
+										</tr>
+									</thead>
+									<tbody>
+
+										
+											
+												
+													
+														
+															<tr>
+
+																
+
+																
+																	<td align="left" class="tdwhite"><span
+																		id="lblBidSecurityPayableValue">Rs.
+																			5000000.00</span></td>
+																
+
+
+
+																<td align="left" class="tdwhite"><span
+																	id="lblBidSecurityPayableValue">THE SINGARENI COLLIERIES COMPANY LIMITED</span></td>
+
+
+																<td align="left" class="tdwhite"><span
+																	id="lblBidSecurityPayableValue">Exempted,Online Payment,Challan Generation</span></td>
+
+																<td align="left" class="tdwhite"><span
+																	id="lblBidSecurityPayableValue">   
+																</span></td>
+															</tr>
+
+														
+													
+													
+												
+
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+											
+										
+									</tbody>
+								</table>
+
+							
+							
+			
+
+			
+	</div>
+	</div>
+
+	<br />
+
+	<!-- Process Fee -->
+
+	
+
+
+	<!-- Supporting documents required  -->
+
+	<script language="JavaScript">
+		var i = $
+		{
+			consolidationViewWorksBean.get("SupplierTENDERRequiredDOCUMENTS").length
+		};
+
+		if (i > 0) {
+			$("#RequiredTenderDocumentsHidden").show();
+		}
+
+		else {
+			$("#RequiredTenderDocumentsHidden").hide();
+		}
+	</script>
+	
+		<div id="RequiredTenderDocumentsHidden">
+
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<div class="panel-title">
+						<span id="VTMSBodyContent_lblRequiredTenderDocumentsDetails">Required Tender Documents Details</span>
+					</div>
+					<span class="pull-right clickable"><i
+						class="glyphicon glyphicon-chevron-up"></i></span>
+				</div>
+
+				<div class="panel-body">
+					<div class="table-responsive">
+						<table id="VTMSBodyContent_TenderDetailsGridView"
+							class="table table-bordered">
+							<thead>
+								<tr>
+									<th class="tdOuter" scope="col">S.No</th>
+									<th class="tdOuter" scope="col">Document Name</th>
+									<th class="tdOuter" scope="col">Stage</th>
+									<th class="tdOuter" scope="col">Document Type</th>
+								</tr>
+							</thead>
+							<tbody>
+
+								
+
+								
+									
+								
+									
+								
+									
+								
+									
+								
+									
+								
+									
+								
+									
+								
+									
+								
+									
+
+										
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">1</td>
+													<td align="center" width="15%" class="tdwhite">Other Commercial Information</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">2</td>
+													<td align="center" width="15%" class="tdwhite">GST Registration Certificate</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">3</td>
+													<td align="center" width="15%" class="tdwhite">Previous Order Copies</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">4</td>
+													<td align="center" width="15%" class="tdwhite">Performance Reports</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">5</td>
+													<td align="center" width="15%" class="tdwhite">Declaration Certificate</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">6</td>
+													<td align="center" width="15%" class="tdwhite">No Banning Certificate</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">7</td>
+													<td align="center" width="15%" class="tdwhite">Other Documents as per NIT</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite"> 
+												Optional</td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">8</td>
+													<td align="center" width="15%" class="tdwhite">Self certificate</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">9</td>
+													<td align="center" width="15%" class="tdwhite">Acceptance of Annexure-I &amp; II</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">10</td>
+													<td align="center" width="15%" class="tdwhite">Letter of Bid (LOB)</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+												<tr>
+													<td align="center" width="5%" class="tdwhite">11</td>
+													<td align="center" width="15%" class="tdwhite">Acceptance of Commercial Documents (ACT)</td>
+													<td align="center" width="10%" class="tdwhite">COMMON</td>
+													<td align="center" width="5%" class="tdwhite">
+												Mandatory
+											 </td>
+												</tr>
+											
+										
+
+										
+									
+								
+									
+								
+
+
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	
+	<br />
+
+	
+
+
+	
+
+
+
+	
+
+	<script language="JavaScript">
+		var i = $
+		{
+			consolidationViewWorksBean.get("loactionList").length;
+		};
+
+		if (i > 0) {
+
+			document.getElementById("LocationHide").style.display = "block";
+
+		}
+
+		else {
+
+			document.getElementById("LocationHide").style.display = "none";
+		}
+	</script>
+
+	<div id="LocationHide">
+		
+
+
+
+	</div>
+
+
+	<script language="JavaScript">
+		var i = $
+		{
+			consolidationViewWorksBean.get("termsAndConditionList").length
+		};
+
+		if (i > 0) {
+			$("#termsAndConditionListHidden").show();
+
+		}
+
+		else {
+			$("#termsAndConditionListHidden").hide();
+
+		}
+	</script>
+	<!-- End Tender Inviting Authority Particulars -->
+
+	<!--  Start TermsAndConditions -->
+	<div id="termsAndConditionListHidden">
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+				
+					<div id="VTMSBodyContent_pnlTerms">
+						<div class="panel panel-primary">
+
+
+							<div class="panel-heading">
+								<div class="panel-title">
+									<span
+										id="VTMSBodyContent_lblGenralTermsAndConditionsEligibility">General Terms and Conditions / Eligibility</span>
+								</div>
+								<span class="pull-right clickable"><i
+									class="glyphicon glyphicon-chevron-up"></i></span>
+							</div>
+
+							<div class="panel-body">
+								<div class="table-responsive">
+									<table class="table table-bordered">
+
+										<tbody>
+											<tr>
+												<td align="left" class="tdlight">
+													Terms and Conditions as per NIT.</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+
+						</div>
+						<br />
+
+						<div class="panel panel-primary">
+
+							<div class="panel-heading">
+								<div class="panel-title">
+									<span id="VTMSBodyContent_lblGenralTechnicalTermsAndConditions">General Terms & Conditions</span>
+								</div>
+								<span class="pull-right clickable"><i
+									class="glyphicon glyphicon-chevron-up"></i></span>
+							</div>
+
+							<div class="panel-body">
+								<div class="table-responsive">
+									<table class="table table-bordered">
+										<tbody>
+											<tr>
+												<td align="left" class="tdlight"><span
+													id="VTMSBodyContent_lblTechnicalTC">Terms and Conditions as per NIT.</span></td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+
+						</div>
+
+						<br />
+
+						<div class="panel panel-primary">
+							<div class="panel-heading">
+								<div class="panel-title">
+									<span id="VTMSBodyContent_lblLegalTermsAndConditions">Legal Terms & Conditions</span>
+								</div>
+								<span class="pull-right clickable"><i
+									class="glyphicon glyphicon-chevron-up"></i></span>
+							</div>
+
+
+							<div class="panel-body">
+								<div class="table-responsive">
+									<table class="table table-bordered">
+										<tbody>
+											<tr>
+												<td align="left" class="tdlight"><span
+													id="VTMSBodyContent_lblLegalTC">Terms and Conditions as per NIT.</span></td>
+											</tr>
+										<tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+
+						</br>
+
+						
+
+
+
+						<div id="ProcedureforBidSubmissionHidden">
+							<div class="panel panel-primary">
+
+								<div class="panel-heading">
+									<div class="panel-title">
+										<span id="VTMSBodyContent_lblProcedureForBidSubmission">Procedure for Bid Submission</span>
+									</div>
+									<span class="pull-right clickable"><i
+										class="glyphicon glyphicon-chevron-up"></i></span>
+								</div>
+
+								<div class="panel-body">
+
+									<div class="table-responsive">
+										<table class="table table-bordered">
+											<tbody>
+												<tr>
+													<td align="center" class="tdlight"><a herf="#"
+														style="cursor: hand" onclick="Click_Element()"> Show Procedure for Bid Submission </a></td>
+												</tr>
+											</tbody>
+										</table>
+
+
+										<div id="txtShow" class="modalNew">
+											<div class="modal-contentNew"
+												style="width: 100%; height: auto">
+												<div class="modal-body">
+
+													The bidder shall submit his response through Bid submission to the tender on eProcurement platform at www.eprocurement.telangana.gov.in by following the procedure given below. The bidder would be required to register on the e-procurement market place https://tender.telangana.gov.in and submit their bids online. Offline bids shall not be entertained by the Tender Inviting Authority for the tenders published in e-procurement platform.
+&lt;/br&gt;
+The bidders shall submit their eligibility and qualification details, Technical bid, Financial bid etc., in the online standard formats displayed in eProcurement web site. The bidders shall upload the scanned copies of all the relevant certificates, documents etc., in support of their eligibility criteria/technical bids and other certificate/documents in the eProcurement web site. The bidder shall sign on the statements, documents, certificates, uploaded by him, owning responsibility for their correctness/authenticity. The bidder shall attach all the required documents for the specific tender after uploading the same during the bid submission as per the tender notice and bid document.
+&lt;/br&gt;
+The system would only authenticate the Encryption certificate uploaded into the Eprocurement system at the time of User Registration or updated through User profile. The bidder has to ensure that the uploaded certificate in the eprocurement system is used for the Bid submission and no other certificate though valid will not be recognized by the eprocurement system. 
+&lt;/br&gt;
+Registration with eProcurement platform: For registration and online bid submission bidders may contact HELP DESK.
+&lt;/br&gt;
+https://tender.telangana.gov.in
+&lt;/br&gt;
+Digital Certificate authentication:
+&lt;/br&gt;
+The bidder shall authenticate the bid with his Digital Certificate for submitting the bid electronically on eProcurement platform and the bids not authenticated by digital certificate of the bidder will not be accepted on the eProcurement platform. 
+For obtaining Digital Signature Certificate, you may please Contact:
+
+Address for submission of Application for Digital Certificate: 
+
+
+TSTS Office, 2nd floor, HACA Bhavan, Opp Public Gardens, Saifabad, Hydrabad - 500004
+Contact Helpdesk : 9177769764
+
+(OR)
+You may please Contact Registration Authorities of any Certifying Authorities in India. The list of CAs are available by clicking the link https://tender.telangana.gov.in/digital-signature.html#
+
+3. Hard copies:
+
+i) Vide ref. G.O.Ms.No.174, I&amp;CAD dept dated:1-9-2008, submission of original hard copies of the uploaded scanned copies of Proof of online Payment (Remittance)/BG towards EMD by participating bidders to the tender inviting authority before the opening of the price bid is dispensed forthwith.
+
+ii) All the bidders shall invariably upload the scanned copies of Proof of online Payment (Remittance)/BG in eProcurement system and this will be the primary requirement to consider the bid responsive.
+
+iii) The department shall carry out the technical evaluation solely based on the uploaded certificates/documents, Proof of online Payment (Remittance)/BG towards EMD in the eProcurement system and open the price bids of the responsive bidders.
+
+iv) The department will notify the successful bidder for submission of original hardcopies of all the uploaded documents Proof of online Payment (Remittance)/BG towards EMD prior to entering into agreement.
+
+v) The successful bidder shall invariably furnish the original Proof of online Payment (Remittance)/BG towards EMD, Certificates/Documents of the uploaded scan copies to the Tender Inviting Authority before entering into agreement, either personally or through courier or post and the receipt of the same within the stipulated date shall be the responsibility of the successful bidder. The department will not take any responsibility for any delay in receipt/non-receipt of original Proof of online Payment (Remittance)/BG towards EMD, Certificates/Documents from the successful bidder before the stipulated time. On receipt of documents, the department shall ensure the genuinity of the Proof of online Payment (Remittance)/BG towards EMD and all other certificates/documents uploaded by the bidder in eProcurement system. In support of the qualification criteria before concluding the agreement.
+
+4. The GO. Ms. No. 174 -I&amp;CAD dated: 1-9-2008
+
+Deactivation of Bidders If any successful bidder fails to submit the original hard copies of uploaded certificates/documents, Proof of online Payment (Remittance)/BG towards EMD within stipulated time or if any variation is noticed between the uploaded documents and the hardcopies submitted by the bidder, as the successful bidder will be suspended from participating in the tenders on eProcurement platform for a period of 3 years. The eProcurement system would deactivate the user ID of such defaulting bidder based on the trigger/recommendation by the Tender Inviting Authority in the system. Besides this, the department shall invoke all processes of law including criminal prosecution of such defaulting bidder as an act of extreme deterrence to avoid delays in the tender process for execution of the development schemes taken up by the government. Other conditions as per tender document are applicable.
+
+The bidder is requested to get a confirmed acknowledgement from the Tender Inviting Authority a proof of Hardcopies submission to avoid any discrepancy.
+
+5. Payment of EMD:
+
+It is mandatory for all participant bidders to electronically pay EMD Online by utilizing the “Payment Gateway Service on E-Procurement platform&#034;. The Electronic Payment Gateway accepts all Master and Visa Credit Cards issued by any bank and Direct Debit facility/Net Banking/NEFT payment modes through ICICI Bank and/or Axis Bank and/or INDUS IND Bank and/or Kotak Bank Payment Gateways to facilitate the transaction. This is in compliance as per G.O.Ms.No. 14 Dated: 18-09-2017. A GST of 18.00% + Bank charges on the transaction amount payable to  TSTS  shall be applicable. In addition to this, Bidders can also pay the EMD through Download of PDF format of RTGS Challan for respective Payment gateway and pay the EMD through their Parent Bank account. Once the EMD is received by the EProcurement application, Bidders can automatically continue with their Bid Submission online.
+
+IMPORTANT NOTE REGARDING EMD PAYMENT:
+
+1. Bidders are encouraged to use only Net banking facility for payment of EMDs as far as possible for faster refunds in case of unsuccessful Bids for the Tender. 
+
+2. Bidders are advised not to use RTGS Challan downloads at the penultimate hour of Bid submission closing as any delay by their banker would not enable Bid submission on the platform. Please allow a minimum of 60 minutes for enabling “Continuation of Bid Submission” from the time the Pool Account receives credit of the EMD from the Bidder’s Bank for both NEFT and RTGS Transfers. For RTGS Transfers, the Pool Account can get immediate credit whereas NEFT transfers would follow RBI Payment Cycle time. 
+
+3. Bidders are advised to pay EMD Online atleast T-1 or T-2 days before Bid submission closing date (T= Bid submission closing date) to avoid last minute delays and denials of successful Bid submission and to take care of any delays in Banking procedures.
+
+Un Successful Bidder EMD Refund process: -
+
+The bid is declared unsuccessful, under the following circumstances.
+Bid submitted by the bidder is not the lowest bid.
+Upon Finalization of the L1 Bid.
+Technical Disqualification of the Bid in case of 2 cover system.
+EMD paid but bid not submitted
+
+EMD refund will be initiated by the Tender Inviting Authority directly and through Online only and through the same payment channels as EMD received by the Department. (RTGS / NEFT /Credit Card /Debit Card refund), within 30 days from the date of publishing the Decision / Result. However, Vupadhi /GoTS will not be held responsible for the delays occurring due to banking channels/procedures/processes of the respective vendor.
+
+IMPORTANT NOTE REGARDING EMD REFUNDS:
+
+Bidders are requested to use discretion in their choice of payment channel for remittance of EMD.
+
+Time taken for Refunds under Ideal conditions:  
+
+1. Net Banking / NEFT / RTGS Challan:  One (1) Banking Business Day from time of initiation of refund by Tender Inviting Authority subject to RTGS/NEFT timings of RBI. 
+2. Credit card/ Debit card: 7-10 working days from time of initiation of refund by the Tender Inviting Authority. However, this may be longer in case of certain bank cards. In case of delays, bidders are requested to contact the Card issuing Bank for faster resolution.
+
+6. Payment of Transaction Fee: 
+It is mandatory for all the participating bidders from 1st January 2006 to electronically pay a non-refundable Transaction Fee to M/s. TSTS, the service provider, through the &#034;Payment Gateway Service on E-Procurement Platform&#034;. The Electronic Payment Gateway accepts all MasterCard and Visa credit cards issued by any bank and Direct Debit facility/Net Banking of ICICI Bank, Axis Bank, IndusInd Bank and/or Kotak Bank to facilitate the transaction. This is in compliance with G.O. Ms. No. 13 dated 07.05.2006. A GST of 18.00% plus bank charges on the transaction amount payable to TSTS shall be applicable.
+ 
+As per G.O. Ms. No. 6, user departments shall collect 0.05% of ECV (Estimated Contract Value), with a minimum of ₹1,000 and no upper cap limit, from all participating bidders on the e-Procurement platform while participating in the e-Procurement process, in favour of the Managing Director, TSTS.
+ 
+7. Corpus Fund: 
+As per G.O. Ms. No. 6, user departments shall collect 0.05% of ECV (Estimated Contract Value), with a minimum of ₹1,000 and no upper cap limit, from successful bidders on the e-Procurement platform before entering into an agreement/issuing purchase orders, towards the e-Procurement Fund in favour of the Managing Director, TSTS.
+ 
+8. Tender Document:
+The bidder is requested to download the tender document and read all the terms and conditions mentioned in the tender Document and seek clarification if any from the Tender Inviting Authority. Any offline bid submission clause in the tender document could be neglected.
+The bidder has to keep track of any changes by viewing the Addendum/Corrigenda issued by the Tender Inviting Authority on time-to- time basis in the E-Procurement platform. The Department calling for tenders shall not be responsible for any claims/problems arising out of this. 
+
+9. Bid Submission Acknowledgement:
+The bidder shall complete all the processes and steps required for Bid submission. The system will generate an acknowledgement with a unique bid submission number after completing all the prescribed steps and processes by the bidder. Users may also note that the bids for which an acknowledgement is not generated by the e-procurement system are treated as invalid or not saved in the system. Such invalid bids are not made available to the Tender Inviting Authority for processing the bids. The Government of TS are not responsible for incomplete bid submission by users.</div>
+												<br>
+												<div class="modal-footer" id="divFt">
+													
+													<center>
+														<input type="button" class="Button" value="Close"
+															onclick="closeModel2();"></input>
+													</center>
+												</div>
+											</div>
+
+										</div>
+
+									</div>
+								</div>
+
+								
+							</div>
+						</div>
+
+					</div>
+				
+			
+		
+			
+		
+			
+		
+	</div>
+	<br />
+	
+
+	<!-- End Terms and Condition -->
+	<!--Start Enquiry Forms  -->
+	
+
+	
+		<div id="schedulesListHidden">
+			<div class="panel panel-primary">
+				<div class="panel-heading">
+					<div class="panel-title">
+						<span id="VTMSBodyContent_lblOtherDetails">Schedules Details</span>
+					</div>
+					<span class="pull-right clickable"><i
+						class="glyphicon glyphicon-chevron-up"></i></span>
+				</div>
+				<div class="panel-body">
+					<div class="table-responsive">
+						<table class="table table-bordered">
+							<thead>
+								<tr>
+									<th align="left" width="5%">S.No</th>
+									<th align="left">Schedule ID</th>
+									<th align="left">Schedule Name</th>
+									
+										<th align="center">Input Tax Credit</th>
+									
+
+									
+									
+										<th align="center" width="10%">View Details</th>
+									
+									
+								</tr>
+							</thead>
+							<tbody>
+								
+								
+									<tr>
+										<td align="left" class="tdwhite">1</td>
+										<td align="left" class="tdwhite">1</td>
+										<td align="left" class="tdwhite">High Speed Diesel</td>
+
+										
+											
+											
+												
+													
+														<td align="center" class="tdwhite"><label>No</label>
+														</td>
+													
+													
+												
+											
+										
+
+
+
+
+										
+										
+											<td align="center" class="tdwhite" width="10%"><a
+												href="#"
+												onclick="viewSchedulesStageforms('1','High Speed Diesel')">
+													<img style="border: none;"
+													src="/views/themes/currenttheme/images/search.svg">
+											</a></td>
+										
+										
+									</tr>
+								
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+
+		</div>
+		<script language="JavaScript">
+			var i = $
+			{
+				consolidationViewWorksBean.get("schedulesList").length
+			};
+
+			if (i > 0) {
+				$("#schedulesListHidden").show();
+
+			}
+
+			else {
+				$("#schedulesListHidden").hide();
+
+			}
+		</script>
+	
+	<br />
+
+	
+	<!-- Start Links -->
+	<br>
+
+	<!-- 		<applet id="signerApplet"
+			code="com.vupadhi.digitalverification.DigitalSignerApplet"
+			archive="DigitalSignerApplet.jar" width="1" height="1"> </applet> -->
+	<!-- End Links -->
+	<input type="hidden" name="hdnProcurementID"
+		value="681894" />
+	<input type="hidden" name="hdnIndentID"
+		value="681904" />
+	<input type="hidden" name="hdnTenderCategory"
+		value="102" />
+	<input type="hidden" name="hdnPreviousPage" value="TenderDetailsHome.html" />
+	<input type="hidden" name="hdnScheduleID" id="hdnScheduleID" />
+	<input type="hidden" name="hdnScheduleName" id="hdnScheduleName"
+		value="High Speed Diesel" />
+	<input type="hidden" name="hdnredirect" value="" />
+	<input type="hidden" name="hdnType" id="hdnType" value="current"></input>
+
+	<input type="hidden" name="hdnStageID" id="hdnStageID"></input>
+	<input type="hidden" name="nTenderFormID" id="nTenderFormID"></input>
+	<input type="hidden" name="hdnFormID" id="hdnFormID"></input>
+	<input type="hidden" name="hdnPreviousPge" id="hdnPreviousPge"
+		value="TenderDetailsHome.html" />
+	<input type="hidden" name="hdnImmediatePreviousPage"
+		id="hdnImmediatePreviousPage" value='TenderDetailsHome.html' />
+	<input type="hidden" name="popUPRequestParameter" value="" />
+	<input type="hidden" name="hdnCorrigendum" value="fromnit" />
+	<input type="hidden" name="hdnFormName" id="hdnFormName" />
+	<input type="hidden" name="hdnEnc" id="hdnEnc"
+		value='0'>
+	<input type="hidden" name="hdnNotifactionFlag" id="hdnNotifactionFlag" />
+	<input type="hidden" name="CSRFToken" value="25c87111-ba51-4569-b3df-599f287f4f0c" />
+<input type="hidden" name="hdnEncryptNames" value="hdnEncryptNames" />
+<input type="hidden" name="hdnEncryptValues" value="hdnEncryptValues" />
+</form>
+
+	</div>
+	<!-- container-fluid Ends Here -->
+
+
+	<script>
+		var str = document.getElementById("hdnEnc").value;
+		var isOLD = '0';
+		if (parseInt(str) == 1 && parseInt(isOLD) > 0) {
+			$("#isOLD").show();
+		} else {
+			$("#isOLD").hide();
+		}
+
+		function Click_Element() {
+			var modal = document.getElementById('txtShow');
+			modal.style.display = "block";
+
+		}
+
+		$(document).ready(function() {
+			//$("#txtShow").modal('hide');
+			var modal = document.getElementById('txtShow');
+			modal.style.display = "none";
+		});
+		function closeModel2() {
+			var modal = document.getElementById('txtShow');
+			modal.style.display = "none";
+		}
+	</script>
+	<div style="clear: both;"></div>
+	
+         
+    
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+window.history.forward(-1);
+window.location.hash="";
+window.location.hash="Again-No-back-button";//again because google chrome don't insert first hash into history
+window.onhashchange=function(){window.location.hash="";}
+
+
+ window.onload = function () {
+        noBack();
+    }
+    window.history.forward();
+    function noBack() {
+        window.history.forward();
+    }
+   
+</script> 
+</head>
+<body onpageshow="if (event.persisted) noBack();">  
+
+	
+
+<br>
+
+
+<script type="text/javascript" src="views/jsFiles/temp.test.js?ver=2016"></script> 
+<script type="text/javascript" src="views/jsFiles/tempTest.js?ver=2016"></script>
+<script type="text/javascript" src="views/jsFiles/temp.js?ver=2017"></script>
+<script type="text/javascript" src="views/jsFiles/genTemp.js?ver=20172305"></script>
+
+
+		           
+				 
+				   <script src="/views/jsFiles/emsigner.js?ver=07102026"></script>
+					
+					
+</body>
+</html>
+	<script
+		src='http://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js'></script>
+
+	<script type="text/javascript"
+		src="/views/themes/currenttheme/responsiveCSS.js"></script>
+
+</body>
+</html>

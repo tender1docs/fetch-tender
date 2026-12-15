@@ -1,0 +1,25 @@
+/** The state each website belongs to. A website not listed here shows its own key. */
+export const STATE_NAMES: Record<string, string> = {
+  ap: 'Andhra Pradesh',
+  tg: 'Telangana',
+  cg: 'Chhattisgarh',
+  br: 'Bihar',
+  ka: 'Karnataka',
+  goa: 'Goa',
+  tn: 'Tamil Nadu',
+  up: 'Uttar Pradesh',
+  as: 'Assam',
+  jk: 'Jammu & Kashmir',
+  kl: 'Kerala',
+  la: 'Ladakh',
+  pb: 'Punjab',
+  uk: 'Uttarakhand',
+  wb: 'West Bengal',
+  hp: 'Himachal Pradesh',
+  hr: 'Haryana',
+  ch: 'Chandigarh',
+  cppp: 'Central (CPPP)',
+  central: 'Central (eTenders)',
+  gem: 'GeM (all India)',
+};
+export const stateOf = (siteKey: string) => STATE_NAMES[siteKey] ?? siteKey.toUpperCase();

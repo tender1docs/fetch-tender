@@ -1,0 +1,567 @@
+{
+ "orgtenderid": 143517,
+ "tenderrefno": "Scuba diving/ BIPARD/2026/51",
+ "description": "Empanelment of Agency for Organising Scuba Diving Activities and Providing \nComprehensive Travel, Accommodation, Meal and Allied Tour Management Services at \nPort Blair (Andaman & Nicobar Islands) and Lakshadweep for BIPARD, Gaya.",
+ "pacamt": 0.0,
+ "offerValidity": 180,
+ "tenderPreviewMap": {
+  "tenderType": "Open Tender",
+  "catagory": {
+   "categoryDescription": "ITEM RATE"
+  },
+  "creatorDetail": {
+   "OrgHirarchy": {
+    "1": "Government of Bihar",
+    "2": "Bihar Institute of Public Administration and Rural Development (BIPARD)",
+    "3": "BIPARD"
+   },
+   "DealingOfficer": "Test Officer (ASSISTANT DIRECTOR)"
+  }
+ },
+ "tenderIssuingAuthority": {
+  "tenderIssuingAuthorityName": "Test Officer",
+  "tenderIssuingAuthorityDesignation": "Assistant Director",
+  "address": "Test Office, Gaya",
+  "contactNo": "0000000000",
+  "email": "officer@example.org"
+ },
+ "templates": [
+  {
+   "shortName": "rfqdate",
+   "longName": "Fixed_rfqdate_dataset",
+   "templategroupId": 33434,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Date Schedule"
+   },
+   "templateFieldList": [
+    {
+     "code": "bid_start_date",
+     "longName": "Bid Submission Start Date",
+     "controlTypeId": 104,
+     "value": "1795098600000"
+    },
+    {
+     "code": "bid_end_date",
+     "longName": "Bid Submission Due Date",
+     "controlTypeId": 104,
+     "value": "1796040000000"
+    },
+    {
+     "code": "bid_open_date",
+     "longName": "Bid Open Date",
+     "controlTypeId": 104,
+     "value": "1796041800000"
+    },
+    {
+     "code": "doc_sub_date",
+     "longName": "Physical doc Submission End Date as allowed in the tender document",
+     "controlTypeId": 104,
+     "value": null
+    }
+   ]
+  },
+  {
+   "shortName": "prebiddiscussion",
+   "longName": "Pre Bid Discussion",
+   "templategroupId": 33435,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Pre-bid Discussion"
+   },
+   "templateFieldList": [
+    {
+     "code": "discussion_type",
+     "longName": "Pre-Bid Discussion Type",
+     "controlTypeId": 106,
+     "value": "ONLINE"
+    },
+    {
+     "code": "meeting_start_date",
+     "longName": "Pre-Bid Meeting Start Date",
+     "controlTypeId": 104,
+     "value": "1795595400000"
+    },
+    {
+     "code": "meeting_end_date",
+     "longName": "Pre-Bid Meeting End Date",
+     "controlTypeId": 104,
+     "value": "1795597200000"
+    },
+    {
+     "code": "venue",
+     "longName": "Venue Details",
+     "controlTypeId": 107,
+     "value": "meet.google.com/eiv-mwqx-fqw"
+    },
+    {
+     "code": "remarks",
+     "longName": "Remarks",
+     "controlTypeId": 107,
+     "value": null
+    }
+   ]
+  },
+  {
+   "shortName": "rfqpayment",
+   "longName": "Fixed_rfqpayment_dataset",
+   "templategroupId": 33436,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Payment"
+   },
+   "templateFieldList": [
+    {
+     "code": "payment_type",
+     "longName": "Payment Type",
+     "controlTypeId": 106,
+     "value": "EMD"
+    },
+    {
+     "code": "amount",
+     "longName": "Amount",
+     "controlTypeId": 100,
+     "value": "150000"
+    },
+    {
+     "code": "payment_mode",
+     "longName": "Payment Mode",
+     "controlTypeId": 100,
+     "value": "Internet Payment Gateway(IPG),Challan|Bank Guarantee"
+    },
+    {
+     "code": "payment_currency",
+     "longName": "Payment Currency",
+     "controlTypeId": 106,
+     "value": "INR"
+    },
+    {
+     "code": "exemption_flag",
+     "longName": "Exemption Allowed/Disallowed",
+     "controlTypeId": 102,
+     "value": "N"
+    },
+    {
+     "code": "supporting_doc",
+     "longName": "Exemption Reason",
+     "controlTypeId": 100,
+     "value": ""
+    }
+   ]
+  },
+  {
+   "shortName": "rfqpayment",
+   "longName": "Fixed_rfqpayment_dataset",
+   "templategroupId": 33436,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Payment"
+   },
+   "templateFieldList": [
+    {
+     "code": "payment_type",
+     "longName": "Payment Type",
+     "controlTypeId": 106,
+     "value": "Tender Fee"
+    },
+    {
+     "code": "amount",
+     "longName": "Amount",
+     "controlTypeId": 100,
+     "value": "3000"
+    },
+    {
+     "code": "payment_mode",
+     "longName": "Payment Mode",
+     "controlTypeId": 100,
+     "value": "Internet Payment Gateway(IPG),Challan|"
+    },
+    {
+     "code": "payment_currency",
+     "longName": "Payment Currency",
+     "controlTypeId": 106,
+     "value": "INR"
+    },
+    {
+     "code": "exemption_flag",
+     "longName": "Exemption Allowed/Disallowed",
+     "controlTypeId": 102,
+     "value": "N"
+    },
+    {
+     "code": "supporting_doc",
+     "longName": "Exemption Reason",
+     "controlTypeId": 100,
+     "value": ""
+    }
+   ]
+  },
+  {
+   "shortName": "rfqpayment",
+   "longName": "Fixed_rfqpayment_dataset",
+   "templategroupId": 33436,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Payment"
+   },
+   "templateFieldList": [
+    {
+     "code": "payment_type",
+     "longName": "Payment Type",
+     "controlTypeId": 106,
+     "value": "Tender Processing Fee"
+    },
+    {
+     "code": "amount",
+     "longName": "Amount",
+     "controlTypeId": 100,
+     "value": "1180"
+    },
+    {
+     "code": "payment_mode",
+     "longName": "Payment Mode",
+     "controlTypeId": 100,
+     "value": "Internet Payment Gateway(IPG),Challan|"
+    },
+    {
+     "code": "payment_currency",
+     "longName": "Payment Currency",
+     "controlTypeId": 106,
+     "value": "INR"
+    },
+    {
+     "code": "exemption_flag",
+     "longName": "Exemption Allowed/Disallowed",
+     "controlTypeId": 102,
+     "value": "N"
+    },
+    {
+     "code": "supporting_doc",
+     "longName": "Exemption Reason",
+     "controlTypeId": 100,
+     "value": ""
+    }
+   ]
+  },
+  {
+   "shortName": "general_particulars_rh",
+   "longName": "GENERAL PARTICULARS RH",
+   "templategroupId": 33439,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "GENERAL PARTICULARS"
+   },
+   "templateFieldList": [
+    {
+     "code": "unf1",
+     "longName": "Description",
+     "controlTypeId": 107,
+     "value": "Name of the Bidder"
+    }
+   ]
+  },
+  {
+   "shortName": "general_particulars_rh",
+   "longName": "GENERAL PARTICULARS RH",
+   "templategroupId": 33439,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "GENERAL PARTICULARS"
+   },
+   "templateFieldList": [
+    {
+     "code": "unf1",
+     "longName": "Description",
+     "controlTypeId": 107,
+     "value": "Address of the Bidder"
+    }
+   ]
+  },
+  {
+   "shortName": "general_particulars_rh",
+   "longName": "GENERAL PARTICULARS RH",
+   "templategroupId": 33439,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "GENERAL PARTICULARS"
+   },
+   "templateFieldList": [
+    {
+     "code": "unf1",
+     "longName": "Description",
+     "controlTypeId": 107,
+     "value": "Status of the Company (Public Ltd/Pvt. Ltd/Proprietorship)"
+    }
+   ]
+  },
+  {
+   "shortName": "br_rfq_technical",
+   "longName": "BR RFQ TECHNICAL",
+   "templategroupId": 33440,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Terms and Conditions"
+   },
+   "templateFieldList": [
+    {
+     "code": "unf1",
+     "longName": "Clause No.",
+     "controlTypeId": 100,
+     "value": null
+    },
+    {
+     "code": "unf2",
+     "longName": "Specification",
+     "controlTypeId": 107,
+     "value": "Accept all terms and conditions as per RFP"
+    },
+    {
+     "code": "unf3",
+     "longName": "Attachment",
+     "controlTypeId": 108,
+     "value": null
+    }
+   ]
+  },
+  {
+   "shortName": "rfqattachment",
+   "longName": "Fixed_rfqattachment_dataset",
+   "templategroupId": 33437,
+   "isDownloadPossible": "Y",
+   "subProcess": {
+    "description": "Attachments"
+   },
+   "templateFieldList": [
+    {
+     "code": "label",
+     "longName": "Label",
+     "controlTypeId": 100,
+     "value": "NIT"
+    },
+    {
+     "code": "file_name",
+     "longName": "File Name",
+     "controlTypeId": 100,
+     "value": "(e-Short Tender Notice)NIT No-51.pdf"
+    },
+    {
+     "code": "attach_file",
+     "longName": "Attach File",
+     "controlTypeId": 108,
+     "value": "33437/1795093101183_(e-Short Tender Notice)NIT No-51.pdf|511773|(e-Short Tender Notice)NIT No-51.pdf"
+    }
+   ]
+  },
+  {
+   "shortName": "rfqattachment",
+   "longName": "Fixed_rfqattachment_dataset",
+   "templategroupId": 33437,
+   "isDownloadPossible": "Y",
+   "subProcess": {
+    "description": "Attachments"
+   },
+   "templateFieldList": [
+    {
+     "code": "label",
+     "longName": "Label",
+     "controlTypeId": 100,
+     "value": "RFP"
+    },
+    {
+     "code": "file_name",
+     "longName": "File Name",
+     "controlTypeId": 100,
+     "value": "RFP for Empanelment of agencies for scuba diving.pdf"
+    },
+    {
+     "code": "attach_file",
+     "longName": "Attach File",
+     "controlTypeId": 108,
+     "value": "33437/1795093101219_RFP for Empanelment of agencies for scuba diving.pdf|414106|RFP for Empanelment of agencies for scuba diving.pdf"
+    }
+   ]
+  },
+  {
+   "shortName": "requiredbidderattachment",
+   "longName": "requiredbidderattachment",
+   "templategroupId": 33438,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Required Attachment from Bidder"
+   },
+   "templateFieldList": [
+    {
+     "code": "supporting_doc",
+     "longName": "Supporting Document",
+     "controlTypeId": 100,
+     "value": "Undertaking on Total Responsibility"
+    },
+    {
+     "code": "mandatory_flag",
+     "longName": "Mandatory",
+     "controlTypeId": 102,
+     "value": "Y"
+    },
+    {
+     "code": "exemption_flag",
+     "longName": "Allow Exemption",
+     "controlTypeId": 102,
+     "value": "N"
+    },
+    {
+     "code": "attachment_group",
+     "longName": "Attachement Group",
+     "controlTypeId": 106,
+     "value": "Others"
+    },
+    {
+     "code": "evaluation_type",
+     "longName": "Evaluation Type",
+     "controlTypeId": 106,
+     "value": "BidPart1"
+    }
+   ]
+  },
+  {
+   "shortName": "requiredbidderattachment",
+   "longName": "requiredbidderattachment",
+   "templategroupId": 33438,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Required Attachment from Bidder"
+   },
+   "templateFieldList": [
+    {
+     "code": "supporting_doc",
+     "longName": "Supporting Document",
+     "controlTypeId": 100,
+     "value": "Non-Blacklisting Declaration"
+    },
+    {
+     "code": "mandatory_flag",
+     "longName": "Mandatory",
+     "controlTypeId": 102,
+     "value": "Y"
+    },
+    {
+     "code": "exemption_flag",
+     "longName": "Allow Exemption",
+     "controlTypeId": 102,
+     "value": "N"
+    },
+    {
+     "code": "attachment_group",
+     "longName": "Attachement Group",
+     "controlTypeId": 106,
+     "value": "Others"
+    },
+    {
+     "code": "evaluation_type",
+     "longName": "Evaluation Type",
+     "controlTypeId": 106,
+     "value": "BidPart1"
+    }
+   ]
+  },
+  {
+   "shortName": "requiredbidderattachment",
+   "longName": "requiredbidderattachment",
+   "templategroupId": 33438,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "Required Attachment from Bidder"
+   },
+   "templateFieldList": [
+    {
+     "code": "supporting_doc",
+     "longName": "Supporting Document",
+     "controlTypeId": 100,
+     "value": "Particulars of the Bidder"
+    },
+    {
+     "code": "mandatory_flag",
+     "longName": "Mandatory",
+     "controlTypeId": 102,
+     "value": "Y"
+    },
+    {
+     "code": "exemption_flag",
+     "longName": "Allow Exemption",
+     "controlTypeId": 102,
+     "value": "N"
+    },
+    {
+     "code": "attachment_group",
+     "longName": "Attachement Group",
+     "controlTypeId": 106,
+     "value": "Others"
+    },
+    {
+     "code": "evaluation_type",
+     "longName": "Evaluation Type",
+     "controlTypeId": 106,
+     "value": "BidPart1"
+    }
+   ]
+  },
+  {
+   "shortName": "boq_lump_sum_rate",
+   "longName": "BOQ Lump Sum Rate",
+   "templategroupId": 33452,
+   "isDownloadPossible": null,
+   "subProcess": {
+    "description": "BOQ"
+   },
+   "templateFieldList": [
+    {
+     "code": "item_code",
+     "longName": "ITEM CODE",
+     "controlTypeId": 100,
+     "value": "Scuba diving/BIPARD/2026/51"
+    },
+    {
+     "code": "item_name",
+     "longName": "ITEM NAME",
+     "controlTypeId": 100,
+     "value": "Empanelment of Agency for Organising Scuba Diving Activities and Providing  Comprehensive Travel, Accommodation, Meal and Allied Tour Management Services at  Port Blair (Andaman & Nicobar Islands) and Lakshadweep for BIPARD, Gaya."
+    },
+    {
+     "code": "uom",
+     "longName": "UOM",
+     "controlTypeId": 106,
+     "value": "Per Unit"
+    },
+    {
+     "code": "item_qty",
+     "longName": "Quantity",
+     "controlTypeId": 100,
+     "value": "0"
+    },
+    {
+     "code": "sor_rate",
+     "longName": "Estimated Cost",
+     "controlTypeId": 100,
+     "value": "0"
+    },
+    {
+     "code": "estimat_price",
+     "longName": "SOR Total",
+     "controlTypeId": 100,
+     "value": "1"
+    },
+    {
+     "code": "unf1",
+     "longName": "BOQ Attachment",
+     "controlTypeId": 108,
+     "value": "33452/1795093054472_BoQ Scuba.xlsx|BoQ Scuba.xlsx"
+    },
+    {
+     "code": "mandatory_item",
+     "longName": "Mandatory Item",
+     "controlTypeId": 106,
+     "value": "Yes"
+    }
+   ]
+  }
+ ]
+}

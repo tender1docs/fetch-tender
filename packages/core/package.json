@@ -1,0 +1,5 @@
+{
+  "name": "@tender/core", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts", "./normalise": "./src/normalise.ts" },
+  "dependencies": { "dotenv": "^18.0.10", "mongoose": "^9.13.1", "zod": "^4.6.7" }
+}

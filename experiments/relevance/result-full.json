@@ -1,0 +1,63 @@
+{
+ "keyword": "food",
+ "model": "gemini-3.8-flash",
+ "sample": [
+  "tg:740166",
+  "ap:1010425",
+  "tg:747751",
+  "ap:1010191",
+  "ap:1010548",
+  "tg:748260",
+  "tg:750214",
+  "tg:747675",
+  "tg:750260",
+  "ap:1010033",
+  "tg:749612",
+  "ap:1010813",
+  "tg:749854",
+  "tg:748674",
+  "ap:1010397",
+  "tg:750818",
+  "ap:1006209",
+  "tg:749921",
+  "ap:1007767",
+  "tg:749098"
+ ],
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "role": "model",
+     "parts": [
+      {
+       "text": "{\n  \"related\": [\n    13,\n    16,\n    19,\n    20\n  ]\n}",
+       "thoughtSignature": "AY89a1+v9L/eXn6EBVPNR/4QxUeqoRNzTlv0wgobl5EzwBiAWAonYA4B92lU+7uxGAYpWNshElj/NL6V79DomDhqbqxbgYerbEVF1GBX6H5NJXPxiVZcD0Z3eanfMqveMxCek9VOuM40/SgCUG3wrQOjISGeigC0rIBrTibPmg=="
+      }
+     ]
+    },
+    "finishReason": "STOP"
+   }
+  ],
+  "usageMetadata": {
+   "promptTokenCount": 1193,
+   "candidatesTokenCount": 31,
+   "totalTokenCount": 1224,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 1193
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 31
+    }
+   ]
+  },
+  "modelVersion": "gemini-3.8-flash",
+  "createTime": "2026-11-28T06:51:14.471210Z",
+  "responseId": "4nkKa6rhHO3i8vUPheTGGQ"
+ }
+}

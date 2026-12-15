@@ -1,0 +1,35 @@
+{
+ "model": "qwen2.5:3b",
+ "perRequest": 20,
+ "tenders": 100,
+ "knownFood": 17,
+ "found": 7,
+ "flagged": 16,
+ "notOnKnownList": 9,
+ "failedBatches": 0,
+ "seconds": 44,
+ "agreesWithGemini": 80,
+ "missed": [
+  "tg:750818 PROCUREMENT OF PROVISIONS FOR THE YEAR 2026-27 (01.01.2027 to 31.12.2027)",
+  "ap:1007767 Procurement of provisions Sri Vaibhav Venkateswara Swamy Devasthanam",
+  "ap:1010343 Procurement of 5,00,000 Kgs of Cow Ghee through Tankers from the AP Dairies",
+  "ap:1010238 Supply of Non Perishable Dietary Items and Milk to Dr BR Ambedkar Gurukulams PACKAGE I for",
+  "tg:749472 Procurement and Supply of Eggs to All Institutions for the year 2026-27",
+  "tg:749841 Procurement and supply of RG Dal",
+  "ap:1010242 Supply of Non Perishable Dietary items and Milk to Dr B R Ambedkar Gurukulams Package II f",
+  "ap:1010243 Supply of Non Perishable Dietary items and Milk to Dr B R Ambedkar Gurukulams Package III ",
+  "tg:750183 procurement of Eggs(hen) to all AWCs Residential institutions KGBVs and welfare Hostels in",
+  "ap:1010509 SUPPLY OF VEGETABLES AT RAITHU BAZAAR RATES WITH DISCOUNT INCLUDING FREE TRANSPORTATION"
+ ],
+ "extra": [
+  "tg:740166 Supply of NRVs for steam and feed Water lines for Unit-1 and 2 Boilers/Stage-I/BTPS",
+  "tg:747675 BOP-I-Supply of SAM TURBO make spares for Ash slurry disposal pumps MODEL AR300/750A in As",
+  "tg:749948 Laying of CC road from Plot No.96/A to 159/A Lane No. 1 in MLA Colony, ward-221, Banjara H",
+  "tg:749814 Widening of BT on R/F Sampally to Mallareddypally connecting to Vennached of Kosgi Mandal ",
+  "tg:750583 Providing permanent water supply and sanitation facilites by construction 60 KL OHSR, dril",
+  "tg:750645 Raising of Compound Wall, Providing Shed and other maintence works to Panchamukhi Hanuma V",
+  "tg:750010 Reconstruction of Sri Nalla Pochamma Temple, Pragathi Nagar Colony, Bhag Hayathnagar, Rang",
+  "tg:746741 Procurement of Flight Bars for 500TPH Feeder Breakers working at various CHPs of SCCL on R",
+  "tg:750608 Drilling of Boreholes from Surface to Underground for Pump Delivery and Stowing Purpose at"
+ ]
+}

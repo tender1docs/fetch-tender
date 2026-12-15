@@ -1,0 +1,32 @@
+{
+  "name": "tender",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json && tsc --noEmit -p apps/web",
+    "cli": "tsx apps/worker/src/cli.ts",
+    "worker": "tsx apps/worker/src/main.ts",
+    "worker:supervised": "bash scripts/run-worker.sh",
+    "api": "tsx apps/api/src/main.ts",
+    "user": "tsx apps/api/src/createUser.ts"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.1",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "@types/yauzl": "^3.4.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

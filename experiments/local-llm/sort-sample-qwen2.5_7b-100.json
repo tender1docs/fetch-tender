@@ -1,0 +1,31 @@
+{
+ "model": "qwen2.5:7b",
+ "perRequest": 100,
+ "tenders": 100,
+ "knownFood": 17,
+ "found": 7,
+ "flagged": 12,
+ "notOnKnownList": 5,
+ "failedBatches": 0,
+ "seconds": 77,
+ "agreesWithGemini": 86,
+ "missed": [
+  "tg:750818 PROCUREMENT OF PROVISIONS FOR THE YEAR 2026-27 (01.01.2027 to 31.12.2027)",
+  "ap:1007767 Procurement of provisions Sri Vaibhav Venkateswara Swamy Devasthanam",
+  "tg:750378 District level Tender for procurement and supply of Eggs (hen) for supply of Eggs (Hen) as",
+  "ap:1007319 Supply of vegetables items (as per indent) and banana fruits to Sri Venkateswara Veda Vijn",
+  "tg:749841 Procurement and supply of RG Dal",
+  "ap:1010242 Supply of Non Perishable Dietary items and Milk to Dr B R Ambedkar Gurukulams Package II f",
+  "tg:750183 procurement of Eggs(hen) to all AWCs Residential institutions KGBVs and welfare Hostels in",
+  "tg:749098 For Empanelment of Manufacturers / Cooperatives / Vendors / Suppliers at the Hyderabad Agr",
+  "tg:749232 District Level Tender for Procurement and supply of Eggs Hen as per AGMARK and other speci",
+  "ap:1010509 SUPPLY OF VEGETABLES AT RAITHU BAZAAR RATES WITH DISCOUNT INCLUDING FREE TRANSPORTATION"
+ ],
+ "extra": [
+  "ap:1006209 SUPPLY OF COLLECTING ELECTRODES FOR CERM OF ESP S FOR UNIT-3 SDSTPS",
+  "tg:750645 Raising of Compound Wall, Providing Shed and other maintence works to Panchamukhi Hanuma V",
+  "tg:746741 Procurement of Flight Bars for 500TPH Feeder Breakers working at various CHPs of SCCL on R",
+  "tg:748909 BT Renewals on Road from R and B Road Achulapur to Kommuguda in Tandur Mandal of Mancheria",
+  "tg:750416 Reconstruction of Sri Shivakeshava Swamy Temple, Suraram (V), Elkaturthy (M), Hanamkonda D"
+ ]
+}

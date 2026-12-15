@@ -1,0 +1,14 @@
+{
+  "name": "@tender/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "google-auth-library": "^11.3.4",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "yauzl": "^3.4.0"
+  }
+}

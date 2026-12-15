@@ -1,0 +1,16 @@
+{
+ "model": "qwen2.5:7b",
+ "perRequest": 20,
+ "tenders": 100,
+ "knownFood": 17,
+ "found": 16,
+ "flagged": 16,
+ "notOnKnownList": 0,
+ "failedBatches": 0,
+ "seconds": 56,
+ "agreesWithGemini": 100,
+ "missed": [
+  "tg:749098 For Empanelment of Manufacturers / Cooperatives / Vendors / Suppliers at the Hyderabad Agr"
+ ],
+ "extra": []
+}

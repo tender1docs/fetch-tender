@@ -1,0 +1,551 @@
+
+
+
+
+
+
+
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>e Procurement</title>
+<script type="text/javascript" src="/views/Scripts/jquery-1.6.4.js?ver=2016"></script>
+<link href="/views/themes/currenttheme/style_new.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript">
+function fnBack()
+{
+	
+	temp(tempName, 'viewTenderDocBean');
+    document.viewTenderDocBean.action = "ViewTender.html";
+	document.viewTenderDocBean.method = "POST";
+	document.viewTenderDocBean.submit();
+}
+ function fnBulkDownload()
+{    temp(tempName, 'viewTenderDocBean');
+	document.viewTenderDocBean.action = "BulkDownLoad.html";
+	document.viewTenderDocBean.method = "POST";
+	document.viewTenderDocBean.submit();
+}
+ function downloadFun(docID, docNme,sPath) {
+	  
+	 	document.viewTenderDocBean.hdndocIds.value = docID;
+	 	document.viewTenderDocBean.hdndocName.value = docNme;
+	 	document.viewTenderDocBean.hdnsPath.value = sPath;
+	    temp(tempName, 'viewTenderDocBean');
+		document.viewTenderDocBean.action = "DownLoadFile.html";
+		document.viewTenderDocBean.method = "POST";
+		document.viewTenderDocBean.submit();
+	}
+ 
+ function fnviewBoqItemDetails()
+ {
+     temp(tempName, 'viewTenderDocBean');
+ 	document.viewTenderDocBean.action = "BoqItems.html";
+ 	document.viewTenderDocBean.method = "POST";
+ 	document.viewTenderDocBean.submit();
+ 	}
+  
+ /* 
+	function verifyDtls(signedDls,publicKey,tenderDocID,docNme,sPath,certDetails)
+	{
+		
+		 var cert = certDetails.split("<b>");
+  		 var i;
+  		 var len = parseInt(cert.length);
+  		 var validDtls = "";
+  		
+  		for (i = 0; i < len; i++)
+  		{
+  			validDtls += cert[i] + "\n"+ "\n";
+  		} 
+		
+		document.viewTenderDocBean.hdndocIds.value =tenderDocID;
+		document.viewTenderDocBean.hdndocName.value = docNme;
+		
+		document.viewTenderDocBean.hdnsPath.value = sPath;
+		
+		var queryString = $("form").serialize();
+		
+		$.ajax({
+			type : "POST",
+			url : "byteCodeConverter.html?CSRFToken="+$("input[name=CSRFToken]").val(),
+		    data : queryString,
+			cache : true,
+			success : function(response) 
+			{
+			 	  var sign = signerApplet.VerifySignature(response,signedDls, publicKey);
+				
+				  if(sign == true)
+					{
+						alert(validDtls);
+					}else
+						{
+// 							alert("Data Tampered");
+						}
+			},
+			error : function(e) {
+		
+				alert('Error: ' + e);
+				
+			},
+			failure : function(e) {
+				alert('Error: ' + e);
+			} 
+		});
+		
+		
+	
+		
+	}  */
+	
+	
+
+	function verifyDtls(signedDls,publicKey,tenderDocID,docNme,sPath,certDetails)
+	{
+		
+		 var cert = certDetails.split("<b>");
+  		 var i;
+  		 var len = parseInt(cert.length);
+  		 var validDtls = "";
+  		
+  		for (i = 0; i < len; i++)
+  		{
+  			validDtls += cert[i] + "\n"+ "\n";
+  		} 
+		
+		document.viewTenderDocBean.hdndocIds.value =tenderDocID;
+		document.viewTenderDocBean.hdndocName.value = docNme;
+		
+		document.viewTenderDocBean.hdnsPath.value = sPath;
+		
+		var queryString = $("form").serialize();
+		
+		$.ajax({
+			type : "POST",
+			url : "byteCodeConverter.html?CSRFToken="+$("input[name=CSRFToken]").val(),
+		    data : queryString,
+			cache : true,
+			success : function(response) 
+			{
+			 	 
+			 		var queryString1 = $("form").serialize();
+					$
+							.ajax({
+								type : "POST",
+								url : "VerifySignature.html?CSRFToken="+$("input[name=CSRFToken]").val()+"&signdata="+response+"&signature="+signedDls,
+								data : queryString1,
+								cache : true,
+								success : function(response) {							
+										alert(response);							
+								},
+								error : function(e) {
+									alert('Error: ' + e);
+								},
+								failure : function(e) {
+									alert('Error: ' + e);
+								}
+							});
+			},
+			error : function(e) {
+		
+				alert('Error: ' + e);
+				
+			},
+			failure : function(e) {
+				alert('Error: ' + e);
+			} 
+		});
+		
+		
+	
+		
+	} 
+</script>
+</head>
+<body>
+
+	    
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>:: Telangana eProcurement Portal ::</title>
+    <link href="/views/themes/currenttheme/style_new.css"
+	rel="stylesheet" type="text/css" />
+    <script src="/views/PagerFiles/jquery-latest.min.js?ver=2016"></script>
+	<link rel="stylesheet" href="/views/PagerFiles/theme.blue.css">
+	<script src="/views/PagerFiles/jquery.tablesorter.js?ver=2016"></script>
+	<link rel="stylesheet" href="/views/PagerFiles/jquery.tablesorter.pager.css">
+	<script src="/views/PagerFiles/jquery.tablesorter.pager.js?ver=2016"></script>
+	
+<script id="js">$(function(){
+	var pagerOptions = {		
+		container: $(".pager"),
+		size: 10
+
+	};
+	$("#pagetable")		
+		.tablesorter({
+			theme: 'blue',
+			widthFixed: true,
+			widgets: ['zebra']
+		})
+		.tablesorterPager(pagerOptions);
+
+});</script>
+		<script type="text/javascript">
+
+	$(document).ready(function() {		
+		$(".GridBG tbody tr:even").addClass("GridEvenRow");
+		$(".GridBG tbody tr:odd").addClass("GridOddRow");
+		$(".DescBG td:even").addClass("GridEvenRow");
+		$(".DescBG td:odd").addClass("GridOddRow");
+		$(".TenderHeadeBG tr:even").addClass("GridEvenRow");
+		$(".TenderHeadeBG tr:odd").addClass("GridOddRow");			
+	}); 
+</script>
+</head>
+<body>
+
+   <iframe name='gToday:datetime:agenda.js:gfPop:plugins_12.js'
+			id='gToday:datetime:agenda.js:gfPop:plugins_12.js'
+			src='/views/Calender/ipopengDTP.htm' scrolling='no'
+			frameborder='0' class="CalFrame"> </iframe>
+
+		<iframe name='gToday:datetime:agenda.js:gfPop1:plugins.js'
+			id='gToday:datetime:agenda.js:gfPop1:plugins.js'
+			src='/views/Calender/ipopengDTP.htm' scrolling='no'
+			frameborder='0' class="CalFrame"> </iframe>
+
+
+		<iframe name='gToday:datetime:agenda.js:gfPop2:pluginsDateTime.js'
+			id='gToday:datetime:agenda.js:gfPop2:pluginsDateTime.js'
+			src='/views/Calender/ipopengDTP.htm' scrolling='no'
+			frameborder='0' class="CalFrame"> </iframe>
+			
+<header class="tsHeader">
+
+			<img src="/views/themes/latestTheme/homepage/images/header1.jpg" title="Welcome to Telangana State eProcurement Portal" alt="Welcome to Telangana State eProcurement Portal" width="100%" id="tsHeaderImg">
+
+		</header>
+
+
+</body>
+</html> 
+
+<div align="left" class="PageTitle">View Tender Documents</div>
+ 
+
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+
+
+<script>
+function get_transfer_key_flag()
+{
+	var queryString = new FormData(document.getElementById("tenderForm"));
+	$.ajax({
+		type : "POST",
+		url : "getTransferKeyFlag.html",
+		data : queryString,
+		dataType : 'text',
+		cache : true,
+		processData : false,
+		contentType : false,
+		success : function(response)
+		{
+			if (response == "1") {
+				window.location.href = "SessionTimeOut.jsp?error=5";
+			}
+		},
+		error : function(e)
+		{
+			alert('Error: ' + e);
+		},
+		failure : function(e)
+		{
+			alert('Error: ' + e);
+		}
+	});
+}
+	function get_transfer_key_flag_onload()
+	{
+		setInterval(get_transfer_key_flag, 10000);
+	}
+</script>
+</head>
+<body>
+	<form id="tenderForm" name="tenderForm" action="/ViewTenderDocuments.html" method="post">
+		<table width="98%" align="center" cellpadding="0" cellspacing="0">
+			<tbody>
+				<tr>
+					<td width="1%" nowrap="nowrap" valign="top">
+						<img src="views/themes/currenttheme/images/LeftCurve.gif" width="14" height="24">
+					</td>
+					<td width="3%" valign="middle" nowrap="nowrap" class="GridHeader">
+						<span id="lblTenderDocFeeDetails3">Current Tender Details</span>
+					</td>
+					<td width="1%" nowrap="nowrap" valign="top">
+						<img src="views/themes/currenttheme/images/RightCurve.gif" width="25" height="24">
+					</td>
+					<td width="95%" valign="bottom" class="tdSpacer">&nbsp;</td>
+				</tr>
+			</tbody>
+		</table>
+		<table width="98%" border="0" align="center" cellpadding="0" cellspacing="0">
+			<tr>
+				<td class="tdOuter">
+					<table cellpadding="3" cellspacing="1" width="100%">
+						<tr>
+							<td width="20%" align="right" class="tdlight">
+								<span class="TextHead"> Tender ID </span>
+							</td>
+							<td width="30%" align="left" class="tdwhite">
+								<span class="TextNormal">748905</span>
+							</td>
+							<td width="20%" align="right" class="tdlight">
+								<span class="TextHead"> Enquiry/IFB/Tender Notice Number </span>
+							</td>
+							<td width="30%" align="left" class="tdwhite">
+								<span class="TextNormal">E0426O0174R</span>
+							</td>
+						</tr>
+						<tr>
+							<td align="right" class="tdlight">
+								<span class="TextHead">Name of Work </span>
+							</td>
+							<td align="left" class="tdwhite">
+								<span class="TextNormal">Procurement of High Speed Diesel (HSD) on Rate Contract basis for a period of two years.</span>
+							</td>
+							<td align="right" class="tdlight">
+								<span class="TextHead">Tender Category</span>
+							</td>
+							<td width="20%" align="left" class="tdwhite">
+								<span class="TextNormal">Products</span>
+							</td>
+						</tr>
+						<tr>
+							<td align="right" class="tdlight">
+								<span class="TextHead">Tender Type</span>
+							</td>
+							<td align="left" class="tdwhite">
+								<span class="TextNormal">OPEN
+								
+										
+										- NCB
+										
+										
+										
+										
+								</span>
+							</td>
+							<td align="right" class="tdlight">
+								<span class="TextHead"> Estimated Contract Value</span>
+							</td>
+							
+								
+								 
+									
+									
+										
+										
+											<td align="left" class="tdwhite">
+												<span class="TextNormal">118170000000</span>
+											</td>
+										
+									
+								
+								
+							
+						</tr>
+						<tr>
+							<td align="right" class="tdlight">
+								<span class="TextHead">Bid Submission Closing Date</span>
+							</td>
+							<td align="left" class="tdwhite">
+								<span class="TextNormal">07/12/2026 05:00 PM</span>
+							</td>
+							<td align="right" class="tdlight">
+								<span class="TextHead">Tender Evaluation Type</span>
+							</td>
+							<td align="left" class="tdwhite">
+								<span class="TextNormal">Item Wise</span>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		<div class="bgSpacer"></div>
+		<br />
+		<input type="hidden" name="hdnProcurementID" value="681894">
+		<input type="hidden" name="hdnIndentID" value="681904">
+		<input type="hidden" name="hdnTenderId" value="748905">
+		<input type="hidden" name="hdnType" value="101">
+		<input type="hidden" name="hdnTenderCategory" value="102">
+		<input type="hidden" name="hdnBidSubmissionClosingDate" value="07/12/2026 05:00 PM">
+	<input type="hidden" name="CSRFToken" value="25c87111-ba51-4569-b3df-599f287f4f0c" />
+<input type="hidden" name="hdnEncryptNames" value="hdnEncryptNames" />
+<input type="hidden" name="hdnEncryptValues" value="hdnEncryptValues" />
+</form>
+</body>
+<script type="text/javascript">get_transfer_key_flag_onload()</script>
+</html>
+
+  <br />
+  <form id="viewTenderDocBean" name="viewTenderDocBean" action="/ViewTenderDocuments.html" method="post">
+
+
+       <table width="98%" align="center" cellpadding="0" cellspacing="0">
+          <tbody>
+            <tr>
+              <td width="1%" nowrap="nowrap" valign="top"><img src="views/themes/currenttheme/images/LeftCurve.gif" width="14" height="24"></td>
+              <td width="3%" valign="middle" nowrap="nowrap" class="GridHeader"> <span id="VTMSBodyContent_Label4">Tender Documents</span> </td>
+              <td width="1%" nowrap="nowrap" valign="top"><img src="views/themes/currenttheme/images/RightCurve.gif" width="25" height="24"></td>
+              <td width="95%" valign="bottom" class="tdSpacer"> <label style="color: red; font-weight: bold;"></label> </td>
+            </tr>
+          </tbody>
+        </table>
+
+
+       <table width="98%" border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+          <td class="tdOuter"><table cellpadding="3" cellspacing="1" width="100%" border="0" class="tablesorter-blue">
+		        <thead>
+                  <tr>
+				     <th align="left" class="tdOuter">S.No</th>
+				     <th align="left" class="tdOuter">File Name</th>
+				     <th align="left" class="tdOuter">File Description</th>
+				     <th align="left" class="tdOuter">File Size(in Bytes)</th>
+				     <!-- <th align="left" class="tdOuter"> </th> -->
+			      </tr>
+			     </thead>
+			      <tbody>
+			       
+			       
+			       <tr >
+			            <td align="left" class="tdwhite">1</td>
+						<td align="left" class="tdwhite"><a href="#"
+					                     onclick="downloadFun('913377','E0426O0174R Bid Doc.zip','TenderDocuments')">E0426O0174R Bid Doc.zip
+					                     </a></td>
+						<td align="left" class="tdwhite">Tender Documents</td>
+						<td align="left" class="tdwhite">381802</td>
+						<!-- Commented by Rajesh for Signing issue-->
+						
+					</tr>
+					 
+					</tbody>
+	     </table>
+	     
+	     </td>
+	     </tr>
+	     </table>
+	     <div class="bgSpacer"> </div>
+	     <br/>
+	      <table width="98%" align="center">
+			        <tr align="left">
+			            <td>
+			                <!-- <a href="#" onclick="viewTenderDtls()">View Tender Details</a>| -->
+			                
+			            </td>
+			        </tr>
+	     </table>
+	     
+	      <table cellpadding="0" cellspacing="0" width="98%" align="center">
+			      <tr>
+			            <td colspan="2" align="center">
+			            
+			          
+			          
+			           <input type="button" name="close" id="close" class="Button"  value="Close" onclick="window.close()"/>
+			          
+			          
+			          
+			          
+			              
+			               
+			               <input type="button" name="btnBulkDownLoad" id="btnBulkDownLoad" class="Button"  value="Bulk DownLoad" onclick="fnBulkDownload()"/>
+			            </td>
+			        </tr>
+	       </table>
+
+        	<!-- <applet id="signerApplet"
+				code="com.vupadhi.digitalverification.DigitalSignerApplet"
+				archive="DigitalSignerApplet.jar" width="111" height="41">
+			</applet> -->
+        <input type="hidden" name="hdnProcurementID" id="hdnProcurementID" value="681894">
+        <input type="hidden" name="hdnIndentID" id="hdnIndentID" value="681904">
+        <input type="hidden" name="hdnTenderId" id="hdnTenderId"	value="748905">
+        <input type="hidden" name="hdnPreviousPage" id="hdnPreviousPage" value="TenderDetailsHome.html">
+        <input type="hidden" name="hdndocIds" id="hdndocIds" value=" ">
+		<input type="hidden" name="hdndocName" id="hdndocName" value=" ">
+		<input type="hidden" name="hdnsPath" id="hdnsPath" value=" ">
+  <input type="hidden" name="CSRFToken" value="25c87111-ba51-4569-b3df-599f287f4f0c" />
+<input type="hidden" name="hdnEncryptNames" value="hdnEncryptNames" />
+<input type="hidden" name="hdnEncryptValues" value="hdnEncryptValues" />
+</form>
+   
+         
+    
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+window.history.forward(-1);
+window.location.hash="";
+window.location.hash="Again-No-back-button";//again because google chrome don't insert first hash into history
+window.onhashchange=function(){window.location.hash="";}
+
+
+ window.onload = function () {
+        noBack();
+    }
+    window.history.forward();
+    function noBack() {
+        window.history.forward();
+    }
+   
+</script> 
+</head>
+<body onpageshow="if (event.persisted) noBack();">  
+
+	
+
+<br>
+<div class="bottomFooter">
+<table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td align="left" width="80%" height="20px"><span class="bottomTxt"> 
+        
+        Information Technology, Electronics &amp; Communications Department, Government of Telangana, India. All rights reserved. 
+        </span></td>
+        <td align="right" width="20%"><span class="bottomTxt">
+             
+			Server Time: 27/11/2026 12:17:48 PM &nbsp; &nbsp; </span>
+        </td>
+    </tr>
+</table>
+</div>
+
+<script type="text/javascript" src="views/jsFiles/temp.test.js?ver=2016"></script> 
+<script type="text/javascript" src="views/jsFiles/tempTest.js?ver=2016"></script>
+<script type="text/javascript" src="views/jsFiles/temp.js?ver=2017"></script>
+<script type="text/javascript" src="views/jsFiles/genTemp.js?ver=20172305"></script>
+
+
+		           
+				 
+				   <script src="/views/jsFiles/emsigner.js?ver=07102026"></script>
+					
+					
+</body>
+</html>
+</body>
+</html>

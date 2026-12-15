@@ -1,0 +1,7 @@
+{
+  "note": "Written before any meaning-search run. Input is one keyword only.",
+  "food": ["ap:1007767", "ap:1010487", "tg:749098", "tg:749841", "tg:749854", "tg:750818", "ap:1010238", "ap:1010242", "ap:1010243",
+           "ap:1010343", "ap:1007319", "ap:1010509", "tg:749232", "tg:750378", "ap:1007949", "tg:750183", "tg:749472"],
+  "groceries": ["ap:1007767", "ap:1010487", "tg:749098", "tg:749841", "tg:749854", "tg:750818", "ap:1010238", "ap:1010242", "ap:1010243"],
+  "unlabelled": ["solar", "CCTV", "software", "vehicles"]
+}

@@ -1,0 +1,11 @@
+# Extra settings for the throwaway test run: no local .env, no AI, test-only sign-in secret.
+services:
+  api:
+    env_file: !reset []
+    environment:
+      JWT_SECRET: smoke-test-only-secret-not-for-real-use-0000
+  worker:
+    env_file: !reset []
+    environment:
+      # Short, so the job that is stopped on purpose does not take long to give up on its test website.
+      WEBSITE_TIMEOUT_MS: "20000"

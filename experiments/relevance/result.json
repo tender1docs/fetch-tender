@@ -1,0 +1,143 @@
+{
+ "keyword": "food",
+ "model": "gemini-3.8-flash",
+ "sample": [
+  "tg:740166",
+  "ap:1010425",
+  "tg:747751",
+  "ap:1010191",
+  "ap:1010548",
+  "tg:748260",
+  "tg:750214",
+  "tg:747675",
+  "tg:750260",
+  "ap:1010033",
+  "tg:749612",
+  "ap:1010813",
+  "tg:749854",
+  "tg:748674",
+  "ap:1010397",
+  "tg:750818",
+  "ap:1006209",
+  "tg:749921",
+  "ap:1007767",
+  "ap:1010569",
+  "tg:751000",
+  "tg:749971",
+  "ap:1007949",
+  "ap:1010487",
+  "ap:1010343",
+  "ap:1007981",
+  "tg:750191",
+  "tg:749201",
+  "ap:1010585",
+  "tg:744184",
+  "ap:1005716",
+  "tg:749365",
+  "tg:749948",
+  "ap:1010238",
+  "tg:745908",
+  "ap:1010407",
+  "tg:750710",
+  "ap:1010108",
+  "tg:749814",
+  "tg:749472",
+  "tg:747970",
+  "tg:750378",
+  "ap:1010513",
+  "tg:748121",
+  "tg:747513",
+  "ap:1007319",
+  "tg:749841",
+  "ap:1005762",
+  "tg:746882",
+  "ap:1010579",
+  "tg:749467",
+  "ap:1010242",
+  "tg:749089",
+  "tg:747573",
+  "tg:750633",
+  "tg:749535",
+  "tg:750286",
+  "tg:750583",
+  "ap:1010781",
+  "tg:751027",
+  "tg:750645",
+  "tg:750523",
+  "ap:1010364",
+  "tg:750010",
+  "tg:750695",
+  "tg:748271",
+  "ap:1010540",
+  "ap:1005965",
+  "tg:746741",
+  "ap:1010243",
+  "ap:1007879",
+  "ap:1010354",
+  "tg:750183",
+  "ap:1005125",
+  "tg:749845",
+  "tg:749025",
+  "tg:750018",
+  "tg:749098",
+  "tg:747934",
+  "tg:749701",
+  "tg:749588",
+  "ap:1010167",
+  "tg:750803",
+  "tg:750876",
+  "tg:747762",
+  "ap:1007583",
+  "tg:749232",
+  "tg:739305",
+  "tg:748909",
+  "ap:1010509",
+  "tg:750965",
+  "ap:1010603",
+  "tg:750225",
+  "tg:750832",
+  "ap:1010656",
+  "tg:750416",
+  "ap:1005623",
+  "tg:750608",
+  "ap:1010539",
+  "tg:750108"
+ ],
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "role": "model",
+     "parts": [
+      {
+       "text": "{\n  \"related\": [\n    13,\n    16,\n    19,\n    23,\n    24,\n    25,\n    34,\n    40,\n    42,\n    46,\n    47,\n    52,\n    70,\n    73,\n    87,\n    90\n  ]\n}",
+       "thoughtSignature": "AY89a19hCbXs4iJdC6ecodfFDordHe7Fl5AwKVAURoj7jOAtluAB5PFaY9cXfDe8olNxGkyOCY40inDa4vIBI0tzCgzW9GOwSL0arI0YupKre5gQi2Om05wNS/giSj7lv/E5M+nnyMwzGk2Ey1hXADL6vq3oKSU9CNDZdxj4dw=="
+      }
+     ]
+    },
+    "finishReason": "STOP"
+   }
+  ],
+  "usageMetadata": {
+   "promptTokenCount": 5907,
+   "candidatesTokenCount": 91,
+   "totalTokenCount": 5998,
+   "trafficType": "ON_DEMAND",
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 5907
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 91
+    }
+   ]
+  },
+  "modelVersion": "gemini-3.8-flash",
+  "createTime": "2026-11-28T06:49:40.753974Z",
+  "responseId": "hHkKa7aCLpbNi9sP4tbOqA0"
+ }
+}

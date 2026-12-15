@@ -1,0 +1,193 @@
+{
+ "tender": "ap:1010509",
+ "model": "gemini-3.8-flash",
+ "seconds": 51.396,
+ "countedInput": 19074,
+ "rawUsage": {
+  "promptTokenCount": 20580,
+  "candidatesTokenCount": 4480,
+  "totalTokenCount": 32756,
+  "trafficType": "ON_DEMAND",
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 20580
+   }
+  ],
+  "candidatesTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4480
+   }
+  ],
+  "thoughtsTokenCount": 7696
+ },
+ "usage": {
+  "inputTokens": 20580,
+  "outputTokens": 12176
+ },
+ "rupees": 5.804024999999999,
+ "coverage": {
+  "shortened": [],
+  "omitted": [],
+  "scans": []
+ },
+ "checks": {
+  "estimatedValue": "verified",
+  "transactionFee": "verified",
+  "bidSecurity": "verified",
+  "performanceSecurity": "not-found",
+  "periodOfCompletion": "verified",
+  "bidStartDate": "verified",
+  "bidClosingDate": "verified",
+  "bidOpeningDate": "verified",
+  "bidValidity": "verified",
+  "contact": "verified",
+  "eligibility.0": "verified",
+  "eligibility.1": "verified",
+  "eligibility.2": "verified",
+  "eligibility.3": "verified",
+  "eligibility.4": "not-found",
+  "eligibility.5": "verified",
+  "eligibility.6": "verified",
+  "eligibility.7": "verified",
+  "eligibility.8": "verified",
+  "eligibility.9": "not-found"
+ },
+ "result": {
+  "summary": "Supply of vegetables and banana leaves at Raithu Bazaar rates with discount including free transportation to Sri Durga Malleswara Swamy Varla Devasthanam (Annadanam Trust / Devasthanam wings) for the year 2027.",
+  "eligibility": [
+   {
+    "type": "legal",
+    "requirement": "Bidder must possess PAN Card / Aadhar Card.",
+    "file": "website",
+    "quote": "PAN Card / Aadhar Card"
+   },
+   {
+    "type": "legal",
+    "requirement": "GST registration certificate if any (tenderer shall have registration/permission from A.P. authorities).",
+    "file": "e procurement Vegetables 2027.pdf",
+    "quote": "GST registration certificate if any (Tenderer shall have registration/ permission from A.P. authorities)"
+   },
+   {
+    "type": "experience",
+    "requirement": "Certificate of experience in supplying vegetables to the Regional Joint Commissioner / Deputy Commissioner cadre temples of the major temples of Andhra Pradesh in any one year out of the last three years or to any Government Department Organizations Or Private Organizations.",
+    "file": "website",
+    "quote": "Certificate of experience in supplying vegetables to the Regional Joint Commissioner / Deputy Commissioner cadre temples of the major temples of Andhra Pradesh in any one year out of the last three years or to any Government Department Organizations Or Private Organizations"
+   },
+   {
+    "type": "financial",
+    "requirement": "Submission of Income Tax returns for the Last 3 Assessment Years.",
+    "file": "website",
+    "quote": "Income Tax returns for the Last 3 Assessment Years"
+   },
+   {
+    "type": "other",
+    "requirement": "Only Hindus are permitted to participate and must submit Hindu Declaration documents in accordance with G.O.Ms.(Rev.Ends-1) No:426, Dated:09-11-2015.",
+    "file": "Sealed & e tender Conditions Vegetables 2027.pdf",
+    "quote": "G.O.Ms.(Rev.Ends-1) No:426, Dated:09-11-2015 ప్రకారం హిందువులు మాత్రమే సదరు టెండరు నందు పాల్గొనవలెను, మరియు హిందూ ధృవీకరణ పత్రము సమర్పించవలెను."
+   },
+   {
+    "type": "legal",
+    "requirement": "Submission of Letter of authorization to sign the bids.",
+    "file": "website",
+    "quote": "Letter of authorization to sign the bids"
+   },
+   {
+    "type": "financial",
+    "requirement": "EMD of Rs. 3,00,000/- via online challan (EMD exemption certificate not acceptable).",
+    "file": "website",
+    "quote": "Emd for Rs.3,00,000/- online challan (EMD Exemption Certificate not acceptable )"
+   },
+   {
+    "type": "technical",
+    "requirement": "Must have the capacity to supply 1000 kg (1 ton) of different categories of vegetables per day (proof of supplied vegetable receipts must be enclosed).",
+    "file": "e procurement Vegetables 2027.pdf",
+    "quote": "Should have capacity to supply 1000Kgs( 1ton) of different categories of vegetables per day ( Proof of supplied vegetables receipts must be enclosed)"
+   },
+   {
+    "type": "other",
+    "requirement": "Self declaration letter to the extent that they have not been blacklisted in any organization.",
+    "file": "e procurement Vegetables 2027.pdf",
+    "quote": "Self declaration letter to the extent that they have not been black listed in any of the organization"
+   },
+   {
+    "type": "other",
+    "requirement": "Persons having court disputes with the Devasthanam, license dues, or relatives of staff are not eligible to participate.",
+    "file": "Sealed & e tender Conditions Vegetables 2027.pdf",
+    "quote": "దేవస్థానముపై ఎటువంటి కోర్టు వ్యాజ్యములు ఉన్న వారు గాని, దేవస్థానము నుండి లైసెన్సు పొంది ఎటువంటి బకాయిలు ఉన్న వారు గాని, సిబ్బంది బంధువులు వ్యాజ్యములు ఉన్నవారు టెండరులో పాల్గొనుటకు అనర్హులు."
+   }
+  ],
+  "estimatedValue": {
+   "value": "₹ 0",
+   "file": "website",
+   "quote": "Estimated Contract Value: ₹ 0"
+  },
+  "tenderDocumentFee": null,
+  "transactionFee": {
+   "value": "0.03 % on the Total Cost + GST as applicable",
+   "file": "website",
+   "quote": "The participating bidders have to pay a transaction fee of 0.03 % on the Total Cost + GST as applicable."
+  },
+  "bidSecurity": {
+   "value": "Rs. 300000.00",
+   "file": "website",
+   "quote": "Bid Security/EMD/Proposal Security Amount(in INR): Rs. 300000.00"
+  },
+  "performanceSecurity": {
+   "value": "రూ.2,00,000,00",
+   "file": "Sealed & e tender Conditions Vegetables 2027.pdf",
+   "quote": "ఎఫ్.ఎస్.డి క్రింద మరొక రూ.2,00,000,00 లను దేవస్థానమునకు జమ చేయవలెను."
+  },
+  "periodOfCompletion": {
+   "value": "01-01-2027 to 31.12.2027",
+   "file": "e procurement Vegetables 2027.pdf",
+   "quote": "Period of Contract 01-01-2027 to 31.12.2027"
+  },
+  "bidStartDate": {
+   "value": "23/11/2026 12:00 PM",
+   "file": "website",
+   "quote": "Start Date & Time: 23/11/2026 12:00 PM"
+  },
+  "preBidMeetingDate": null,
+  "bidClosingDate": {
+   "value": "30/11/2026 02:00 PM",
+   "file": "website",
+   "quote": "Closing Date & Time: 30/11/2026 02:00 PM"
+  },
+  "bidOpeningDate": {
+   "value": "30-11-2026 at 03-00 PM",
+   "file": "e procurement Vegetables 2027.pdf",
+   "quote": "Technical Specifications Bid Opening Date(Technical Bid Stage) 30-11-2026 at 03-00 PM"
+  },
+  "bidValidity": {
+   "value": "90",
+   "file": "website",
+   "quote": "Bid Validity Period (in Days): 90"
+  },
+  "jointVenture": null,
+  "contact": {
+   "value": "9441811717",
+   "file": "website",
+   "quote": "Contact Details: 9441811717"
+  },
+  "requiredDocuments": [
+   "PAN Card / Aadhar Card",
+   "GST registration certificate if any",
+   "Certificate of experience in supplying vegetables to the Regional Joint Commissioner / Deputy Commissioner cadre temples of the major temples of Andhra Pradesh in any one year out of the last three years or to any Government Department Organizations Or Private Organizations",
+   "Income Tax returns for the Last 3 Assessment Years",
+   "Hindu Declaration documents",
+   "Letter of authorization to sign the bids",
+   "Emd for Rs.3,00,000/- online challan (EMD Exemption Certificate not acceptable )",
+   "Must be capable of supplying 1000 kg (1 ton) of various categories of vegetables per day",
+   "Self declaration letter to the extent that they have not been black listed in any of the organization",
+   "Proof of supplied vegetables receipts"
+  ],
+  "conflicts": [
+   "Bid Start Time: Website states 'Start Date & Time: 23/11/2026 12:00 PM', while 'e procurement Vegetables 2027.pdf' states 'Schedule Sale Opening Date 23 -11-2026 at 10-00 AM', and 'e procurement notice Vegetables 2027.pdf' states '23-11-2026 ఉదయం 11.00 లకు'.",
+   "Bid Validity Period: Website states 'Bid Validity Period (in Days): 90', while 'e procurement Vegetables 2027.pdf' states 'Bid Validity Period 3MONTHS'.",
+   "EMD Exemption: Website and required document lists state 'EMD Exemption Certificate not acceptable', whereas 'e procurement Vegetables 2027.pdf' states 'or EMD exemption certificate if any filed such certificate shall be issued by the Executive officer, Sri Durga Malleswara Swamy Varla Devasthanam, Vijayawada the same shall be scanned and uploaded'.",
+   "Transaction Fee and Taxes: Website mentions transaction fee as 0.03% + 18% GST, whereas 'e procurement Vegetables 2027.pdf' states '0.03% of estimate contract value + 10.30% service tax'."
+  ]
+ }
+}

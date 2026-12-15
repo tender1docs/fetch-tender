@@ -1,0 +1,11 @@
+{
+  "name": "@tender/llm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "google-auth-library": "^11.3.4",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,64 @@
+x-app: &app
+  build: .
+  image: tender-monitor
+  restart: unless-stopped
+  init: true
+  env_file:
+    - path: .env
+      required: false
+  environment: &app-env
+    MONGO_URL: mongodb://mongo:27017/tender
+    STORAGE_DIR: /data/storage
+    BACKUP_DIR: /data/backups
+    HOST: 0.0.0.0
+    PORT: 4000
+    LLM_CREDENTIALS_FILE: /run/secrets/llm.json
+    # Drive is used only when the key file is named in .env; DRIVE_FOLDER_ID is read from .env too.
+    DRIVE_CREDENTIALS_FILE: ${DRIVE_CREDENTIALS_HOST_FILE:+/run/secrets/drive.json}
+  volumes:
+    - files:/data/storage
+    - backups:/data/backups
+    # In .env, set these to the key files' paths on this machine.
+    - ${LLM_CREDENTIALS_HOST_FILE:-/dev/null}:/run/secrets/llm.json:ro
+    - ${DRIVE_CREDENTIALS_HOST_FILE:-/dev/null}:/run/secrets/drive.json:ro
+  depends_on:
+    mongo:
+      condition: service_healthy
+
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    # Not published: only the app containers can reach the database.
+    volumes: ["mongo-data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 20
+  api:
+    <<: *app
+    # Reachable only from this machine; put an HTTPS web server in front on a server.
+    ports: ["127.0.0.1:${PORT:-4000}:4000"]
+    healthcheck:
+      # The dashboard is healthy when it answers and can reach the database. The scheduler has its own check.
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/health').then(r=>r.json()).then(h=>process.exit(h.database==='ok'?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 30s
+  worker:
+    <<: *app
+    command: ["node", "--import", "tsx", "apps/worker/src/main.ts"]
+    # Gives the scheduler time to finish the step it is on before it is stopped.
+    stop_grace_period: 5m
+    healthcheck:
+      test: ["CMD", "node", "--import", "tsx", "apps/worker/src/healthcheck.ts"]
+      interval: 60s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  mongo-data:
+  files:
+  backups:
