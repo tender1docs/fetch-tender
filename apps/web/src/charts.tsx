@@ -54,6 +54,31 @@ export function DeadlineChart({ stats, sites }: { stats: any; sites: { key: stri
   );
 }
 
+/** Open tenders by state — a horizontal bar list; each row opens that state's slice of the list. */
+export function StateChart({ data, onPick }: { data: { state: string; count: number; key: string }[]; onPick: (key: string) => void }) {
+  const peak = Math.max(1, ...data.map((d) => d.count));
+  return (
+    <section className="chart-card">
+      <h2><Icon name="chart" />Open tenders by state</h2>
+      {data.length === 0
+        ? <p className="quiet foot">No open tenders yet.</p>
+        : (
+          <ul className="bar-list">
+            {data.map((d) => (
+              <li key={d.key}>
+                <button onClick={() => onPick(d.key)} title={`${d.state}: ${d.count} open`}>
+                  <span className="bl-name">{d.state}</span>
+                  <span className="bl-track"><span className="bl-fill" style={{ width: `${(d.count / peak) * 100}%` }} /></span>
+                  <span className="bl-count">{d.count.toLocaleString('en-IN')}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+    </section>
+  );
+}
+
 const DECISIONS: [string, string][] = [['new', 'var(--series-other)'], ['interested', 'var(--blue)'], ['applied', 'var(--green)'], ['rejected', 'var(--red)']];
 
 export function DecisionChart({ stats, onPick }: { stats: any; onPick: (status: string) => void }) {

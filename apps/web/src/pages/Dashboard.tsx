@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api';
-import { DeadlineChart, DecisionChart } from '../charts';
+import { DeadlineChart, DecisionChart, StateChart } from '../charts';
 import { CountUp, Loading, Problem } from '../ui';
 
 /** Summary cards and charts for open matching tenders. Each card opens that slice of the tender list. */
@@ -19,6 +19,16 @@ export function Dashboard() {
     </button>
   );
 
+  // Open tenders rolled up per state (one site ≈ one state; merge when a state has several).
+  const openBySite: Record<string, number> = stats.data?.sites ?? {};
+  const byState = new Map<string, { state: string; count: number; key: string }>();
+  for (const s of meta.data?.sites ?? []) {
+    const count = openBySite[s.key] ?? 0;
+    const row = byState.get(s.state);
+    if (row) { row.count += count; } else { byState.set(s.state, { state: s.state, count, key: s.key }); }
+  }
+  const states = [...byState.values()].filter((s) => s.count > 0).sort((a, b) => b.count - a.count);
+
   return (
     <>
       <div className="page-head"><h1>Dashboard</h1></div>
@@ -31,10 +41,27 @@ export function Dashboard() {
       <Problem error={stats.error} />
       {stats.isPending && <Loading kind="charts" />}
       {stats.data && (
-        <div className="charts">
-          <DeadlineChart stats={stats.data} sites={meta.data?.sites ?? []} />
-          <DecisionChart stats={stats.data} onPick={(status) => open(`status=${status}`)} />
-        </div>
+        <>
+          {states.length > 0 && (
+            <section className="state-block">
+              <h2 className="state-section-title">Open tenders by state</h2>
+              <div className="state-tiles">
+                {states.map((s) => (
+                  <button key={s.key} className="state-tile" onClick={() => open(`site=${s.key}`)}>
+                    <span title={s.state}>{s.state}</span><strong><CountUp value={s.count} /></strong>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+          <div className="charts">
+            <DeadlineChart stats={stats.data} sites={meta.data?.sites ?? []} />
+            <StateChart data={states} onPick={(key) => open(`site=${key}`)} />
+          </div>
+          <div className="charts solo">
+            <DecisionChart stats={stats.data} onPick={(status) => open(`status=${status}`)} />
+          </div>
+        </>
       )}
     </>
   );

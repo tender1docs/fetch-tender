@@ -135,9 +135,11 @@ export function summarise(open: { siteKey: string; closingAt?: Date | null; stat
   const days = Array.from({ length: CHART_DAYS }, (_, i) => ({ date: dayOf.format(new Date(now.getTime() + i * 86_400_000)), bySite: {} as Record<string, number> }));
   const byDate = new Map(days.map((d) => [d.date, d]));
   const statuses: Record<string, number> = Object.fromEntries(STATUSES.map((s) => [s, 0]));
+  const sites: Record<string, number> = {};
   let soon = 0, week = 0, later = 0, undated = 0;
   for (const t of open) {
     statuses[t.status] = (statuses[t.status] ?? 0) + 1;
+    sites[t.siteKey] = (sites[t.siteKey] ?? 0) + 1;
     if (!t.closingAt) { undated++; continue; }
     const ahead = t.closingAt.getTime() - now.getTime();
     if (ahead <= 2 * 86_400_000) soon++;
@@ -146,7 +148,7 @@ export function summarise(open: { siteKey: string; closingAt?: Date | null; stat
     if (day) day.bySite[t.siteKey] = (day.bySite[t.siteKey] ?? 0) + 1;
     else later++;
   }
-  return { total: open.length, soon, week, later, undated, statuses, days };
+  return { total: open.length, soon, week, later, undated, statuses, days, sites };
 }
 
 /** Page and line of every quote the AI cited, worked out from the saved text of the files it read. */

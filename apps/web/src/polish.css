@@ -345,6 +345,69 @@ select, button.select-trigger { background-position: calc(100% - 1.05rem) 50%, c
 button:disabled:has(.spinner) { opacity: .85; cursor: progress; }
 button .spinner { border-color: color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; }
 .loader-line { display: flex; align-items: center; gap: .6rem; color: var(--soft); font-weight: 550; }
+
+/* ---------- Tenders page v2: one compact toolbar + a government-style grid table ---------- */
+.tenders { overflow: visible; }
+.tenders-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: .7rem 1rem; border-bottom: 1px solid var(--hair); }
+.tenders-bar > h1 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.1rem; font-weight: 640; letter-spacing: -.02em; }
+.tenders-bar > h1 .icon { width: 1.1rem; height: 1.1rem; color: var(--soft); }
+.tenders-bar > h1 small { font-size: .78rem; font-weight: 600; color: var(--soft); background: var(--raised); padding: .08rem .55rem; border-radius: 99px; }
+.tenders-bar .tools { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .6rem; margin-left: auto; }
+.tools .filter-field, .tools > label:not(.check) { width: auto; min-width: 8.5rem; }
+.tools > label:not(.check) { display: flex; flex-direction: column; gap: .25rem; font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); font-weight: 650; }
+.tools select, .tools .select-trigger { min-height: 2.3rem; }
+.tools .with-info { display: flex; align-items: end; gap: .2rem; }
+.tools > button.secondary, .tools .button-link { align-self: end; min-height: 2.3rem; }
+.search-note { margin: .6rem 1rem 0; font-size: .85rem; color: var(--soft); }
+.tenders .more { display: flex; flex-wrap: wrap; align-items: end; gap: .85rem; padding: .8rem 1rem; border-bottom: 1px solid var(--hair); }
+.tenders .scroll { border-top: 0; }
+.tenders .empty { border: 0; }
+
+/* Government-style grid: real lines between every cell */
+.tender-table.gov { border-collapse: collapse; }
+.tender-table.gov th, .tender-table.gov td { border: 1px solid var(--rule); }
+.tender-table.gov thead th { background: var(--raised); color: var(--ink); font-weight: 650; border-bottom-width: 2px; }
+.tender-table.gov tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, var(--sheet)); }
+.tender-table .tid span, .tender-table .notice span { display: block; font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); }
+.tender-table .cat span { font-size: .82rem; color: var(--soft); }
+.tender-table .start small { color: var(--soft); white-space: normal; }
+.tender-table .action { display: flex; align-items: center; gap: .15rem; justify-content: center; }
+
+/* New / updated / removed dot, in the first column */
+.dept-cell { display: flex; align-items: flex-start; gap: .45rem; }
+.row-dot { flex: none; width: .5rem; height: .5rem; margin-top: .3rem; border-radius: 50%; }
+.row-dot.none { background: transparent; }
+.row-dot.new { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.row-dot.updated { background: var(--caution); box-shadow: 0 0 0 3px color-mix(in srgb, var(--caution) 18%, transparent); }
+.row-dot.removed { background: var(--urgent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--urgent) 18%, transparent); }
+
+/* Deadline colour bands: under 5 days red, 5+ amber */
+.pill.dl-urgent { background: color-mix(in srgb, var(--urgent) 15%, transparent); color: var(--urgent); border-color: color-mix(in srgb, var(--urgent) 30%, transparent); }
+.pill.dl-soon { background: color-mix(in srgb, var(--caution) 15%, transparent); color: var(--caution); border-color: color-mix(in srgb, var(--caution) 30%, transparent); }
+.pill.dl-closed, .pill.dl-none { background: color-mix(in srgb, var(--soft) 12%, transparent); color: var(--soft); border-color: color-mix(in srgb, var(--soft) 22%, transparent); }
+
+/* List pager sits under the table */
+.list-pager { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .7rem 1rem; border-top: 1px solid var(--hair); }
+.list-pager span { margin-right: auto; color: var(--soft); font-size: .85rem; }
+
+/* Dashboard: open-tenders-by-state tiles */
+.state-block { margin-bottom: 1rem; }
+.state-section-title { margin: 0 0 .6rem; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 650; color: var(--soft); }
+.state-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; }
+button.state-tile { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; padding: .65rem .8rem .7rem; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--sheet); color: var(--ink); box-shadow: var(--shadow-1); transition: border-color var(--fast), box-shadow var(--fast); }
+button.state-tile:hover { border-color: var(--field); box-shadow: var(--shadow-2); }
+.state-tile > span { font-size: .78rem; color: var(--soft); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.state-tile > strong { font-size: 1.4rem; font-weight: 650; letter-spacing: -.02em; }
+
+/* Dashboard: "tenders by state" horizontal bar list */
+.charts.solo { grid-template-columns: minmax(0, 1fr); }
+.bar-list { list-style: none; margin: 0; padding: .5rem 1rem 1rem; display: flex; flex-direction: column; gap: .3rem; }
+.bar-list li button { display: grid; grid-template-columns: 8.5rem 1fr auto; align-items: center; gap: .6rem; width: 100%; background: none; border: 0; padding: .25rem .3rem; border-radius: 8px; color: var(--ink); text-align: left; box-shadow: none; transition: background-color var(--fast); }
+.bar-list li button:hover { background: var(--raised); filter: none; }
+.bar-list .bl-name { font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-list .bl-track { height: .5rem; border-radius: 99px; background: var(--raised); overflow: hidden; }
+.bar-list .bl-fill { display: block; height: 100%; background: var(--series-1); border-radius: 99px; }
+.bar-list .bl-count { font-variant-numeric: tabular-nums; font-weight: 650; font-size: .85rem; min-width: 2.5rem; text-align: right; }
 .skeleton i { height: 3.5rem; opacity: .9; }
 
 /* Scrolling polish */

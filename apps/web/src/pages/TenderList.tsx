@@ -3,8 +3,7 @@ import { Fragment, useEffect, useId, useRef, useState, type KeyboardEvent } from
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { Icon } from '../icons';
-import { rupees, STATUS_LABELS, timeLeft, when } from '../format';
-import { RESULT_LABELS } from '../result';
+import { deadlineTone, rupees, timeLeft, when } from '../format';
 import { Claim, KINDS } from '../source';
 import { Loading, Problem, Spinner, toast } from '../ui';
 
@@ -19,12 +18,19 @@ const VIEWS = [
 ] as const;
 type View = (typeof VIEWS)[number];
 const EXTRA = ['matched', 'category', 'changed', 'minValue', 'maxValue', 'minEmd', 'maxEmd'];
-const COLUMNS = 10;
+const COLUMNS = 9;
+const RECENT_MS = 3 * 86_400_000;
 
-const STATE_LABELS: Record<string, string> = { open: 'Open', postponed: 'Postponed', corrigendum: 'Corrigendum', closed: 'Closed', removed: 'Removed' };
 const day = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-const date = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: '2-digit' });
 const amount = (value?: number | null) => (value ? rupees(value) : <span className="quiet" title="Not disclosed">—</span>);
+
+/** A "new", "updated" or "removed" marker for a row's first cell — shown only for recent changes. */
+function rowFlag(t: any, now: number): { kind: string; title: string } | null {
+  if (t.missingSince) return { kind: 'removed', title: `Removed from the website list ${when(t.missingSince)}` };
+  if (t.contentChangedAt && now - Date.parse(t.contentChangedAt) < RECENT_MS) return { kind: 'updated', title: `Updated ${when(t.contentChangedAt)}` };
+  if (t.firstSeenAt && now - Date.parse(t.firstSeenAt) < RECENT_MS) return { kind: 'new', title: `New — first seen ${when(t.firstSeenAt)}` };
+  return null;
+}
 
 /** A number box that only changes the list when you leave it or press Enter. */
 function Amount({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
@@ -178,103 +184,11 @@ function Eligibility({ id }: { id: string }) {
   );
 }
 
-/** One state's heading. Closed until clicked; its tenders are loaded, and paged, on their own. */
-function StateGroup({ group, query, shortlist }: { group: { siteKey: string; state: string; count: number }; query: string; shortlist: any }) {
-  const [shown, setShown] = useState(false);
-  const [page, setPage] = useState(1);
-  const [openRow, setOpenRow] = useState<string | null>(null);
-  useEffect(() => setPage(1), [query]);
-  const own = new URLSearchParams(query);
-  own.set('site', group.siteKey);
-  own.set('page', String(page));
-  const list = useQuery({ queryKey: ['tenders', own.toString()], queryFn: () => api(`/tenders?${own}`), placeholderData: keepPreviousData, enabled: shown });
-  const items: any[] = list.data?.items ?? [];
-  const pages = list.data ? Math.max(1, Math.ceil(list.data.total / list.data.pageSize)) : 1;
-  const toggleRow = (id: string) => setOpenRow((now) => (now === id ? null : id));
-  const onRowKey = (e: KeyboardEvent, id: string) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRow(id); } };
-  return (
-    <>
-      <tr className="group-row">
-        <th colSpan={COLUMNS} scope="rowgroup">
-          <button type="button" aria-expanded={shown} onClick={() => setShown(!shown)}>
-            <Icon name={shown ? 'down' : 'expand'} />{group.state}<small>{group.count.toLocaleString('en-IN')} {group.count === 1 ? 'tender' : 'tenders'}</small>
-          </button>
-        </th>
-      </tr>
-      {shown && (list.isPending || list.error) && <tr><td colSpan={COLUMNS}>{list.error ? <Problem error={list.error} /> : <Loading kind="table" />}</td></tr>}
-      {shown && items.map((t) => {
-        const left = timeLeft(t.closingAt);
-        const words = [...new Set<string>(t.matches.map((m: any) => m.keyword))];
-        const opened = openRow === t._id;
-        return (
-                  <Fragment key={t._id}>
-                    {(
-                      <tr className={`tender-row ${opened ? 'opened' : ''}`} tabIndex={0} aria-expanded={opened}
-                        onClick={(e) => { if (!(e.target as HTMLElement).closest('a, button')) toggleRow(t._id); }} onKeyDown={(e) => onRowKey(e, t._id)}>
-                        <td className="date">{t.publishedAt ? date.format(new Date(t.publishedAt))
-                          : <span title="The website does not show a publish date, so this is when we first saw it">{date.format(new Date(t.firstSeenAt))}<small>first seen</small></span>}</td>
-                        <td className="state"><span title={t.state}>{t.state}</span></td>
-                        <td className="dept"><span title={t.department}>{t.department || '—'}</span></td>
-                        <td className="what">
-                          <Link to={`/tenders/${t._id}`} title={t.title}>{t.title}</Link>
-                          <small>
-                            {t.tenderFee ? `Fee ${rupees(t.tenderFee)}` : 'Fee not stated'} · <Link to={`/tenders/${t._id}`} state={{ tab: 'files' }}>{t.fileCount} {t.fileCount === 1 ? 'doc' : 'docs'}</Link>
-                          </small>
-                          {t.missingSince ? <small className="changed">Removed from the website list {when(t.missingSince)}</small>
-                            : t.contentChangedAt && <small className="changed">Changed {when(t.contentChangedAt)}</small>}
-                        </td>
-                        <td className="words">{words[0] && <mark title={words[0]}>{words[0]}</mark>}{words.length > 1 && <span title={words.slice(1).join(', ')}>+{words.length - 1}</span>}</td>
-                        <td className="num">{amount(t.emd)}</td>
-                        <td className="num">{amount(t.estimatedValue)}</td>
-                        <td className="when">
-                          <span className={`pill ${left.urgency}`}>{left.urgency === 'closed' ? 'Closed' : left.urgency === 'unknown' ? 'No date' : `${left.count} ${left.unit}`}</span>
-                          {t.closingAt && <small>{day.format(new Date(t.closingAt))}</small>}
-                        </td>
-                        <td className="status">
-                          <span className={`state-badge ${t.tenderState}`}>{STATE_LABELS[t.tenderState]}</span>
-                          {t.tenderState !== 'corrigendum' && t.corrigendum && <span className="state-badge corrigendum">Corrigendum</span>}
-                          {t.result ? <small>{RESULT_LABELS[t.result]}</small> : t.status !== 'new' && <small>{STATUS_LABELS[t.status]}</small>}
-                        </td>
-                        <td className="action">
-                          {t.officialUrl && (
-                            <a href={t.officialUrl} target="_blank" rel="noreferrer" className="ext-link"
-                              title="Visit official site" aria-label="Visit official site" onClick={(e) => e.stopPropagation()}>
-                              <Icon name="external" />
-                            </a>
-                          )}
-                          <button type="button" className={`shortlist ${t.shortlisted ? 'on' : ''}`} aria-pressed={t.shortlisted} aria-label={t.shortlisted ? 'Remove from shortlist' : 'Shortlist'}
-                            disabled={shortlist.isPending && shortlist.variables?.id === t._id}
-                            title={t.shortlisted ? 'Shortlisted: tracked for postponements and corrigenda. Click to remove.' : 'Shortlist to track this tender'}
-                            onClick={() => shortlist.mutate({ id: t._id, on: !t.shortlisted })}>
-                            {shortlist.isPending && shortlist.variables?.id === t._id
-                              ? <Spinner />
-                              : <span aria-hidden="true">{t.shortlisted ? '★' : '☆'}</span>}
-                          </button>
-                        </td>
-                      </tr>
-                    )}
-                    {opened && (
-                      <tr className="eligibility-row"><td colSpan={COLUMNS}><h3 className="sr-only">Eligibility</h3><Eligibility id={t._id} /></td></tr>
-                    )}
-                  </Fragment>
-        );
-      })}
-      {shown && pages > 1 && (
-        <tr><td colSpan={COLUMNS}>
-          <nav className="pager" aria-label={`Pages for ${group.state}`}>
-            <span>{(page - 1) * list.data.pageSize + 1}–{(page - 1) * list.data.pageSize + items.length} of {list.data.total.toLocaleString('en-IN')}</span>
-            <button className="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
-            <button className="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button>
-          </nav>
-        </td></tr>
-      )}
-    </>
-  );
-}
-
 export function TenderList({ shortlistedOnly = false }: { shortlistedOnly?: boolean } = {}) {
   const [params, setParams] = useSearchParams();
   const client = useQueryClient();
+  const [openRow, setOpenRow] = useState<string | null>(null);
+  const [more, setMore] = useState(false);
   const get = (name: string, fallback = '') => params.get(name) ?? fallback;
 
   function set(name: string, value: string) {
@@ -286,9 +200,8 @@ export function TenderList({ shortlistedOnly = false }: { shortlistedOnly?: bool
     }, { replace: true });
   }
 
-  // Rows always come grouped by state.
+  // One flat list — no state grouping; the government-style table shows every row directly.
   const query = new URLSearchParams(params);
-  query.set('group', 'state');
   if (shortlistedOnly) { query.set('shortlisted', 'yes'); query.set('closing', 'all'); }
   const meta = useQuery({ queryKey: ['meta'], queryFn: () => api('/meta') });
   const list = useQuery({ queryKey: ['tenders', query.toString()], queryFn: () => api(`/tenders?${query}`), placeholderData: keepPreviousData });
@@ -309,10 +222,15 @@ export function TenderList({ shortlistedOnly = false }: { shortlistedOnly?: bool
     <SearchSelect label={label} value={get(name, fallback)} options={options} fallback={fallback} onChange={(v) => set(name, v)} />
   );
 
-  const groups: { siteKey: string; state: string; count: number }[] = [...(list.data?.groups ?? [])].sort((a, b) => a.state.localeCompare(b.state));
+  const items: any[] = list.data?.items ?? [];
+  const total = list.data?.total ?? 0;
+  const pageSize = list.data?.pageSize ?? 25;
+  const page = Math.max(1, Number(get('page', '1')) || 1);
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const now = Date.now();
+
   const filtered = [...params.keys()].some((k) => !['sort', 'page'].includes(k));
   const extraOn = EXTRA.filter((k) => params.has(k)).length + (get('closing') === 'all' && !params.has('shortlisted') ? 1 : 0);
-  const [more, setMore] = useState(false);
 
   const view = VIEWS.find((v) => v.withinDays === get('withinDays')
     && ('shortlisted' in v ? v.shortlisted : '') === get('shortlisted')
@@ -329,56 +247,60 @@ export function TenderList({ shortlistedOnly = false }: { shortlistedOnly?: bool
     }, { replace: true });
   }
 
+  const toggleRow = (id: string) => setOpenRow((now) => (now === id ? null : id));
+  const onRowKey = (e: KeyboardEvent, id: string) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRow(id); } };
+
+  const title = shortlistedOnly ? 'Shortlisted tenders' : get('matched') === 'all' ? 'All tenders' : 'Matching tenders';
+
   return (
-    <>
-      <div className="page-head">
-        <h1>{shortlistedOnly ? 'Shortlisted tenders' : get('matched') === 'all' ? 'All tenders' : 'Matching tenders'}</h1>
-        {get('q') && <p className="quiet">Search: “{get('q')}” <button className="link" onClick={() => set('q', '')}>Remove</button></p>}
-      </div>
-
-      <form className="filters" onSubmit={(e) => e.preventDefault()}>
-        {searchSelect('keyword', 'Keyword', [['', 'All'], ...keywords.map((k) => [k, k] as [string, string])])}
-        <div className="with-info">
-          {searchSelect('site', 'State', [['', 'All'], ...(meta.data?.sites.map((s: any) => [s.key, s.state]) ?? [])])}
-          <StateInfo sites={meta.data?.sites ?? []} />
-        </div>
-        {searchSelect('status', 'Team decision', [['', 'All'], ...(Object.entries(STATUS_LABELS) as [string, string][])])}
-        <button type="button" className="secondary" onClick={() => setParams({})} disabled={!filtered}><Icon name="reset" />Reset</button>
-        <button type="button" className="secondary" aria-expanded={more} onClick={() => setMore(!more)}>
-          More filters{extraOn > 0 && <b className="badge">{extraOn}</b>}
-        </button>
-        {more && (
-          <div className="more">
-            {select('matched', 'Show', [['yes', 'Keyword matches'], ['all', 'Every tender']], 'yes')}
-            {searchSelect('category', 'Category', [['', 'All'], ...(meta.data?.categories.map((c: string) => [c, c]) ?? [])])}
-            {select('changed', 'Changes', [['', 'Any'], ['week', 'Changed in last 7 days']])}
-            <fieldset className="range"><legend>ECV (estimated value)</legend>
-              <Amount label="From" value={get('minValue')} onChange={(v) => set('minValue', v)} />
-              <Amount label="To" value={get('maxValue')} onChange={(v) => set('maxValue', v)} />
-            </fieldset>
-            <fieldset className="range"><legend>EMD (bid security)</legend>
-              <Amount label="From" value={get('minEmd')} onChange={(v) => set('minEmd', v)} />
-              <Amount label="To" value={get('maxEmd')} onChange={(v) => set('maxEmd', v)} />
-            </fieldset>
-            <label className="check"><input type="checkbox" checked={get('closing') === 'all'} onChange={(e) => set('closing', e.target.checked ? 'all' : '')} />Include closed</label>
+    <section className="tenders table-card">
+      <header className="tenders-bar">
+        <h1><Icon name="tenders" />{title}{list.data && <small>{total.toLocaleString('en-IN')}</small>}</h1>
+        <div className="tools">
+          {searchSelect('keyword', 'Keyword', [['', 'All'], ...keywords.map((k) => [k, k] as [string, string])])}
+          <div className="with-info">
+            {searchSelect('site', 'State', [['', 'All'], ...(meta.data?.sites.map((s: any) => [s.key, s.state]) ?? [])])}
+            <StateInfo sites={meta.data?.sites ?? []} />
           </div>
-        )}
-      </form>
+          {!shortlistedOnly && (
+            <label>View
+              <select value={view ?? 'open'} onChange={(e) => show(VIEWS.find((v) => v.key === e.target.value)!)}>
+                {VIEWS.map((v) => <option key={v.key} value={v.key}>{v.label}</option>)}
+              </select>
+            </label>
+          )}
+          {select('sort', 'Order by', [['closing', 'Deadline'], ['newest', 'Newly found'], ['value', 'Highest value']], 'closing')}
+          <button type="button" className="secondary" onClick={() => setParams({})} disabled={!filtered}><Icon name="reset" />Reset</button>
+          <button type="button" className="secondary" aria-expanded={more} onClick={() => setMore(!more)}>
+            More filters{extraOn > 0 && <b className="badge">{extraOn}</b>}
+          </button>
+          <a className="button-link" href={`/api/tenders/export.csv?${query}`} download>Download</a>
+        </div>
+      </header>
 
-      <div className="table-card">
-      <div className="table-head">
-        <h2><Icon name="tenders" />Tenders{list.data && <small>{list.data.total.toLocaleString('en-IN')}</small>}</h2>
-        {!shortlistedOnly && <div className="tabs" role="group" aria-label="Deadline">
-          {VIEWS.map((v) => <button key={v.key} aria-pressed={view === v.key} onClick={() => show(v)}>{v.label}</button>)}
-        </div>}
-        {select('sort', 'Order by', [['closing', 'Deadline'], ['newest', 'Newly found'], ['value', 'Highest value']], 'closing')}
-        <a className="button-link" href={`/api/tenders/export.csv?${query}`} download>Download list</a>
-      </div>
+      {get('q') && <p className="search-note">Search: “{get('q')}” <button className="link" onClick={() => set('q', '')}>Remove</button></p>}
+
+      {more && (
+        <div className="more">
+          {select('matched', 'Show', [['yes', 'Keyword matches'], ['all', 'Every tender']], 'yes')}
+          {searchSelect('category', 'Category', [['', 'All'], ...(meta.data?.categories.map((c: string) => [c, c]) ?? [])])}
+          {select('changed', 'Changes', [['', 'Any'], ['week', 'Changed in last 7 days']])}
+          <fieldset className="range"><legend>ECV (estimated value)</legend>
+            <Amount label="From" value={get('minValue')} onChange={(v) => set('minValue', v)} />
+            <Amount label="To" value={get('maxValue')} onChange={(v) => set('maxValue', v)} />
+          </fieldset>
+          <fieldset className="range"><legend>EMD (bid security)</legend>
+            <Amount label="From" value={get('minEmd')} onChange={(v) => set('minEmd', v)} />
+            <Amount label="To" value={get('maxEmd')} onChange={(v) => set('maxEmd', v)} />
+          </fieldset>
+          <label className="check"><input type="checkbox" checked={get('closing') === 'all'} onChange={(e) => set('closing', e.target.checked ? 'all' : '')} />Include closed</label>
+        </div>
+      )}
 
       <Problem error={list.error} />
       <Problem error={shortlist.error} />
       {list.isPending && <Loading kind="tenders" />}
-      {list.data && !groups.length && (
+      {list.data && !items.length && (
         <div className="empty">
           <h2>{filtered ? 'Nothing fits these filters' : 'No matching tenders yet'}</h2>
           <p>{filtered
@@ -387,20 +309,80 @@ export function TenderList({ shortlistedOnly = false }: { shortlistedOnly?: bool
           {filtered && <button onClick={() => setParams({})}>Clear filters</button>}
         </div>
       )}
-      {groups.length > 0 && (
+      {items.length > 0 && (
         <div className="scroll">
-          <table className="tender-table">
+          <table className="tender-table gov">
             <thead><tr>
-              <th>Date</th><th>State</th><th>Department</th><th>Tender</th><th>Keyword</th>
-              <th className="num">EMD</th><th className="num">ECV</th><th>Closes</th><th>Status</th><th title="Shortlist">★</th>
+              <th>Department</th><th>Tender ID</th><th>Notice no.</th><th>Category</th><th>Name of work</th>
+              <th className="num">ECV</th><th>Start</th><th>Closes</th><th className="action-col" title="View &amp; shortlist">Action</th>
             </tr></thead>
             <tbody>
-              {groups.map((g) => <StateGroup key={g.siteKey} group={g} query={query.toString()} shortlist={shortlist} />)}
+              {items.map((t) => {
+                const flag = rowFlag(t, now);
+                const left = timeLeft(t.closingAt);
+                const tone = deadlineTone(t.closingAt);
+                const opened = openRow === t._id;
+                return (
+                  <Fragment key={t._id}>
+                    <tr className={`tender-row ${opened ? 'opened' : ''}`} tabIndex={0} aria-expanded={opened}
+                      onClick={(e) => { if (!(e.target as HTMLElement).closest('a, button')) toggleRow(t._id); }} onKeyDown={(e) => onRowKey(e, t._id)}>
+                      <td className="dept">
+                        <span className="dept-cell">
+                          <i className={`row-dot ${flag ? flag.kind : 'none'}`} {...(flag ? { title: flag.title } : { 'aria-hidden': true })} />
+                          <span className="dept-name" title={t.department}>{t.department || '—'}</span>
+                        </span>
+                      </td>
+                      <td className="tid"><span title={t.externalId}>{t.externalId || '—'}</span></td>
+                      <td className="notice"><span title={t.noticeNumber}>{t.noticeNumber || '—'}</span></td>
+                      <td className="cat"><span title={t.category}>{t.category || '—'}</span></td>
+                      <td className="what">
+                        <Link to={`/tenders/${t._id}`} title={t.title}>{t.title}</Link>
+                        <small>
+                          {t.tenderFee ? `Fee ${rupees(t.tenderFee)}` : 'Fee not stated'} · <Link to={`/tenders/${t._id}`} state={{ tab: 'files' }}>{t.fileCount} {t.fileCount === 1 ? 'doc' : 'docs'}</Link>
+                        </small>
+                        {t.missingSince ? <small className="changed">Removed from the website list {when(t.missingSince)}</small>
+                          : t.contentChangedAt && <small className="changed">Changed {when(t.contentChangedAt)}</small>}
+                      </td>
+                      <td className="num">{amount(t.estimatedValue)}</td>
+                      <td className="start">{t.bidStartAt ? <small>{day.format(new Date(t.bidStartAt))}</small> : <span className="quiet">—</span>}</td>
+                      <td className="when">
+                        <span className={`pill dl-${tone}`}>{tone === 'closed' ? 'Closed' : tone === 'none' ? 'No date' : `${left.count} ${left.unit}`}</span>
+                        {t.closingAt && <small>{day.format(new Date(t.closingAt))}</small>}
+                      </td>
+                      <td className="action">
+                        {t.officialUrl && (
+                          <a href={t.officialUrl} target="_blank" rel="noreferrer" className="ext-link"
+                            title="View on portal" aria-label="View on portal" onClick={(e) => e.stopPropagation()}>
+                            <Icon name="external" />
+                          </a>
+                        )}
+                        <button type="button" className={`shortlist ${t.shortlisted ? 'on' : ''}`} aria-pressed={t.shortlisted} aria-label={t.shortlisted ? 'Remove from shortlist' : 'Shortlist'}
+                          disabled={shortlist.isPending && shortlist.variables?.id === t._id}
+                          title={t.shortlisted ? 'Shortlisted: tracked for postponements and corrigenda. Click to remove.' : 'Shortlist to track this tender'}
+                          onClick={() => shortlist.mutate({ id: t._id, on: !t.shortlisted })}>
+                          {shortlist.isPending && shortlist.variables?.id === t._id
+                            ? <Spinner />
+                            : <span aria-hidden="true">{t.shortlisted ? '★' : '☆'}</span>}
+                        </button>
+                      </td>
+                    </tr>
+                    {opened && (
+                      <tr className="eligibility-row"><td colSpan={COLUMNS}><h3 className="sr-only">Eligibility</h3><Eligibility id={t._id} /></td></tr>
+                    )}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>
       )}
-      </div>
-    </>
+      {pages > 1 && (
+        <nav className="pager list-pager" aria-label="Pages">
+          <span>{(page - 1) * pageSize + 1}–{(page - 1) * pageSize + items.length} of {total.toLocaleString('en-IN')}</span>
+          <button className="secondary" disabled={page <= 1} onClick={() => set('page', String(page - 1))}>Previous</button>
+          <button className="secondary" disabled={page >= pages} onClick={() => set('page', String(page + 1))}>Next</button>
+        </nav>
+      )}
+    </section>
   );
 }

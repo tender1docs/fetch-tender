@@ -176,17 +176,16 @@ th, td { text-align: left; vertical-align: top; padding: .65rem .85rem; border-b
 th { font-size: .85rem; color: var(--soft); font-weight: 600; }
 tbody tr:last-child td { border-bottom: 0; }
 td p { margin: 0; max-width: 40ch; overflow-wrap: anywhere; }
-.tender-table { table-layout: fixed; min-width: 74rem; }
+.tender-table { table-layout: fixed; min-width: 68rem; }
 .tender-table th, .tender-table td { padding-left: .55rem; padding-right: .55rem; }
-.tender-table thead th:nth-child(1) { width: 5rem; }
-.tender-table thead th:nth-child(2) { width: 7.5rem; }
-.tender-table thead th:nth-child(3) { width: 11rem; }
-.tender-table thead th:nth-child(5) { width: 6.5rem; }
-.tender-table thead th:nth-child(6) { width: 5rem; }
-.tender-table thead th:nth-child(7) { width: 6rem; }
-.tender-table thead th:nth-child(8) { width: 6.5rem; }
-.tender-table thead th:nth-child(9) { width: 6rem; }
-.tender-table thead th:nth-child(10) { width: 4.5rem; }
+.tender-table thead th:nth-child(1) { width: 11rem; }
+.tender-table thead th:nth-child(2) { width: 6.5rem; }
+.tender-table thead th:nth-child(3) { width: 9rem; }
+.tender-table thead th:nth-child(4) { width: 7rem; }
+.tender-table thead th:nth-child(6) { width: 5.5rem; }
+.tender-table thead th:nth-child(7) { width: 7rem; }
+.tender-table thead th:nth-child(8) { width: 7rem; }
+.tender-table thead th:nth-child(9) { width: 5rem; }
 .tender-table .action { white-space: nowrap; }
 .ext-link { display: inline-flex; color: var(--soft); padding: .3rem; vertical-align: middle; }
 .ext-link:hover { color: var(--accent); }
@@ -563,8 +562,8 @@ dl.tiles > div { display: block; border: 0; background: var(--raised); border-ra
 .tender-row { cursor: pointer; }
 .tender-row.opened { background: var(--raised); }
 .tender-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.tender-table .dept span, .tender-table .state span, .tender-table .what > a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: anywhere; line-height: 1.35; }
-.tender-table .dept span { font-size: .88rem; }
+.tender-table .dept-name, .tender-table .cat span, .tender-table .what > a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: anywhere; line-height: 1.35; }
+.tender-table .dept-name { font-size: .88rem; }
 .tender-table .date { white-space: nowrap; }
 .tender-table .what small a { display: inline; font-weight: 600; color: var(--accent); }
 .group-row th { background: var(--ground); padding: 0; }
