@@ -272,7 +272,7 @@ function StateGroup({ group, query, shortlist }: { group: { siteKey: string; sta
   );
 }
 
-export function TenderList() {
+export function TenderList({ shortlistedOnly = false }: { shortlistedOnly?: boolean } = {}) {
   const [params, setParams] = useSearchParams();
   const client = useQueryClient();
   const get = (name: string, fallback = '') => params.get(name) ?? fallback;
@@ -289,6 +289,7 @@ export function TenderList() {
   // Rows always come grouped by state.
   const query = new URLSearchParams(params);
   query.set('group', 'state');
+  if (shortlistedOnly) { query.set('shortlisted', 'yes'); query.set('closing', 'all'); }
   const meta = useQuery({ queryKey: ['meta'], queryFn: () => api('/meta') });
   const list = useQuery({ queryKey: ['tenders', query.toString()], queryFn: () => api(`/tenders?${query}`), placeholderData: keepPreviousData });
   const shortlist = useMutation({
@@ -331,7 +332,7 @@ export function TenderList() {
   return (
     <>
       <div className="page-head">
-        <h1>{get('matched') === 'all' ? 'All tenders' : 'Matching tenders'}</h1>
+        <h1>{shortlistedOnly ? 'Shortlisted tenders' : get('matched') === 'all' ? 'All tenders' : 'Matching tenders'}</h1>
         {get('q') && <p className="quiet">Search: “{get('q')}” <button className="link" onClick={() => set('q', '')}>Remove</button></p>}
       </div>
 
@@ -367,9 +368,9 @@ export function TenderList() {
       <div className="table-card">
       <div className="table-head">
         <h2><Icon name="tenders" />Tenders{list.data && <small>{list.data.total.toLocaleString('en-IN')}</small>}</h2>
-        <div className="tabs" role="group" aria-label="Deadline">
+        {!shortlistedOnly && <div className="tabs" role="group" aria-label="Deadline">
           {VIEWS.map((v) => <button key={v.key} aria-pressed={view === v.key} onClick={() => show(v)}>{v.label}</button>)}
-        </div>
+        </div>}
         {select('sort', 'Order by', [['closing', 'Deadline'], ['newest', 'Newly found'], ['value', 'Highest value']], 'closing')}
         <a className="button-link" href={`/api/tenders/export.csv?${query}`} download>Download list</a>
       </div>

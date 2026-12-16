@@ -1,5 +1,5 @@
 import { useIsFetching, useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query';
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type FormEvent } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { when } from './format';
 import { Icon } from './icons';
@@ -16,9 +16,14 @@ const Sites = page(() => import('./pages/Sites'), 'Sites');
 const Settings = page(() => import('./pages/Settings'), 'Settings');
 const TenderPage = page(() => import('./pages/TenderPage'), 'TenderPage');
 const Users = page(() => import('./pages/Users'), 'Users');
-import { Loading, Problem, Spinner, Splash, Toasts } from './ui';
+import { Loading, Problem, Spinner, Splash, Toasts, toast } from './ui';
 
-const kindFor = (path: string) => path === '/' ? 'tenders' : path === '/dashboard' ? 'dashboard' : path.startsWith('/tenders/') ? 'detail'
+// The MyHE launcher this app signs in through; the top bar links back to it.
+const MYHE_URL = 'https://myhe.in';
+// Sidebar widths in px. Drag the right edge to resize; below SNAP it snaps to the icon rail.
+const RAIL = 68, SIDE_MIN = 190, SIDE_DEFAULT = 240, SIDE_MAX = 320, SIDE_SNAP = 148;
+
+const kindFor = (path: string) => path === '/' || path === '/shortlisted' ? 'tenders' : path === '/dashboard' ? 'dashboard' : path.startsWith('/tenders/') ? 'detail'
   : path === '/notifications' ? 'notices' : path === '/settings' ? 'form' : path === '/keywords' || path === '/sites' ? 'cards' : 'page';
 
 export interface User { id: string; email: string; name: string; role: 'admin' | 'member' }
@@ -38,7 +43,16 @@ function TopProgress() {
 export function App() {
   const client = useQueryClient();
   const { pathname } = useLocation();
-  const [narrow, setNarrow] = useState(false);
+  const asideRef = useRef<HTMLElement>(null);
+  // Sidebar width lives here so a drag resizes it live; persisted so it opens the same next time.
+  const [sideW, setSideW] = useState<number>(() => {
+    const saved = Number(localStorage.getItem('sideW'));
+    return Number.isFinite(saved) && saved >= RAIL && saved <= SIDE_MAX ? saved : SIDE_DEFAULT;
+  });
+  const [dragging, setDragging] = useState(false);
+  const narrow = sideW <= SIDE_SNAP;
+  useEffect(() => { localStorage.setItem('sideW', String(sideW)); }, [sideW]);
+
   // "Not signed in" is an answer (null), not a failure. A failed query is retried when the window
   // regains focus, which would rebuild the sign-in form and wipe what the person had typed.
   const me = useQuery({
@@ -68,18 +82,21 @@ export function App() {
     window.location.assign('/');
   }
 
+  // Drag the right edge: width follows the pointer, then snaps to the rail or a minimum on release.
+  const settle = (w: number) => (w <= SIDE_SNAP ? RAIL : Math.max(SIDE_MIN, w));
+
   return (
-    <div className={`shell ${narrow ? 'narrow-side' : ''}`}>
+    <div className={`shell ${narrow ? 'narrow-side' : ''} ${dragging ? 'dragging' : ''}`} style={{ '--side-w': `${sideW}px` } as CSSProperties}>
       <TopProgress />
       <Toasts />
-      <header className="side">
+      <header className="side" ref={asideRef}>
         <div className="brand-row">
           <Link viewTransition to="/" className="brand">Fetch Tenders</Link>
-          <button className="icon-button" onClick={() => setNarrow(!narrow)} aria-label={narrow ? 'Widen the menu' : 'Narrow the menu'}><Icon name={narrow ? 'expand' : 'collapse'} /></button>
         </div>
         <nav aria-label="Main">
           <NavLink viewTransition to="/dashboard" title="Dashboard"><Icon name="chart" /><span>Dashboard</span></NavLink>
           <NavLink viewTransition to="/" end title="Tenders"><Icon name="tenders" /><span>Tenders</span></NavLink>
+          <NavLink viewTransition to="/shortlisted" title="Shortlisted"><Icon name="star" /><span>Shortlisted</span></NavLink>
           {admin && <>
             <p>Admin</p>
             <NavLink viewTransition to="/keywords" title="Keywords"><Icon name="keywords" /><span>Keywords</span></NavLink>
@@ -89,18 +106,26 @@ export function App() {
             <NavLink viewTransition to="/users" title="People"><Icon name="people" /><span>People</span></NavLink>
           </>}
         </nav>
-        <div className="who">
-          <span><strong>{me.data.name || me.data.email}</strong><small>{admin ? 'Administrator' : 'Member'}</small></span>
-          <button onClick={signOut} title="Sign out"><Icon name="signOut" /><span>Sign out</span></button>
+        <div className="side-foot">
+          <button type="button" onClick={() => setSideW((w) => (w <= SIDE_SNAP ? SIDE_DEFAULT : RAIL))}
+            aria-label={narrow ? 'Expand the menu' : 'Collapse the menu'} title={narrow ? 'Expand' : 'Collapse'}>
+            <Icon name="collapse" /><span>Collapse</span>
+          </button>
         </div>
+        <div className="side-resize" role="separator" aria-orientation="vertical" aria-label="Drag to resize the menu" title="Drag to resize"
+          onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); }}
+          onPointerMove={(e) => { if (!dragging) return; const left = asideRef.current?.getBoundingClientRect().left ?? 0; setSideW(Math.max(RAIL, Math.min(SIDE_MAX, e.clientX - left))); }}
+          onPointerUp={(e) => { e.currentTarget.releasePointerCapture(e.pointerId); setDragging(false); setSideW(settle); }}
+          onPointerCancel={() => { setDragging(false); setSideW(settle); }} />
       </header>
       <div className="body">
-      <TopBar />
+      <TopBar user={me.data} admin={admin} onSignOut={signOut} />
       <main>
         <div key={pathname} className="page-enter">
         <Suspense fallback={<Loading kind={kindFor(pathname)} />}>
         <Routes>
           <Route path="/" element={<TenderList />} />
+          <Route path="/shortlisted" element={<TenderList shortlistedOnly />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/tenders/:id" element={<TenderPage />} />
           <Route path="/notifications" element={<Notifications />} />
@@ -121,12 +146,15 @@ export function App() {
   );
 }
 
-function TopBar() {
+function TopBar({ user, admin, onSignOut }: { user: User; admin: boolean; onSignOut: () => void }) {
+  const client = useQueryClient();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [params] = useSearchParams();
   const [text, setText] = useState(params.get('q') ?? '');
   const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? 'light');
+  const [refreshing, setRefreshing] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const meta = useQuery({ queryKey: ['meta'], queryFn: () => api('/meta') });
   useEffect(() => { if (pathname === '/') setText(params.get('q') ?? ''); }, [pathname, params]);
   useDesktopAlerts();
@@ -146,6 +174,13 @@ function TopBar() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   function search(event: FormEvent) {
     event.preventDefault();
     const next = new URLSearchParams(pathname === '/' ? params : undefined);
@@ -162,6 +197,15 @@ function TopBar() {
     localStorage.setItem('theme', next);
     setTheme(next);
   }
+  // Admin "hard refresh": drop every cached answer and refetch, so the whole app shows the latest data now.
+  async function refresh() {
+    setRefreshing(true);
+    try { await client.invalidateQueries(); toast('Refreshed the latest data'); }
+    finally { setRefreshing(false); }
+  }
+  const label = (user.name || user.email).trim();
+  const initials = (label.split(/\s+/).map((w) => w[0]).slice(0, 2).join('') || label.slice(0, 2)).toUpperCase();
+
   return (
     <div className="topbar">
       <form onSubmit={search} role="search">
@@ -170,11 +214,42 @@ function TopBar() {
         <kbd aria-hidden="true">/</kbd>
       </form>
       {health.data?.scheduler === 'down' && <p className="problem" role="alert">Scheduler not running: nothing is being fetched.</p>}
-      {meta.data?.lastFetchedAt && <p>Last fetched {when(meta.data.lastFetchedAt)}</p>}
-      <Link to="/notifications" className="bell" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'} title="Notifications">
-        <Icon name="bell" />{unread > 0 && <b>{unread > 99 ? '99+' : unread}</b>}
-      </Link>
-      <button className="icon-button" onClick={flip} aria-label={theme === 'dark' ? 'Use light colours' : 'Use dark colours'}><Icon name={theme === 'dark' ? 'moon' : 'sun'} /></button>
+      <div className="right">
+        {meta.data?.lastFetchedAt && <p>Last fetched {when(meta.data.lastFetchedAt)}</p>}
+        <a className="to-myhe" href={MYHE_URL} title="Back to myHE"><Icon name="back" /><span>Back to myHE</span></a>
+        <Link to="/notifications" className="bell" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'} title="Notifications">
+          <Icon name="bell" />{unread > 0 && <b>{unread > 99 ? '99+' : unread}</b>}
+        </Link>
+        {admin && (
+          <button className="icon-button" onClick={refresh} disabled={refreshing} aria-label="Refresh the data" title="Refresh the data">
+            {refreshing ? <Spinner /> : <Icon name="refresh" />}
+          </button>
+        )}
+        <button className="icon-button" onClick={flip} aria-label={theme === 'dark' ? 'Use light colours' : 'Use dark colours'}><Icon name={theme === 'dark' ? 'moon' : 'sun'} /></button>
+        <span className="divider" aria-hidden="true" />
+        <div className="profile">
+          <button className="profile-btn" onClick={() => setMenuOpen((v) => !v)} aria-haspopup="menu" aria-expanded={menuOpen} aria-label="Account menu">
+            <span className="avatar" aria-hidden="true">{initials}</span>
+            <span className="who-name">{label}</span>
+            <Icon name="down" />
+          </button>
+          {menuOpen && (
+            <>
+              <div className="menu-scrim" aria-hidden="true" onClick={() => setMenuOpen(false)} />
+              <div className="profile-menu" role="menu">
+                <div className="head">
+                  <strong>{label}</strong>
+                  <small>{user.email}</small>
+                  <span className="role-tag">{admin ? 'Administrator' : 'Member'}</span>
+                </div>
+                <button type="button" role="menuitem" className="danger" onClick={() => { setMenuOpen(false); onSignOut(); }}>
+                  <Icon name="signOut" />Sign out
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

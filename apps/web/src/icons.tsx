@@ -18,6 +18,8 @@ const PATHS = {
   chart: 'M4 4v16h16 M9 16v-5 M14 16V8 M19 16v-3',
   decision: 'M5 3v18 M5 4h13l-3 4 3 4H5',
   external: 'M14 4h6v6 M20 4L10 14 M20 14v6H4V4h6',
+  refresh: 'M3 12a9 9 0 0 1 15-6.7L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-15 6.7L3 16 M3 21v-5h5',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z',
 };
 
 export function Icon({ name }: { name: keyof typeof PATHS }) {
