@@ -109,7 +109,7 @@ export function App() {
         <div className="side-foot">
           <button type="button" onClick={() => setSideW((w) => (w <= SIDE_SNAP ? SIDE_DEFAULT : RAIL))}
             aria-label={narrow ? 'Expand the menu' : 'Collapse the menu'} title={narrow ? 'Expand' : 'Collapse'}>
-            <Icon name="collapse" /><span>Collapse</span>
+            <Icon name="collapse" />
           </button>
         </div>
         <div className="side-resize" role="separator" aria-orientation="vertical" aria-label="Drag to resize the menu" title="Drag to resize"
