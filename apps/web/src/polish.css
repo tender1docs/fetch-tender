@@ -45,7 +45,7 @@ main { padding: 2rem 2rem 5rem; }
 .side nav a { font-weight: 550; font-size: .92rem; padding: .55rem .8rem; border-radius: var(--r-sm); border-color: transparent;
   transition: color var(--fast), background-color var(--fast), box-shadow var(--fast); }
 .side nav a:hover { background: var(--hair); color: var(--ink); }
-.side nav a.active { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--field); }
+.side nav a.active { background: var(--raised); color: var(--ink); font-weight: 650; }
 .side nav a.active .icon { color: var(--ink); }
 
 /* Sidebar foot: the collapse control lives at the bottom (MyHE pattern) — icon only */
@@ -63,14 +63,14 @@ main { padding: 2rem 2rem 5rem; }
 .side-resize:hover::after, .shell.dragging .side-resize::after { background: var(--field); }
 
 /* Frame: top bar — MyHE app-bar: translucent white with a soft blur, ghost controls */
-.topbar { background: color-mix(in srgb, var(--sheet) 82%, transparent); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); border-bottom-color: var(--rule); height: 3.75rem; }
-.topbar form input { border-radius: 999px; background: var(--ground); border-color: var(--rule); transition: border-color var(--fast), box-shadow var(--fast), background-color var(--fast); }
+.topbar { background: color-mix(in srgb, var(--sheet) 82%, transparent); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); border-bottom-color: var(--rule); height: 4rem; }
+.topbar form input { border-radius: 10px; background: var(--ground); border-color: var(--rule); transition: border-color var(--fast), box-shadow var(--fast), background-color var(--fast); }
 .topbar form input:focus { box-shadow: var(--glow); background: var(--sheet); border-color: var(--field); }
 .topbar form:focus-within .icon { color: var(--ink); }
 .topbar form .icon { transition: color var(--fast); }
-.topbar .right { display: flex; align-items: center; gap: .15rem; margin-left: auto; }
-.topbar .right > p { flex: none; font-size: .8rem; color: var(--soft); margin: 0 .5rem; white-space: nowrap; }
-.topbar .right .divider { width: 1px; height: 1.6rem; background: var(--rule); margin: 0 .3rem; flex: none; }
+.topbar .right { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
+.topbar .right > p { flex: none; font-size: .8rem; color: var(--soft); margin: 0 .65rem; white-space: nowrap; }
+.topbar .right .divider { width: 1px; height: 1.6rem; background: var(--rule); margin: 0 .45rem; flex: none; }
 
 /* Round, borderless ghost buttons — the MyHE topbar look */
 .bell { position: relative; display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 999px; color: var(--soft); background: none; box-shadow: none; transition: background-color var(--fast), color var(--fast); }
@@ -227,10 +227,12 @@ dialog[open]::backdrop { opacity: 1; }
 .empty { padding: 2.5rem 1rem; text-align: center; }
 .empty > .icon { margin-inline: auto; }
 
-main.signin { max-width: 27rem; animation: fade-up .5s var(--ease-out) both; }
-.signin > h1, .signin > p, .signin > form { border-color: var(--hair); background: var(--sheet); }
-.signin > h1 { font-size: 1.75rem; letter-spacing: -.035em; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -1px 0 var(--hair) inset; }
-.signin > form { border-radius: 0 0 var(--r-lg) var(--r-lg); box-shadow: var(--shadow-3); }
+main.signin { animation: fade-up .5s var(--ease-out) both; }
+.signin-card { border-color: var(--hair); box-shadow: var(--shadow-3); }
+.signin-card h1 { font-size: 1.6rem; letter-spacing: -.03em; }
+.signin-myhe { box-shadow: 0 1px 2px 0 rgb(15 23 42 / .1); transition: background-color var(--fast); }
+.signin-myhe:hover { background: var(--primary-hover); }
+.signin-more:hover { color: var(--ink); background: none; filter: none; }
 
 /* Responsive spacing */
 @media (max-width: 54rem) { main { padding: 1.25rem 1rem 4rem; } .topbar { padding-inline: 1rem; } h1 { font-size: 1.4rem; } .side-resize, .side-foot { display: none; } }

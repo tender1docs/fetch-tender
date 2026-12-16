@@ -1,6 +1,6 @@
 /* Dark is the default; light is chosen with the button in the top bar. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --ink: #ededf0; --soft: #9a9ba3; --ground: #0b0b0d; --sheet: #151517; --raised: #1d1d20; --rule: #27272b; --field: #35353b;
   --side: #0e0e10; --primary: #ececee; --on-primary: #111113;
   --accent: #6aa8ff; --accent-wash: #17243a; --accent-ink: #9cc4ff;
@@ -38,7 +38,7 @@ main > h2, main > .scroll + h2 { margin-top: 1.5rem; }
 .body { min-width: 0; }
 .icon { width: 1.15rem; height: 1.15rem; flex: none; }
 .side { background: var(--side); border-right: 1px solid var(--rule); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
-.brand-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .7rem .75rem .7rem 1.25rem; height: 3.6rem; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .7rem .75rem .7rem 1.25rem; height: 4rem; }
 .side .brand { color: var(--ink); font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
 .side nav { display: flex; flex-direction: column; gap: .15rem; flex: 1; padding: .25rem .5rem; overflow-y: auto; }
 .side nav p { color: var(--soft); font-size: .85rem; margin: 1.25rem 0 .35rem; padding: 0 .75rem; }
@@ -77,11 +77,14 @@ fieldset { border: 1px solid var(--rule); border-radius: 6px; margin: 0; }
 .stack > button { align-self: flex-start; }
 .narrow { max-width: 28rem; margin-top: .8rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.signin { display: flex; flex-direction: column; justify-content: center; align-self: center; min-height: 100vh; max-width: 26rem; padding: 1.5rem; }
-.signin > h1, .signin > p, .signin > form { background: var(--sheet); border: 1px solid var(--rule); border-width: 0 1px; margin: 0; padding-inline: 2rem; }
-.signin > h1 { border-top-width: 1px; border-radius: 14px 14px 0 0; padding-top: 1.75rem; padding-bottom: .25rem; }
-.signin > p { padding-bottom: 1.25rem; }
-.signin > form { border-bottom-width: 1px; border-radius: 0 0 14px 14px; padding-bottom: 2rem; }
+.signin { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; padding: 1.5rem; }
+.signin-card { width: 100%; max-width: 23rem; display: flex; flex-direction: column; background: var(--sheet); border: 1px solid var(--rule); border-radius: 16px; padding: 2rem; }
+.signin-mark { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 11px; background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: .95rem; letter-spacing: .02em; margin-bottom: 1rem; }
+.signin-card h1 { margin: 0; }
+.signin-card p { color: var(--soft); margin: .25rem 0 1.25rem; }
+.signin-myhe { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .7rem 1rem; border-radius: 10px; background: var(--primary); color: var(--on-primary); text-decoration: none; font-weight: 550; }
+.signin-more { align-self: center; margin-top: .75rem; background: none; border: 0; padding: .4rem; color: var(--soft); font-weight: 500; box-shadow: none; }
+.signin-card form { margin-top: 1rem; }
 .signin input { padding-block: .6rem; }
 .signin .stack > button { align-self: stretch; padding-block: .6rem; }
 .title-row { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }

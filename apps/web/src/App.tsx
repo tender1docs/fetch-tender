@@ -18,8 +18,8 @@ const TenderPage = page(() => import('./pages/TenderPage'), 'TenderPage');
 const Users = page(() => import('./pages/Users'), 'Users');
 import { Loading, Problem, Spinner, Splash, Toasts, toast } from './ui';
 
-// The MyHE launcher this app signs in through; the top bar links back to it.
-const MYHE_URL = 'https://myhe.in';
+// The MyHE launcher this app signs in through; the top bar and the sign-in screen link back to its dashboard.
+const MYHE_URL = 'https://myhe.in/dashboard';
 // Sidebar widths in px. Drag the right edge to resize; below SNAP it snaps to the icon rail.
 const RAIL = 68, SIDE_MIN = 190, SIDE_DEFAULT = 240, SIDE_MAX = 320, SIDE_SNAP = 148;
 
@@ -50,6 +50,7 @@ export function App() {
     return Number.isFinite(saved) && saved >= RAIL && saved <= SIDE_MAX ? saved : SIDE_DEFAULT;
   });
   const [dragging, setDragging] = useState(false);
+  const [expired, setExpired] = useState(false);
   const narrow = sideW <= SIDE_SNAP;
   useEffect(() => { localStorage.setItem('sideW', String(sideW)); }, [sideW]);
 
@@ -66,14 +67,14 @@ export function App() {
   });
 
   useEffect(() => {
-    const onSignedOut = () => client.setQueryData(['me'], null);
+    const onSignedOut = () => { client.setQueryData(['me'], null); setExpired(true); };
     window.addEventListener('signed-out', onSignedOut);
     return () => window.removeEventListener('signed-out', onSignedOut);
   }, [client]);
 
   if (me.isPending) return <Splash />;
   // A full reload after signing in (as on sign-out): the first page then loads exactly as a refresh does.
-  if (!me.data) return <SignIn onDone={() => window.location.reload()} />;
+  if (!me.data) return <SignIn expired={expired} onDone={() => window.location.reload()} />;
   const admin = me.data.role === 'admin';
 
   async function signOut() {
@@ -94,16 +95,16 @@ export function App() {
           <Link viewTransition to="/" className="brand">Fetch Tenders</Link>
         </div>
         <nav aria-label="Main">
-          <NavLink viewTransition to="/dashboard" title="Dashboard"><Icon name="chart" /><span>Dashboard</span></NavLink>
-          <NavLink viewTransition to="/" end title="Tenders"><Icon name="tenders" /><span>Tenders</span></NavLink>
-          <NavLink viewTransition to="/shortlisted" title="Shortlisted"><Icon name="star" /><span>Shortlisted</span></NavLink>
+          <NavLink viewTransition to="/dashboard" title={narrow ? 'Dashboard' : undefined}><Icon name="chart" /><span>Dashboard</span></NavLink>
+          <NavLink viewTransition to="/" end title={narrow ? 'Tenders' : undefined}><Icon name="tenders" /><span>Tenders</span></NavLink>
+          <NavLink viewTransition to="/shortlisted" title={narrow ? 'Shortlisted' : undefined}><Icon name="star" /><span>Shortlisted</span></NavLink>
           {admin && <>
             <p>Admin</p>
-            <NavLink viewTransition to="/keywords" title="Keywords"><Icon name="keywords" /><span>Keywords</span></NavLink>
-            <NavLink viewTransition to="/sites" title="Websites"><Icon name="sites" /><span>Websites</span></NavLink>
-            <NavLink viewTransition to="/activity" title="Activity"><Icon name="activity" /><span>Activity</span></NavLink>
-            <NavLink viewTransition to="/settings" title="Settings"><Icon name="chart" /><span>Settings</span></NavLink>
-            <NavLink viewTransition to="/users" title="People"><Icon name="people" /><span>People</span></NavLink>
+            <NavLink viewTransition to="/keywords" title={narrow ? 'Keywords' : undefined}><Icon name="keywords" /><span>Keywords</span></NavLink>
+            <NavLink viewTransition to="/sites" title={narrow ? 'Websites' : undefined}><Icon name="sites" /><span>Websites</span></NavLink>
+            <NavLink viewTransition to="/activity" title={narrow ? 'Activity' : undefined}><Icon name="activity" /><span>Activity</span></NavLink>
+            <NavLink viewTransition to="/settings" title={narrow ? 'Settings' : undefined}><Icon name="chart" /><span>Settings</span></NavLink>
+            <NavLink viewTransition to="/users" title={narrow ? 'People' : undefined}><Icon name="people" /><span>People</span></NavLink>
           </>}
         </nav>
         <div className="side-foot">
@@ -152,7 +153,6 @@ function TopBar({ user, admin, onSignOut }: { user: User; admin: boolean; onSign
   const { pathname } = useLocation();
   const [params] = useSearchParams();
   const [text, setText] = useState(params.get('q') ?? '');
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? 'light');
   const [refreshing, setRefreshing] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const meta = useQuery({ queryKey: ['meta'], queryFn: () => api('/meta') });
@@ -188,15 +188,6 @@ function TopBar({ user, admin, onSignOut }: { user: User; admin: boolean; onSign
     next.delete('page');
     navigate(`/?${next}`);
   }
-  function flip() {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    const root = document.documentElement;
-    root.classList.add('theming');
-    setTimeout(() => root.classList.remove('theming'), 400);
-    root.dataset.theme = next;
-    localStorage.setItem('theme', next);
-    setTheme(next);
-  }
   // Admin "hard refresh": drop every cached answer and refetch, so the whole app shows the latest data now.
   async function refresh() {
     setRefreshing(true);
@@ -225,7 +216,6 @@ function TopBar({ user, admin, onSignOut }: { user: User; admin: boolean; onSign
             {refreshing ? <Spinner /> : <Icon name="refresh" />}
           </button>
         )}
-        <button className="icon-button" onClick={flip} aria-label={theme === 'dark' ? 'Use light colours' : 'Use dark colours'}><Icon name={theme === 'dark' ? 'moon' : 'sun'} /></button>
         <span className="divider" aria-hidden="true" />
         <div className="profile">
           <button className="profile-btn" onClick={() => setMenuOpen((v) => !v)} aria-haspopup="menu" aria-expanded={menuOpen} aria-label="Account menu">
@@ -254,9 +244,12 @@ function TopBar({ user, admin, onSignOut }: { user: User; admin: boolean; onSign
   );
 }
 
-function SignIn({ onDone }: { onDone: () => void }) {
+/** Shown when there is no session: a signed-in myHE user re-enters through myHE (SSO). When a live session
+ *  expires mid-use the heading says so. Staff with a local password can still sign in under the fold. */
+function SignIn({ onDone, expired }: { onDone: () => void; expired?: boolean }) {
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
+  const [staff, setStaff] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -272,14 +265,25 @@ function SignIn({ onDone }: { onDone: () => void }) {
   }
   return (
     <main className="signin">
-      <h1>Fetch Tenders</h1>
-      <p className="quiet">Sign in to see the tenders that match your keywords.</p>
-      <form onSubmit={submit} className="stack">
-        <label>Email or username<input name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required autoFocus /></label>
-        <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
-        <Problem error={error} />
-        <button disabled={busy}>{busy && <Spinner />}{busy ? 'Signing in…' : 'Sign in'}</button>
-      </form>
+      <div className="signin-card">
+        <span className="signin-mark" aria-hidden="true">FT</span>
+        <h1>{expired ? 'Session expired' : 'Fetch Tenders'}</h1>
+        <p>{expired
+          ? 'Your myHE session has ended. Sign in again through myHE to pick up where you left off.'
+          : 'Fetch Tenders is part of myHE. Sign in through myHE to see the tenders that match your keywords.'}</p>
+        <a className="signin-myhe" href={MYHE_URL}><Icon name="back" />Sign in with myHE</a>
+        <button type="button" className="signin-more" aria-expanded={staff} onClick={() => setStaff((v) => !v)}>
+          {staff ? 'Hide staff sign-in' : 'Staff sign-in'}
+        </button>
+        {staff && (
+          <form onSubmit={submit} className="stack">
+            <label>Email or username<input name="email" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required autoFocus /></label>
+            <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
+            <Problem error={error} />
+            <button className="secondary" disabled={busy}>{busy && <Spinner />}{busy ? 'Signing in…' : 'Sign in'}</button>
+          </form>
+        )}
+      </div>
     </main>
   );
 }
