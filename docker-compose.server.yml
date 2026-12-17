@@ -9,10 +9,10 @@
 # plain local run) and would force the edge network + fixed container name onto local dev too.
 #
 # India egress: Indian government eProcurement portals geo-block non-India IPs, so on a server abroad
-# the scraping must leave through an India line. The `tailscale-proxy` sidecar is a userspace Tailscale
-# node that offers a SOCKS5 proxy and, with an exit node on your India line, routes its traffic out
-# through India. Only the website requests use it (WEBSITE_PROXY_URL); the AI, Drive and the database
-# still reach their own services directly. Set TS_AUTHKEY and TS_EXIT_NODE in .env.
+# the scraping times out. Point WEBSITE_PROXY_URL at a SOCKS5 proxy running on a machine IN INDIA
+# (set it in .env, e.g. WEBSITE_PROXY_URL=socks5://user:pass@203.0.113.7:1080). Only the website
+# requests take that route; the AI, Drive and the database still reach their own services directly.
+# Leave it unset to fetch directly (fine only when this server is itself in India).
 services:
   api:
     container_name: tendermonitor-api
@@ -20,37 +20,11 @@ services:
       - default
       - myhe-edge
     environment:
-      WEBSITE_PROXY_URL: socks5://tailscale-proxy:1055
+      WEBSITE_PROXY_URL: ${WEBSITE_PROXY_URL:-}
 
   worker:
     environment:
-      WEBSITE_PROXY_URL: socks5://tailscale-proxy:1055
-    depends_on:
-      tailscale-proxy:
-        condition: service_started
-
-  tailscale-proxy:
-    image: tailscale/tailscale:stable
-    hostname: fetch-tender-egress
-    restart: unless-stopped
-    environment:
-      TS_AUTHKEY: ${TS_AUTHKEY:?set TS_AUTHKEY in .env (a reusable Tailscale auth key)}
-      TS_HOSTNAME: fetch-tender-egress
-      TS_EXTRA_ARGS: --exit-node=${TS_EXIT_NODE:?set TS_EXIT_NODE in .env (your India box's tailnet IP or MagicDNS name)}
-      TS_SOCKS5_SERVER: 0.0.0.0:1055
-      TS_USERSPACE: "true"
-      TS_STATE_DIR: /var/lib/tailscale
-    volumes:
-      - tailscale-state:/var/lib/tailscale
-    healthcheck:
-      test: ["CMD", "tailscale", "status"]
-      interval: 30s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
-
-volumes:
-  tailscale-state:
+      WEBSITE_PROXY_URL: ${WEBSITE_PROXY_URL:-}
 
 networks:
   myhe-edge:
