@@ -1,3 +1,5 @@
+import { socksDispatcher } from 'fetch-socks';
+
 const USER_AGENT = 'Mozilla/5.0 (compatible; TenderMonitor/0.1)';
 /** Longest wait for one website request, unless a request sets its own. Set WEBSITE_TIMEOUT_MS to change it. */
 const DEFAULT_TIMEOUT_MS = Number(process.env.WEBSITE_TIMEOUT_MS) || 90_000;
@@ -57,6 +59,31 @@ class BusyError extends Error {
   constructor(message: string, public waitMs: number) { super(message); }
 }
 
+/**
+ * When WEBSITE_PROXY_URL (socks5://[user:pass@]host:port) is set, every website request exits through that SOCKS
+ * proxy — an India egress, so India-only government portals can be reached from a server abroad. Only the scraping
+ * goes through it; the AI, Google Drive and the database still talk to their services directly.
+ */
+let proxyAgent: ReturnType<typeof socksDispatcher> | undefined | null = null;
+function websiteProxy() {
+  if (proxyAgent !== null) return proxyAgent;
+  const url = process.env.WEBSITE_PROXY_URL;
+  if (!url) return (proxyAgent = undefined);
+  const u = new URL(url);
+  if (u.protocol !== 'socks5:' && u.protocol !== 'socks4:') throw new Error('WEBSITE_PROXY_URL must be socks5:// or socks4://');
+  return (proxyAgent = socksDispatcher({
+    type: u.protocol === 'socks4:' ? 4 : 5,
+    host: u.hostname,
+    port: Number(u.port) || 1080,
+    ...(u.username ? { userId: decodeURIComponent(u.username), password: decodeURIComponent(u.password) } : {}),
+  }));
+}
+
+const defaultSend = (url: URL, init: RequestInit): Promise<Response> => {
+  const agent = websiteProxy();
+  return agent ? fetch(url, { ...init, dispatcher: agent } as RequestInit) : fetch(url, init);
+};
+
 /** One browser-like session: cookies, redirects, a pause between requests and retries. */
 export class HttpSession {
   private jar = new Map<string, string>();
@@ -66,7 +93,7 @@ export class HttpSession {
 
   constructor(
     private baseUrl: string, private delayMs = 1000, private retries = Number(process.env.WEBSITE_RETRIES) || 2,
-    private send: (url: URL, init: RequestInit) => Promise<Response> = (url, init) => fetch(url, init),
+    private send: (url: URL, init: RequestInit) => Promise<Response> = defaultSend,
   ) {}
 
   /** The cookies this session is holding, so a later request can pick the same website session up. */

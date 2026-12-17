@@ -1,1 +1,1 @@
-{"name":"@tender/connectors","version":"0.1.0","private":true,"type":"module","exports":"./src/index.ts","dependencies":{"@tender/core":"^0.1.0","cheerio":"^1.2.0"}}
+{"name":"@tender/connectors","version":"0.1.0","private":true,"type":"module","exports":"./src/index.ts","dependencies":{"@tender/core":"^0.1.0","cheerio":"^1.2.0","fetch-socks":"^1.3.3"}}
