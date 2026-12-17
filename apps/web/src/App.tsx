@@ -79,8 +79,8 @@ export function App() {
       <TopProgress />
       <Toasts />
       <header className="appbar">
+        <TopBar user={me.data} admin={admin} onSignOut={signOut} />
         <div className="railbar">
-          <Link viewTransition to="/" className="brand">Fetch Tenders</Link>
           <nav className="nav-tabs" aria-label="Main">
             <NavLink viewTransition to="/dashboard" className="nav-tab"><Icon name="chart" /><span>Dashboard</span></NavLink>
             <NavLink viewTransition to="/" end className="nav-tab"><Icon name="tenders" /><span>Tenders</span></NavLink>
@@ -88,7 +88,6 @@ export function App() {
             {admin && <AdminMenu />}
           </nav>
         </div>
-        <TopBar user={me.data} admin={admin} onSignOut={signOut} />
       </header>
       <main>
         <div key={pathname} className="page-enter">
@@ -198,6 +197,7 @@ function TopBar({ user, admin, onSignOut }: { user: User; admin: boolean; onSign
 
   return (
     <div className="topbar">
+      <Link viewTransition to="/" className="brand">Fetch Tenders</Link>
       <form onSubmit={search} role="search">
         <Icon name="search" />
         <input ref={searchBox} type="search" aria-label="Search tenders" placeholder="Search tenders, then press Enter" value={text} onChange={(e) => setText(e.target.value)} />
