@@ -1,5 +1,5 @@
 import { useIsFetching, useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query';
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type FormEvent } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { when } from './format';
 import { Icon } from './icons';
@@ -20,8 +20,8 @@ import { Loading, Problem, Spinner, Splash, Toasts, toast } from './ui';
 
 // The MyHE launcher this app signs in through; the top bar and the sign-in screen link back to its dashboard.
 const MYHE_URL = 'https://myhe.in/dashboard';
-// Sidebar widths in px. Drag the right edge to resize; below SNAP it snaps to the icon rail.
-const RAIL = 68, SIDE_MIN = 190, SIDE_DEFAULT = 240, SIDE_MAX = 320, SIDE_SNAP = 148;
+// Admin-only pages live under the Admin dropdown in the top bar.
+const ADMIN_LINKS = [['/keywords', 'Keywords'], ['/sites', 'Websites'], ['/activity', 'Activity'], ['/settings', 'Settings'], ['/users', 'People']] as const;
 
 const kindFor = (path: string) => path === '/' || path === '/shortlisted' ? 'tenders' : path === '/dashboard' ? 'dashboard' : path.startsWith('/tenders/') ? 'detail'
   : path === '/notifications' ? 'notices' : path === '/settings' ? 'form' : path === '/keywords' || path === '/sites' ? 'cards' : 'page';
@@ -43,16 +43,7 @@ function TopProgress() {
 export function App() {
   const client = useQueryClient();
   const { pathname } = useLocation();
-  const asideRef = useRef<HTMLElement>(null);
-  // Sidebar width lives here so a drag resizes it live; persisted so it opens the same next time.
-  const [sideW, setSideW] = useState<number>(() => {
-    const saved = Number(localStorage.getItem('sideW'));
-    return Number.isFinite(saved) && saved >= RAIL && saved <= SIDE_MAX ? saved : SIDE_DEFAULT;
-  });
-  const [dragging, setDragging] = useState(false);
   const [expired, setExpired] = useState(false);
-  const narrow = sideW <= SIDE_SNAP;
-  useEffect(() => { localStorage.setItem('sideW', String(sideW)); }, [sideW]);
 
   // "Not signed in" is an answer (null), not a failure. A failed query is retried when the window
   // regains focus, which would rebuild the sign-in form and wipe what the person had typed.
@@ -83,44 +74,22 @@ export function App() {
     window.location.assign('/');
   }
 
-  // Drag the right edge: width follows the pointer, then snaps to the rail or a minimum on release.
-  const settle = (w: number) => (w <= SIDE_SNAP ? RAIL : Math.max(SIDE_MIN, w));
-
   return (
-    <div className={`shell ${narrow ? 'narrow-side' : ''} ${dragging ? 'dragging' : ''}`} style={{ '--side-w': `${sideW}px` } as CSSProperties}>
+    <div className="shell">
       <TopProgress />
       <Toasts />
-      <header className="side" ref={asideRef}>
-        <div className="brand-row">
+      <header className="appbar">
+        <div className="railbar">
           <Link viewTransition to="/" className="brand">Fetch Tenders</Link>
+          <nav className="nav-tabs" aria-label="Main">
+            <NavLink viewTransition to="/dashboard" className="nav-tab"><Icon name="chart" /><span>Dashboard</span></NavLink>
+            <NavLink viewTransition to="/" end className="nav-tab"><Icon name="tenders" /><span>Tenders</span></NavLink>
+            <NavLink viewTransition to="/shortlisted" className="nav-tab"><Icon name="star" /><span>Shortlisted</span></NavLink>
+            {admin && <AdminMenu />}
+          </nav>
         </div>
-        <nav aria-label="Main">
-          <NavLink viewTransition to="/dashboard" title={narrow ? 'Dashboard' : undefined}><Icon name="chart" /><span>Dashboard</span></NavLink>
-          <NavLink viewTransition to="/" end title={narrow ? 'Tenders' : undefined}><Icon name="tenders" /><span>Tenders</span></NavLink>
-          <NavLink viewTransition to="/shortlisted" title={narrow ? 'Shortlisted' : undefined}><Icon name="star" /><span>Shortlisted</span></NavLink>
-          {admin && <>
-            <p>Admin</p>
-            <NavLink viewTransition to="/keywords" title={narrow ? 'Keywords' : undefined}><Icon name="keywords" /><span>Keywords</span></NavLink>
-            <NavLink viewTransition to="/sites" title={narrow ? 'Websites' : undefined}><Icon name="sites" /><span>Websites</span></NavLink>
-            <NavLink viewTransition to="/activity" title={narrow ? 'Activity' : undefined}><Icon name="activity" /><span>Activity</span></NavLink>
-            <NavLink viewTransition to="/settings" title={narrow ? 'Settings' : undefined}><Icon name="chart" /><span>Settings</span></NavLink>
-            <NavLink viewTransition to="/users" title={narrow ? 'People' : undefined}><Icon name="people" /><span>People</span></NavLink>
-          </>}
-        </nav>
-        <div className="side-foot">
-          <button type="button" onClick={() => setSideW((w) => (w <= SIDE_SNAP ? SIDE_DEFAULT : RAIL))}
-            aria-label={narrow ? 'Expand the menu' : 'Collapse the menu'} title={narrow ? 'Expand' : 'Collapse'}>
-            <Icon name="collapse" />
-          </button>
-        </div>
-        <div className="side-resize" role="separator" aria-orientation="vertical" aria-label="Drag to resize the menu" title="Drag to resize"
-          onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); }}
-          onPointerMove={(e) => { if (!dragging) return; const left = asideRef.current?.getBoundingClientRect().left ?? 0; setSideW(Math.max(RAIL, Math.min(SIDE_MAX, e.clientX - left))); }}
-          onPointerUp={(e) => { e.currentTarget.releasePointerCapture(e.pointerId); setDragging(false); setSideW(settle); }}
-          onPointerCancel={() => { setDragging(false); setSideW(settle); }} />
+        <TopBar user={me.data} admin={admin} onSignOut={signOut} />
       </header>
-      <div className="body">
-      <TopBar user={me.data} admin={admin} onSignOut={signOut} />
       <main>
         <div key={pathname} className="page-enter">
         <Suspense fallback={<Loading kind={kindFor(pathname)} />}>
@@ -142,7 +111,37 @@ export function App() {
         </Suspense>
         </div>
       </main>
-      </div>
+    </div>
+  );
+}
+
+/** The Admin dropdown in the top bar: one button that opens the admin-only pages. */
+function AdminMenu() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const active = ADMIN_LINKS.some(([to]) => pathname === to);
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+  return (
+    <div className="admin-tab">
+      <button type="button" className={`nav-tab ${active ? 'active' : ''}`} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <span>Admin</span><Icon name="down" />
+      </button>
+      {open && (
+        <>
+          <div className="menu-scrim" aria-hidden="true" onClick={() => setOpen(false)} />
+          <div className="admin-menu" role="menu">
+            {ADMIN_LINKS.map(([to, label]) => (
+              <NavLink key={to} role="menuitem" className="admin-item" to={to} onClick={() => setOpen(false)}>{label}</NavLink>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

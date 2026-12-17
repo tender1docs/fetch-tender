@@ -34,25 +34,25 @@ main > h2, main > .scroll + h2 { margin-top: 1.5rem; }
 .problem { color: var(--urgent); background: var(--urgent-wash); padding: .5rem .75rem; border-radius: 6px; overflow-wrap: anywhere; }
 
 /* Frame */
-.shell { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; }
-.body { min-width: 0; }
+.shell { min-height: 100vh; }
 .icon { width: 1.15rem; height: 1.15rem; flex: none; }
-.side { background: var(--side); border-right: 1px solid var(--rule); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
-.brand-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .7rem .75rem .7rem 1.25rem; height: 4rem; }
-.side .brand { color: var(--ink); font-weight: 700; font-size: 1.15rem; text-decoration: none; white-space: nowrap; }
-.side nav { display: flex; flex-direction: column; gap: .15rem; flex: 1; padding: .25rem .5rem; overflow-y: auto; }
-.side nav p { color: var(--soft); font-size: .85rem; margin: 1.25rem 0 .35rem; padding: 0 .75rem; }
-.side nav a { display: flex; align-items: center; gap: .75rem; color: var(--soft); text-decoration: none; padding: .5rem .75rem; border-radius: 8px; border: 1px solid transparent; font-weight: 600; }
-.side nav a:hover { color: var(--ink); background: var(--sheet); }
-.side nav a.active { color: var(--ink); background: var(--raised); border-color: var(--field); }
-.who { border-top: 1px solid var(--rule); padding: .75rem .5rem; }
-.who > span { display: block; padding: 0 .75rem .5rem; overflow-wrap: anywhere; }
-.who small { display: block; color: var(--soft); }
-.who button { display: flex; align-items: center; gap: .75rem; background: none; border: 0; color: var(--soft); padding: .4rem .75rem; }
-/* collapsed width comes from --side-w (set in App.tsx); narrow-side only hides labels */
-.narrow-side :is(.brand, .side nav a span, .side nav p, .who > span, .who button span) { display: none; }
-.narrow-side .brand-row { justify-content: center; padding-inline: .5rem; }
-.narrow-side :is(.side nav a, .who button) { justify-content: center; width: 100%; }
+
+/* App bar: a brand + horizontal nav strip on top, the search/account toolbar below it. */
+.appbar { position: sticky; top: 0; z-index: 30; background: var(--sheet); border-bottom: 1px solid var(--rule); }
+.railbar { display: flex; align-items: center; gap: 1.25rem; height: 3.25rem; padding: 0 2rem; border-bottom: 1px solid var(--rule); }
+.brand { color: var(--ink); font-weight: 700; font-size: 1.1rem; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+.nav-tabs { display: flex; align-items: center; gap: .15rem; }
+.nav-tab { display: inline-flex; align-items: center; gap: .5rem; height: 2.25rem; padding: 0 .8rem; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--soft); text-decoration: none; font: inherit; font-weight: 600; font-size: .9rem; white-space: nowrap; cursor: pointer; }
+.nav-tab:hover { color: var(--ink); background: var(--raised); }
+.nav-tab.active { color: var(--ink); background: var(--raised); border-color: var(--field); }
+.nav-tab .icon { width: 1.05rem; height: 1.05rem; }
+.admin-tab { position: relative; }
+.admin-tab .nav-tab > .icon:last-child { width: .95rem; height: .95rem; opacity: .65; }
+.admin-menu { position: absolute; left: 0; top: calc(100% + .45rem); min-width: 11rem; padding: .3rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-md, 12px); box-shadow: var(--shadow-3, 0 14px 32px -10px rgba(20, 22, 30, .28)); z-index: 40; }
+.admin-item { display: block; padding: .5rem .7rem; border-radius: 7px; color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 500; }
+.admin-item:hover { background: var(--raised); }
+.admin-item.active { background: var(--raised); font-weight: 650; }
+.appbar .topbar { position: static; top: auto; z-index: auto; border-bottom: 0; }
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1rem; height: 3.6rem; padding: 0 1.5rem; background: var(--sheet); border-bottom: 1px solid var(--rule); }
 .topbar form { position: relative; display: flex; align-items: center; flex: 0 1 38rem; }
 .topbar form .icon { position: absolute; left: .75rem; color: var(--soft); pointer-events: none; }
@@ -192,12 +192,12 @@ td p { margin: 0; max-width: 40ch; overflow-wrap: anywhere; }
 .tender-table .action { white-space: nowrap; }
 .ext-link { display: inline-flex; color: var(--soft); padding: .3rem; vertical-align: middle; }
 .ext-link:hover { color: var(--accent); }
-.tender-table td { vertical-align: middle; }
+.tender-table td { vertical-align: top; }
 .tender-table tbody tr { position: relative; }
 .tender-table tbody tr:hover { background: var(--raised); }
 .tender-table small { display: block; font-size: .85rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .when small { margin-top: .25rem; }
-.what a { display: block; color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.what a { display: block; color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .what a:hover { color: var(--accent); }
 .tender-table small.changed { color: var(--caution); font-weight: 600; }
 .words span { margin-left: .35rem; font-size: .85rem; color: var(--soft); position: relative; z-index: 1; }
@@ -453,12 +453,9 @@ button.stat { padding: .6rem 1rem .7rem; border-top-width: 3px; }
   .charts, .columns { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 54rem) {
-  .shell, .shell.narrow-side { display: block; }
-  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-  .brand-row .icon-button, .side nav p, .who > span { display: none; }
-  .narrow-side :is(.brand, .side nav a span, .who button span) { display: inline; }
-  .side nav { order: 3; flex: 1 0 100%; flex-direction: row; flex-wrap: wrap; }
-  .who { border: 0; }
+  .railbar { gap: .5rem; padding: 0 1rem; height: auto; min-height: 3rem; flex-wrap: wrap; }
+  .nav-tabs { flex: 1 0 100%; order: 3; overflow-x: auto; padding-bottom: .4rem; }
+  .nav-tab { padding: 0 .6rem; }
   .topbar { position: static; padding: 0 1rem; gap: .5rem; }
   .columns aside { position: static; max-height: none; }
   .topbar form { flex: 1; }
@@ -492,7 +489,7 @@ button.stat { padding: .6rem 1rem .7rem; border-top-width: 3px; }
   .tender-table td.when { display: flex; flex-basis: 100%; gap: .5rem; align-items: center; }
   .tender-table .when small { margin: 0; }
   .tender-table td.what { flex-basis: 100%; min-width: 0; }
-  .tender-table .what a { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .tender-table .what a { white-space: normal; }
   dl > div, .requirements li { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
 }
 @media (max-width: 54rem) {
@@ -565,7 +562,9 @@ dl.tiles > div { display: block; border: 0; background: var(--raised); border-ra
 .tender-row { cursor: pointer; }
 .tender-row.opened { background: var(--raised); }
 .tender-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.tender-table .dept-name, .tender-table .cat span, .tender-table .what > a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: anywhere; line-height: 1.35; }
+.tender-table .dept-name, .tender-table .cat span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow: hidden; overflow-wrap: anywhere; line-height: 1.35; }
+/* Name of work shows in full — the row grows taller, like the official eProcurement list. */
+.tender-table .what > a { line-height: 1.4; }
 .tender-table .dept-name { font-size: .88rem; }
 .tender-table .date { white-space: nowrap; }
 .tender-table .what small a { display: inline; font-weight: 600; color: var(--accent); }
@@ -586,7 +585,7 @@ button.shortlist.on { background: var(--accent-wash); border-color: var(--accent
 .source .where { color: var(--soft); font-weight: 400; }
 .with-info { display: flex; align-items: end; gap: .35rem; }
 .info { position: relative; }
-.info-button { width: 1.6rem; height: 1.6rem; padding: 0; border-radius: 50%; font-weight: 700; font-style: italic; font-family: Georgia, serif; background: var(--raised); color: var(--accent); border: 1px solid var(--field); margin-bottom: .45rem; }
+.info-button { width: 1.5rem; height: 1.5rem; padding: 0; border-radius: 50%; font-weight: 700; font-style: italic; font-family: Georgia, serif; font-size: .82rem; line-height: 1; background: var(--raised); color: var(--accent); border: 1px solid var(--field); }
 .popover { position: absolute; z-index: 20; top: calc(100% + .25rem); left: 0; width: 26rem; max-width: 90vw; background: var(--sheet); border: 1px solid var(--field); border-radius: 10px; padding: .75rem; box-shadow: 0 8px 24px rgb(0 0 0 / .25); font-size: .88rem; }
 .popover p { margin: 0 0 .5rem; color: var(--soft); }
 .popover th, .popover td { padding: .35rem .4rem; }

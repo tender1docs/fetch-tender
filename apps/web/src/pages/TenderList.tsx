@@ -255,13 +255,10 @@ export function TenderList({ shortlistedOnly = false }: { shortlistedOnly?: bool
   return (
     <section className="tenders table-card">
       <header className="tenders-bar">
-        <h1><Icon name="tenders" />{title}{list.data && <small>{total.toLocaleString('en-IN')}</small>}</h1>
+        <h1><Icon name="tenders" />{title}{list.data && <small>{total.toLocaleString('en-IN')}</small>}{meta.data?.sites?.length ? <StateInfo sites={meta.data.sites} /> : null}</h1>
         <div className="tools">
           {searchSelect('keyword', 'Keyword', [['', 'All'], ...keywords.map((k) => [k, k] as [string, string])])}
-          <div className="with-info">
-            {searchSelect('site', 'State', [['', 'All'], ...(meta.data?.sites.map((s: any) => [s.key, s.state]) ?? [])])}
-            <StateInfo sites={meta.data?.sites ?? []} />
-          </div>
+          {searchSelect('site', 'State', [['', 'All'], ...(meta.data?.sites.map((s: any) => [s.key, s.state]) ?? [])])}
           {!shortlistedOnly && (
             <label>View
               <select value={view ?? 'open'} onChange={(e) => show(VIEWS.find((v) => v.key === e.target.value)!)}>
@@ -270,11 +267,11 @@ export function TenderList({ shortlistedOnly = false }: { shortlistedOnly?: bool
             </label>
           )}
           {select('sort', 'Order by', [['closing', 'Deadline'], ['newest', 'Newly found'], ['value', 'Highest value']], 'closing')}
-          <button type="button" className="secondary" onClick={() => setParams({})} disabled={!filtered}><Icon name="reset" />Reset</button>
-          <button type="button" className="secondary" aria-expanded={more} onClick={() => setMore(!more)}>
-            More filters{extraOn > 0 && <b className="badge">{extraOn}</b>}
+          <button type="button" className="tool-btn" title="Reset filters" aria-label="Reset filters" onClick={() => setParams({})} disabled={!filtered}><Icon name="reset" /></button>
+          <button type="button" className="tool-btn" title="More filters" aria-label="More filters" aria-expanded={more} onClick={() => setMore(!more)}>
+            <Icon name="filter" />{extraOn > 0 && <b className="badge">{extraOn}</b>}
           </button>
-          <a className="button-link" href={`/api/tenders/export.csv?${query}`} download>Download</a>
+          <a className="tool-btn" title="Download CSV" aria-label="Download CSV" href={`/api/tenders/export.csv?${query}`} download><Icon name="download" /></a>
         </div>
       </header>
 

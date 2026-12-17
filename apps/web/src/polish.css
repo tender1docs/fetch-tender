@@ -33,34 +33,11 @@ body { background: var(--ground); }
 main { padding: 2rem 2rem 5rem; }
 .topbar { padding-inline: 2rem; }
 
-/* Frame: sidebar — flat graphite, no gradient */
-.shell { grid-template-columns: var(--side-w, 15rem) minmax(0, 1fr); }
-.shell:not(.dragging) { transition: grid-template-columns .26s var(--ease-out); }
-.shell.dragging { cursor: col-resize; user-select: none; }
-.side { background: var(--side); }
-.brand-row { padding-left: 1.1rem; }
-.side .brand { font-size: 1.1rem; font-weight: 700; letter-spacing: -.03em; color: var(--ink); }
-.side nav { padding: .5rem .6rem; gap: .2rem; }
-.side nav p { font-size: .68rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; margin: 1.5rem 0 .4rem; opacity: .8; }
-.side nav a { font-weight: 550; font-size: .92rem; padding: .55rem .8rem; border-radius: var(--r-sm); border-color: transparent;
-  transition: color var(--fast), background-color var(--fast), box-shadow var(--fast); }
-.side nav a:hover { background: var(--hair); color: var(--ink); }
-.side nav a.active { background: var(--raised); color: var(--ink); font-weight: 650; }
-.side nav a.active .icon { color: var(--ink); }
-
-/* Sidebar foot: the collapse control lives at the bottom (MyHE pattern) — icon only */
-.side-foot { margin-top: auto; padding: .5rem .6rem; display: flex; justify-content: flex-end; }
-.side-foot button { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; background: none; border: 0; color: var(--soft); padding: 0; border-radius: var(--r-sm); box-shadow: none;
-  transition: color var(--fast), background-color var(--fast); }
-.side-foot button:hover { background: var(--hair); color: var(--ink); filter: none; }
-.narrow-side .side-foot { justify-content: center; }
-.narrow-side .side-foot .icon { transform: rotate(180deg); }
-.side-foot .icon { transition: transform var(--med) var(--ease-out); flex: none; }
-
-/* Drag-to-resize handle on the sidebar's right edge */
-.side-resize { position: absolute; top: 0; right: 0; width: 11px; height: 100%; transform: translateX(50%); cursor: col-resize; z-index: 7; touch-action: none; }
-.side-resize::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: transparent; transition: background-color var(--fast); }
-.side-resize:hover::after, .shell.dragging .side-resize::after { background: var(--field); }
+/* Frame: app-bar nav tabs — flat graphite, ghost controls (MyHE pattern) */
+.nav-tab { transition: color var(--fast), background-color var(--fast), box-shadow var(--fast); }
+.nav-tab:hover { background: var(--hair); color: var(--ink); }
+.nav-tab.active { font-weight: 650; }
+.admin-menu { animation: menu-in var(--med) var(--ease-out); }
 
 /* Frame: top bar — MyHE app-bar: translucent white with a soft blur, ghost controls */
 .topbar { background: color-mix(in srgb, var(--sheet) 82%, transparent); backdrop-filter: blur(10px) saturate(1.3); -webkit-backdrop-filter: blur(10px) saturate(1.3); border-bottom-color: var(--rule); height: 4rem; }
@@ -235,7 +212,7 @@ main.signin { animation: fade-up .5s var(--ease-out) both; }
 .signin-more:hover { color: var(--ink); background: none; filter: none; }
 
 /* Responsive spacing */
-@media (max-width: 54rem) { main { padding: 1.25rem 1rem 4rem; } .topbar { padding-inline: 1rem; } h1 { font-size: 1.4rem; } .side-resize, .side-foot { display: none; } }
+@media (max-width: 54rem) { main { padding: 1.25rem 1rem 4rem; } .topbar { padding-inline: 1rem; } h1 { font-size: 1.4rem; } }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -348,16 +325,20 @@ button .spinner { border-color: color-mix(in srgb, currentColor 25%, transparent
 
 /* ---------- Tenders page v2: one compact toolbar + a government-style grid table ---------- */
 .tenders { overflow: visible; }
-.tenders-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding: .7rem 1rem; border-bottom: 1px solid var(--hair); }
+.tenders-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; padding: .45rem .85rem; border-bottom: 1px solid var(--hair); }
 .tenders-bar > h1 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.1rem; font-weight: 640; letter-spacing: -.02em; }
 .tenders-bar > h1 .icon { width: 1.1rem; height: 1.1rem; color: var(--soft); }
 .tenders-bar > h1 small { font-size: .78rem; font-weight: 600; color: var(--soft); background: var(--raised); padding: .08rem .55rem; border-radius: 99px; }
-.tenders-bar .tools { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .6rem; margin-left: auto; }
-.tools .filter-field, .tools > label:not(.check) { width: auto; min-width: 8.5rem; }
-.tools > label:not(.check) { display: flex; flex-direction: column; gap: .25rem; font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); font-weight: 650; }
-.tools select, .tools .select-trigger { min-height: 2.3rem; }
-.tools .with-info { display: flex; align-items: end; gap: .2rem; }
-.tools > button.secondary, .tools .button-link { align-self: end; min-height: 2.3rem; }
+.tenders-bar .tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; margin-left: auto; }
+.tools .filter-field, .tools > label:not(.check) { display: inline-flex; flex-direction: row; align-items: center; gap: .4rem; width: auto; min-width: 0; font-size: .75rem; text-transform: none; letter-spacing: normal; color: var(--soft); font-weight: 600; white-space: nowrap; }
+.tools .filter-field > label { margin: 0; font-size: .75rem; text-transform: none; letter-spacing: normal; color: var(--soft); font-weight: 600; white-space: nowrap; }
+.tools select, .tools .select-trigger { min-width: 6.25rem; min-height: 2.05rem; }
+/* Reset / More filters / Download — compact bordered icon buttons */
+.tools .tool-btn { position: relative; display: inline-grid; place-items: center; width: 2.05rem; height: 2.05rem; padding: 0; border: 1px solid var(--field); border-radius: 8px; background: var(--sheet); color: var(--ink); box-shadow: none; text-decoration: none; }
+.tools .tool-btn:hover:not(:disabled) { background: var(--raised); }
+.tools .tool-btn:disabled { opacity: .45; }
+.tools .tool-btn .icon { width: 1.05rem; height: 1.05rem; }
+.tools .tool-btn .badge { position: absolute; top: -.4rem; right: -.4rem; min-width: 1.05rem; padding: 0 .3rem; margin: 0; }
 .search-note { margin: .6rem 1rem 0; font-size: .85rem; color: var(--soft); }
 .tenders .more { display: flex; flex-wrap: wrap; align-items: end; gap: .85rem; padding: .8rem 1rem; border-bottom: 1px solid var(--hair); }
 .tenders .scroll { border-top: 0; }
@@ -368,7 +349,7 @@ button .spinner { border-color: color-mix(in srgb, currentColor 25%, transparent
 .tender-table.gov th, .tender-table.gov td { border: 1px solid var(--rule); }
 .tender-table.gov thead th { background: var(--raised); color: var(--ink); font-weight: 650; border-bottom-width: 2px; }
 .tender-table.gov tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, var(--sheet)); }
-.tender-table .tid span, .tender-table .notice span { display: block; font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); }
+.tender-table .tid span, .tender-table .notice span { display: block; font-size: .82rem; color: var(--soft); overflow-wrap: anywhere; }
 .tender-table .cat span { font-size: .82rem; color: var(--soft); }
 .tender-table .start small { color: var(--soft); white-space: normal; }
 .tender-table .action { display: flex; align-items: center; gap: .15rem; justify-content: center; }
@@ -411,7 +392,6 @@ button.state-tile:hover { border-color: var(--field); box-shadow: var(--shadow-2
 .skeleton i { height: 3.5rem; opacity: .9; }
 
 /* Scrolling polish */
-.side nav { mask-image: linear-gradient(to bottom, transparent 0, #000 .6rem, #000 calc(100% - .6rem), transparent 100%); }
 .search-menu ul { scrollbar-gutter: stable; }
 .search-menu li button[aria-selected=true]::after { content: '✓'; float: right; color: var(--accent); }
 .search-menu li button { border-radius: 8px; }
@@ -476,9 +456,7 @@ summary:hover { color: var(--ink); }
 .empty { border: 1px dashed var(--field); background: var(--sheet); box-shadow: none; }
 .empty > .icon { width: 2.4rem; height: 2.4rem; padding: .55rem; box-sizing: content-box; border-radius: 50%; background: var(--raised); color: var(--soft); }
 .empty p { max-width: 42ch; margin-inline: auto; }
-main { scroll-margin-top: 4rem; }
-/* Collapsed sidebar: centred icons */
-.narrow-side .side nav a { padding-inline: 0; justify-content: center; }
+main { scroll-margin-top: 7rem; }
 
 /* ---------- Motion: state changes only ---------- */
 /* Page-to-page: a quiet rise, no blur */
