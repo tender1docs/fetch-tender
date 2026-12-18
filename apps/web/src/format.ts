@@ -5,6 +5,19 @@ const number = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 
 export const when = (value?: string | null) => (value ? dateTime.format(new Date(value)) : 'Not stated');
 
+/** Short "how long ago" for the last-fetched badge. Clamped to the past — a fetch is never in the future. */
+export function ago(value?: string | null, now = new Date()): string {
+  if (!value) return '';
+  const s = Math.max(0, Math.round((now.getTime() - new Date(value).getTime()) / 1000));
+  if (s < 45) return 'just now';
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} hr ago`;
+  const d = Math.round(h / 24);
+  return `${d} day${d === 1 ? '' : 's'} ago`;
+}
+
 /** Rupees the way tenders are discussed here: lakh and crore. Portals show 0 when no value is given. */
 export function rupees(value?: number | null): string {
   if (!value) return 'Not disclosed';

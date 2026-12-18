@@ -47,6 +47,7 @@ main { padding: 2rem 2rem 5rem; }
 .topbar form .icon { transition: color var(--fast); }
 .topbar .right { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
 .topbar .right > p { flex: none; font-size: .8rem; color: var(--soft); margin: 0 .65rem; white-space: nowrap; }
+.topbar .right .ago { margin-left: .4rem; padding: .08rem .45rem; border-radius: 6px; background: var(--ink); color: var(--sheet); font-size: .7rem; font-weight: 650; letter-spacing: 0; vertical-align: baseline; }
 .topbar .right .divider { width: 1px; height: 1.6rem; background: var(--rule); margin: 0 .45rem; flex: none; }
 
 /* Round, borderless ghost buttons — the MyHE topbar look */

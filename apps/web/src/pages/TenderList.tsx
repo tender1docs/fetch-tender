@@ -111,7 +111,7 @@ function SearchSelect({ label, value, options, onChange, fallback = '' }: {
               : shown.map(([optVal, optLabel], i) => (
                 <li key={optVal || '__all'}>
                   <button type="button" role="option" aria-selected={optVal === value}
-                    className={i === active ? 'active' : undefined} onClick={() => pick(optVal)}>
+                    className={'opt' + (i === active ? ' active' : '')} onClick={() => pick(optVal)}>
                     {optLabel}
                   </button>
                 </li>

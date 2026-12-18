@@ -1,7 +1,7 @@
 import { useIsFetching, useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query';
 import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type FormEvent } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { when } from './format';
+import { when, ago } from './format';
 import { Icon } from './icons';
 import { api, ApiError } from './api';
 import { Notifications, useDesktopAlerts, useNotifications } from './pages/Notifications';
@@ -153,7 +153,7 @@ function TopBar({ user, admin, onSignOut }: { user: User; admin: boolean; onSign
   const [text, setText] = useState(params.get('q') ?? '');
   const [refreshing, setRefreshing] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const meta = useQuery({ queryKey: ['meta'], queryFn: () => api('/meta') });
+  const meta = useQuery({ queryKey: ['meta'], queryFn: () => api('/meta'), refetchInterval: 60_000 });
   useEffect(() => { if (pathname === '/') setText(params.get('q') ?? ''); }, [pathname, params]);
   useDesktopAlerts();
   // A stopped worker cannot send its own warning, so every page asks whether it is alive.
@@ -205,7 +205,7 @@ function TopBar({ user, admin, onSignOut }: { user: User; admin: boolean; onSign
       </form>
       {health.data?.scheduler === 'down' && <p className="problem" role="alert">Scheduler not running: nothing is being fetched.</p>}
       <div className="right">
-        {meta.data?.lastFetchedAt && <p>Last fetched {when(meta.data.lastFetchedAt)}</p>}
+        {meta.data?.lastFetchedAt && <p>Last fetched {when(meta.data.lastFetchedAt)} <b className="ago" title={when(meta.data.lastFetchedAt)}>{ago(meta.data.lastFetchedAt)}</b></p>}
         <a className="to-myhe" href={MYHE_URL} title="Back to myHE"><Icon name="back" /><span>Back to myHE</span></a>
         <Link to="/notifications" className="bell" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'} title="Notifications">
           <Icon name="bell" />{unread > 0 && <b>{unread > 99 ? '99+' : unread}</b>}
