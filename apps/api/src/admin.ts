@@ -70,11 +70,12 @@ export function adminRoutes() {
   // Settings: the AI budget and prices, and how long files are kept.
   router.get('/settings', async (_req, res) => {
     const [settings, gate] = await Promise.all([getSettings(), aiGate()]);
-    res.json({ ...settings, spentThisMonth: Math.round(gate.spent * 100) / 100 });
+    res.json({ ...settings, spentThisMonth: Math.round(gate.spent * 100) / 100, spentToday: Math.round(gate.spentToday * 100) / 100 });
   });
   router.put('/settings', async (req, res) => {
     const input = z.object({
       aiMonthlyBudgetRupees: z.number().min(0).max(1_000_000),
+      aiDailyBudgetRupees: z.number().min(0).max(1_000_000),
       aiSortingOn: z.boolean(),
       aiReadingOn: z.boolean(),
       aiSortPerRun: z.number().int().min(1).max(100_000),

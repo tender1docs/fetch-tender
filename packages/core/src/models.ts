@@ -279,6 +279,8 @@ const settingsSchema = new Schema({
   _id: { type: String, default: 'app' },
   /** Most rupees the AI may cost in one calendar month. 0 switches the AI off. */
   aiMonthlyBudgetRupees: { type: Number, default: 0 },
+  /** Most rupees the AI may cost in one day (India time). 0 = no daily cap, only the monthly one. Paces a monthly budget so new tenders keep getting read all month. */
+  aiDailyBudgetRupees: { type: Number, default: 0 },
   /** The two AI switches. Both also need a budget above zero. */
   aiSortingOn: { type: Boolean, default: true },
   aiReadingOn: { type: Boolean, default: true },

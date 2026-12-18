@@ -5,6 +5,7 @@ import { PageHeader, Problem, Loading } from '../ui';
 
 interface Form {
   aiMonthlyBudgetRupees: string;
+  aiDailyBudgetRupees: string;
   aiSortingOn: boolean;
   aiReadingOn: boolean;
   aiSortPerRun: string;
@@ -27,7 +28,7 @@ export function Settings() {
       const d = query.data;
       setForm({
         aiSortingOn: d.aiSortingOn, aiReadingOn: d.aiReadingOn, aiSortPerRun: String(d.aiSortPerRun), aiReadPerRun: String(d.aiReadPerRun),
-        aiMonthlyBudgetRupees: String(d.aiMonthlyBudgetRupees), usdPerMillionInput: String(d.usdPerMillionInput),
+        aiMonthlyBudgetRupees: String(d.aiMonthlyBudgetRupees), aiDailyBudgetRupees: String(d.aiDailyBudgetRupees), usdPerMillionInput: String(d.usdPerMillionInput),
         usdPerMillionOutput: String(d.usdPerMillionOutput), rupeesPerUsd: String(d.rupeesPerUsd),
         clearFilesDaysAfterClose: String(d.clearFilesDaysAfterClose), clearFilesEnabled: d.clearFilesEnabled,
         deleteTendersEnabled: d.deleteTendersEnabled, deleteTendersMonthsAfterClose: String(d.deleteTendersMonthsAfterClose),
@@ -44,12 +45,15 @@ export function Settings() {
   const budget = Number(form.aiMonthlyBudgetRupees) || 0;
   const spent = query.data.spentThisMonth as number;
   const used = budget ? Math.min(100, Math.round((spent / budget) * 100)) : 0;
+  const dailyBudget = Number(form.aiDailyBudgetRupees) || 0;
+  const spentToday = (query.data.spentToday as number) ?? 0;
+  const usedToday = dailyBudget ? Math.min(100, Math.round((spentToday / dailyBudget) * 100)) : 0;
 
   function submit(event: FormEvent) {
     event.preventDefault();
     save.mutate({
       aiSortingOn: form!.aiSortingOn, aiReadingOn: form!.aiReadingOn, aiSortPerRun: Number(form!.aiSortPerRun), aiReadPerRun: Number(form!.aiReadPerRun),
-      aiMonthlyBudgetRupees: Number(form!.aiMonthlyBudgetRupees), usdPerMillionInput: Number(form!.usdPerMillionInput),
+      aiMonthlyBudgetRupees: Number(form!.aiMonthlyBudgetRupees), aiDailyBudgetRupees: Number(form!.aiDailyBudgetRupees), usdPerMillionInput: Number(form!.usdPerMillionInput),
       usdPerMillionOutput: Number(form!.usdPerMillionOutput), rupeesPerUsd: Number(form!.rupeesPerUsd),
       clearFilesDaysAfterClose: Number(form!.clearFilesDaysAfterClose), clearFilesEnabled: form!.clearFilesEnabled,
       deleteTendersEnabled: form!.deleteTendersEnabled, deleteTendersMonthsAfterClose: Number(form!.deleteTendersMonthsAfterClose),
@@ -68,6 +72,11 @@ export function Settings() {
             <div className="bar"><i style={{ width: `${used}%` }} /></div>
             <small>{budget ? `of ₹${budget.toLocaleString('en-IN')} budget (${used}%)` : 'No budget set, so the AI is off'}</small>
           </div>
+          <div className="budget" aria-label={`Spent ${spentToday} of ${dailyBudget} rupees today`}>
+            <div><strong>₹{spentToday.toLocaleString('en-IN')}</strong> spent today</div>
+            <div className="bar"><i style={{ width: `${usedToday}%` }} /></div>
+            <small>{dailyBudget ? `of ₹${dailyBudget.toLocaleString('en-IN')} daily cap (${usedToday}%)` : 'No daily cap: the monthly budget can be spent all at once'}</small>
+          </div>
           {(form.aiSortingOn || form.aiReadingOn) && !budget && <p className="problem">The AI stays off until the budget is above zero.</p>}
           <div className="pair">
             <label className="check"><input type="checkbox" checked={form.aiSortingOn} onChange={(e) => setForm({ ...form, aiSortingOn: e.target.checked })} />AI decides which tenders are relevant</label>
@@ -77,7 +86,10 @@ export function Settings() {
             <label>Most tenders to sort per website in one run<input type="number" min="1" step="1" value={form.aiSortPerRun} onChange={set('aiSortPerRun')} /></label>
             <label>Most tenders to read per website in one run<input type="number" min="1" step="1" value={form.aiReadPerRun} onChange={set('aiReadPerRun')} /></label>
           </div>
-          <label>Monthly budget, in rupees<input type="number" min="0" step="1" value={form.aiMonthlyBudgetRupees} onChange={set('aiMonthlyBudgetRupees')} /></label>
+          <div className="pair">
+            <label>Monthly budget, in rupees<input type="number" min="0" step="1" value={form.aiMonthlyBudgetRupees} onChange={set('aiMonthlyBudgetRupees')} /></label>
+            <label>Daily cap, in rupees (0 = none)<input type="number" min="0" step="1" value={form.aiDailyBudgetRupees} onChange={set('aiDailyBudgetRupees')} /></label>
+          </div>
           <div className="pair">
             <label>Price per million input tokens (US$)<input type="number" min="0" step="0.01" value={form.usdPerMillionInput} onChange={set('usdPerMillionInput')} /></label>
             <label>Price per million output tokens (US$)<input type="number" min="0" step="0.01" value={form.usdPerMillionOutput} onChange={set('usdPerMillionOutput')} /></label>
